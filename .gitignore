@@ -20,3 +20,7 @@ results/
 *.pdf
 # virtual environment
 .venv/
+# local DLC job archives (source snapshots, resolved YAML and submission records)
+/tmp/dlc/
+# local evaluation data, model copies, caches and reports
+/tmp/eval/

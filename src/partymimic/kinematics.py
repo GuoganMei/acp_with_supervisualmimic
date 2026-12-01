@@ -21,26 +21,31 @@ class Kinematics:
         self.device = device
         tracked = robot.tracked_bodies
         jname_to_idx = {n: i for i, n in enumerate(robot.joint_names)}
-        # moving bodies in tree order (mujoco orders parents before children)
+        free = np.flatnonzero(m.jnt_type == mujoco.mjtJoint.mjJNT_FREE)
+        if len(free) != 1 or m.body(int(m.jnt_bodyid[free[0]])).name != tracked[0]:
+            raise ValueError("FK needs one free-joint root, first in tracked_bodies")
+        root = int(m.jnt_bodyid[free[0]])
         bodies, parent, joint_idx, axes, offs_p, offs_R = [], [], [], [], [], []
         mj_to_local = {}
         for b in range(1, m.nbody):
+            if m.body_rootid[b] != root:
+                continue
             name = m.body(b).name
-            if m.body_jntnum[b] == 0:
-                continue  # fixed links are merged visually only; none are tracked
             jid = m.body_jntadr[b]
             mj_to_local[b] = len(bodies)
             bodies.append(name)
-            if m.jnt_type[jid] == mujoco.mjtJoint.mjJNT_FREE:
+            if b == root:
                 parent.append(-1)
                 joint_idx.append(-1)
+            elif m.body_jntnum[b] == 0:
+                parent.append(mj_to_local[m.body_parentid[b]])
+                joint_idx.append(-1)
             else:
-                pb = m.body_parentid[b]
-                while pb not in mj_to_local:  # skip fixed parents
-                    raise RuntimeError(f"fixed parent for {name}")
-                parent.append(mj_to_local[pb])
+                if m.body_jntnum[b] != 1 or m.jnt_type[jid] != mujoco.mjtJoint.mjJNT_HINGE:
+                    raise ValueError(f"{name}: FK supports fixed bodies and one hinge per body")
+                parent.append(mj_to_local[m.body_parentid[b]])
                 joint_idx.append(jname_to_idx[m.joint(jid).name])
-            axes.append(m.jnt_axis[jid].copy())
+            axes.append(m.jnt_axis[jid].copy() if m.body_jntnum[b] else np.zeros(3))
             offs_p.append(m.body_pos[b].copy())
             offs_R.append(m.body_quat[b].copy())
         self.body_names = bodies
@@ -77,6 +82,10 @@ class Kinematics:
             Rp = Rs[par]
             pi = P[par] + mv3(Rp, self.off_p[i])
             R_off = mm3(Rp, self.off_R[i])
+            if j < 0:
+                P[i], Rs[i], W[i] = pi, R_off, W[par]
+                V[i] = V[par] + torch.cross(W[par], pi - P[par], dim=-1)
+                continue
             Ri = mm3(R_off, axis_angle_to_mat(self.axes[i], q[..., j]))
             axis_w = mv3(R_off, self.axes[i])
             wi = W[par] + axis_w * qd[..., j : j + 1]
@@ -107,6 +116,7 @@ class Kinematics:
                 continue
             R_off = mm3(Rs[par], self.off_R[i])
             P[i] = P[par] + mv3(Rs[par], self.off_p[i])
-            Rs[i] = mm3(R_off, axis_angle_to_mat(self.axes[i], q[..., self.joint_idx[i]]))
+            j = self.joint_idx[i]
+            Rs[i] = R_off if j < 0 else mm3(R_off, axis_angle_to_mat(self.axes[i], q[..., j]))
         idx = [self.tracked_idx[t] for t in tracked]
         return torch.stack([P[i] for i in idx], -2), torch.stack([Rs[i] for i in idx], -3)

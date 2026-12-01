@@ -1,0 +1,9 @@
+{
+  "source_project": "supermimic",
+  "source_asset": "mjlab_research/src/mjlab/asset_zoo/robots/t3_27/t3_27.xml",
+  "source_sha256": "9b37ffb0fe13f56289ba084454baf509b39bb07c72df12d7710d44cdb6b0fd25",
+  "changes": [
+    "Remove MuJoCo 3.16 actuator input=pos annotation for compatibility with PartyMimic MuJoCo 3.11. Position PD gains remain unchanged."
+  ],
+  "asset_sha256": "198ff7a7904f07d5298a0ac607dbab58611de59f67d08dca639132f72314fe82"
+}

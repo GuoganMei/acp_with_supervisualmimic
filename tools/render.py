@@ -19,6 +19,8 @@ from partymimic.robot import RobotSpec, get_robot
 
 def two_robot_xml(robot: RobotSpec, clean: bool = False, ghost_alpha: float = 0.25, white: bool = False) -> str:
     xml = open(robot.mjcf_path).read()
+    xml = re.sub(r'<geom\b(?=[^>]*\bname="floor")[^>]*/>', "", xml)
+    xml = re.sub(r'<pair\b(?=[^>]*\bgeom[12]="floor")[^>]*/>', "", xml)
     mjcf_dir = os.path.dirname(os.path.abspath(robot.mjcf_path))
     xml = re.sub(r'meshdir="([^"]*)"', lambda m: 'meshdir="' + os.path.join(mjcf_dir, m.group(1)) + '/"', xml)
     body = xml[xml.index(f'<body name="{robot.tracked_bodies[0]}"') : xml.index("</worldbody>")]

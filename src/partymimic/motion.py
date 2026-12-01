@@ -53,6 +53,10 @@ class MotionLib:
         for f in files:
             p, quat, j, src_fps = load_motion(f)
             p, quat, j = (torch.tensor(x, dtype=torch.float32) for x in (p, quat, j))
+            if src_fps == 1.0 / CONTROL_DT:
+                ps.append(p), qs.append(quat), js.append(j)
+                lens.append(p.shape[0])
+                continue
             # resample to 50 Hz
             T_src = p.shape[0]
             dur = (T_src - 1) / src_fps

@@ -1,0 +1,778 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="T3_27">
+  <compiler angle="radian" meshdir="meshes" />
+  <statistic meansize="0.144785" extent="0.8" center="1 0.7 1" />
+  <visual>
+    <global azimuth="-140" elevation="-20" />
+    <headlight diffuse="0.6 0.6 0.6" specular="0.9 0.9 0.9" />
+    <rgba haze="0.15 0.25 0.35 1" />
+  </visual>
+  <default>
+    <joint armature="0.01" damping="0.001" frictionloss="0.1" />
+    <default class="collision">
+      <geom group="3" rgba="0.2 0.6 0.2 1" />
+      <default class="foot">
+        <geom size="0.085 0.03 0.005" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <texture type="skybox" colorspace="auto" builtin="flat" rgb1="0 0 0" rgb2="0 0 0" width="512" height="3072" />
+    <texture type="2d" colorspace="auto" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2" />
+    <mesh name="pelvis" content_type="model/stl" file="pelvis.STL" />
+    <mesh name="left_hip_pitch_link" content_type="model/stl" file="left_hip_pitch_link.STL" />
+    <mesh name="left_hip_roll_link" content_type="model/stl" file="left_hip_roll_link.STL" />
+    <mesh name="left_hip_yaw_link" content_type="model/stl" file="left_hip_yaw_link.STL" />
+    <mesh name="left_knee_link" content_type="model/stl" file="left_knee_link.STL" />
+    <mesh name="left_knee_link1" content_type="model/stl" file="left_knee_link.STL" scale="1 1 0.825" />
+    <mesh name="left_ankle_pitch_link" content_type="model/stl" file="left_ankle_pitch_link.STL" />
+    <mesh name="left_ankle_roll_link" content_type="model/stl" file="left_ankle_roll_link.STL" />
+    <mesh name="right_hip_pitch_link" content_type="model/stl" file="right_hip_pitch_link.STL" />
+    <mesh name="right_hip_roll_link" content_type="model/stl" file="right_hip_roll_link.STL" />
+    <mesh name="right_hip_yaw_link" content_type="model/stl" file="right_hip_yaw_link.STL" />
+    <mesh name="right_knee_link" content_type="model/stl" file="right_knee_link.STL" />
+    <mesh name="right_knee_link1" content_type="model/stl" file="right_knee_link.STL" scale="1 1 0.825" />
+    <mesh name="right_ankle_pitch_link" content_type="model/stl" file="right_ankle_pitch_link.STL" />
+    <mesh name="right_ankle_roll_link" content_type="model/stl" file="right_ankle_roll_link.STL" />
+    <mesh name="waist_yaw_link" content_type="model/stl" file="waist_yaw_link.STL" />
+    <mesh name="waist_roll_link" content_type="model/stl" file="waist_roll_link.STL" />
+    <mesh name="torso_link" content_type="model/stl" file="torso_link.STL" />
+    <mesh name="left_shoulder_pitch_link" content_type="model/stl" file="left_shoulder_pitch_link.STL" />
+    <mesh name="left_shoulder_roll_link" content_type="model/stl" file="left_shoulder_roll_link.STL" />
+    <mesh name="left_shoulder_yaw_link" content_type="model/stl" file="left_shoulder_yaw_link.STL" />
+    <mesh name="left_elbow_link" content_type="model/stl" file="left_elbow_link.STL" />
+    <mesh name="left_wrist_yaw_link" content_type="model/stl" file="left_wrist_yaw_link.STL" />
+    <mesh name="left_wrist_pitch_link" content_type="model/stl" file="left_wrist_pitch_link.STL" />
+    <mesh name="left_wrist_roll_link" content_type="model/stl" file="left_wrist_roll_link.STL" />
+    <mesh name="right_shoulder_pitch_link" content_type="model/stl" file="right_shoulder_pitch_link.STL" />
+    <mesh name="right_shoulder_roll_link" content_type="model/stl" file="right_shoulder_roll_link.STL" />
+    <mesh name="right_shoulder_yaw_link" content_type="model/stl" file="right_shoulder_yaw_link.STL" />
+    <mesh name="right_elbow_link" content_type="model/stl" file="right_elbow_link.STL" />
+    <mesh name="right_wrist_yaw_link" content_type="model/stl" file="right_wrist_yaw_link.STL" />
+    <mesh name="right_wrist_pitch_link" content_type="model/stl" file="right_wrist_pitch_link.STL" />
+    <mesh name="right_wrist_roll_link" content_type="model/stl" file="right_wrist_roll_link.STL" />
+  </asset>
+  <worldbody>
+    <geom name="floor" size="0 0 0.01" type="plane" contype="0" conaffinity="0" material="groundplane" />
+    <light pos="1 0 3.5" type="directional" />
+    <body name="pelvis" pos="0 0 0.9">
+      <inertial pos="-0.00168682 -6.16542e-06 0.0106542" quat="0.999954 0.00121986 -0.00946637 -5.18504e-05" mass="5.51225" diaginertia="0.0292104 0.0189955 0.0184968" />
+      <joint name="floating_base_joint" type="free" damping="0" frictionloss="0" />
+      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.95686 0.95686 0.95686 1" mesh="pelvis" />
+      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.95686 0.95686 0.95686 1" mesh="pelvis" />
+      <geom name="pelvis_collision" size="0.0695091 0.0238909" pos="-0.00542221 -1.45962e-05 -0.00206041" quat="0 1 0 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+      <site name="imu_in_pelvis" size="0.01" pos="0.04525 0 -0.08339" />
+      <body name="left_hip_pitch_link" pos="0 0.080533 -0.021579" quat="0.991445 -0.130526 0 0">
+        <inertial pos="7.51097e-05 0.0566798 -0.0489973" quat="0.911413 0.411192 0.00673341 -0.0141831" mass="2.09762" diaginertia="0.0155828 0.0149376 0.00266235" />
+        <joint name="left_hip_pitch_joint" range="-2.618 1.571" actuatorfrcrange="-180 180" damping="0" frictionloss="0" axis="0 1 0" limited="true" actuatorfrclimited="true" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_hip_pitch_link" />
+        <body name="left_hip_roll_link" pos="0 0.059694 -0.05484" quat="0.991445 0.130526 0 0">
+          <inertial pos="0.0106068 -2.58557e-05 -0.103443" quat="0.704589 -0.0208624 -0.0205662 0.70901" mass="1.85137" diaginertia="0.0256957 0.0253694 0.00326147" />
+          <joint name="left_hip_roll_joint" range="-0.4189 1.571" actuatorfrcrange="-180 180" damping="0" frictionloss="0" axis="1 0 0" limited="true" actuatorfrclimited="true" />
+          <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_hip_roll_link" />
+          <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_hip_roll_link" />
+          <geom name="left_hip_roll_link_collision" size="0.0522243 0.0646109" pos="0.00939529 -1.85206e-05 -0.126662" quat="0 1 0 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+          <body name="left_hip_yaw_link" pos="0 0 -0.14">
+            <inertial pos="-0.0122317 -0.00417584 -0.140584" quat="0.594467 0.0248673 0.0418303 0.802646" mass="1.37283" diaginertia="0.0313939 0.0313337 0.00120065" />
+            <joint name="left_hip_yaw_joint" range="-0.7854 1.833" actuatorfrcrange="-120 120" damping="0" frictionloss="0" limited="true" actuatorfrclimited="true" />
+            <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_hip_yaw_link" />
+            <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_hip_yaw_link" />
+            <geom name="left_hip_yaw_link_collision" size="0.0342382 0.0717292" pos="-0.00949434 0.0108729 -0.0998285" quat="0.0894887 -0.846935 -0.524111 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+            <body name="left_knee_link" pos="-0.015 0 -0.16">
+              <inertial pos="0.0160718 0.00222694 -0.150906" quat="0.69621 -0.0266813 -0.0271978 0.716826" mass="3.33157" diaginertia="0.107529 0.106214 0.00434" />
+              <joint name="left_knee_joint" range="-0.209 2.094" actuatorfrcrange="-120 120" damping="0" frictionloss="0" axis="0 1 0" limited="true" actuatorfrclimited="true" />
+              <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_knee_link" />
+              <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_knee_link1" />
+              <geom name="left_knee_link_collision" size="0.0382902 0.0801874" pos="0.0346036 -0.000370006 -0.107246" quat="0.998001 0.00231176 0.0631495 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+              <body name="left_ankle_pitch_link" pos="0.015 0 -0.4">
+                <inertial pos="-0.00657427 0 -0.00567651" quat="0.587325 0.393764 0.393764 0.587325" mass="0.153642" diaginertia="4.40651e-05 3.9372e-05 1.57117e-05" />
+                <joint name="left_ankle_pitch_joint" range="-0.8727 0.5236" actuatorfrcrange="-45 45" damping="0" frictionloss="0" axis="0 1 0" limited="true" actuatorfrclimited="true" />
+                <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.95686 0.95686 0.95686 1" mesh="left_ankle_pitch_link" />
+                <body name="left_ankle_roll_link" pos="0 0 -0.0085505">
+                  <inertial pos="0.0193145 0 -0.0248963" quat="0.453127 0.542843 0.542834 0.453132" mass="0.594517" diaginertia="0.0028997 0.00283645 0.000768267" />
+                  <joint name="left_ankle_roll_joint" range="-0.2618 0.2618" actuatorfrcrange="-45 45" damping="0" frictionloss="0" axis="1 0 0" limited="true" actuatorfrclimited="true" />
+                  <geom name="left_ankle_roll_link" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_ankle_roll_link" />
+                  <geom name="left_foot8_collision" class="collision" size="0.01 0.025005" pos="0.075 -0.0265 -0.03" quat="0.707107 -0.0141393 0.706965 0" type="capsule" contype="0" conaffinity="0" />
+                  <geom name="left_foot2_collision" class="collision" size="0.01 0.099" pos="0.024 -0.018 -0.03" quat="0.707107 0 -0.707107 0" type="capsule" contype="0" conaffinity="0" />
+                  <geom name="left_foot3_collision" class="collision" size="0.01 0.1025" pos="0.0275 -0.01 -0.03" quat="0.707107 0 -0.707107 0" type="capsule" contype="0" conaffinity="0" />
+                  <geom name="left_foot4_collision" class="collision" size="0.01 0.1035" pos="0.0285 0 -0.03" quat="0.707107 0 -0.707107 0" type="capsule" contype="0" conaffinity="0" />
+                  <geom name="left_foot5_collision" class="collision" size="0.01 0.1025" pos="0.0275 0.01 -0.03" quat="0.707107 0 -0.707107 0" type="capsule" contype="0" conaffinity="0" />
+                  <geom name="left_foot6_collision" class="collision" size="0.01 0.099" pos="0.024 0.018 -0.03" quat="0.707107 0 -0.707107 0" type="capsule" contype="0" conaffinity="0" />
+                  <geom name="left_foot7_collision" class="collision" size="0.01 0.025" pos="0.075 0.026 -0.03" quat="0.707107 0 0.707107 0" type="capsule" contype="0" conaffinity="0" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="right_hip_pitch_link" pos="0 -0.080533 -0.021579" quat="0.991445 0.130526 0 0">
+        <inertial pos="7.51097e-05 -0.0566798 -0.0489973" quat="0.411192 0.911413 0.0141831 -0.00673341" mass="2.09762" diaginertia="0.0155828 0.0149376 0.00266235" />
+        <joint name="right_hip_pitch_joint" range="-2.618 1.571" actuatorfrcrange="-180 180" damping="0" frictionloss="0" axis="0 1 0" limited="true" actuatorfrclimited="true" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_hip_pitch_link" />
+        <body name="right_hip_roll_link" pos="0 -0.059694 -0.05484" quat="0.991445 -0.130526 0 0">
+          <inertial pos="0.0106068 2.58557e-05 -0.103443" quat="0.70901 -0.0205662 -0.0208624 0.704589" mass="1.85137" diaginertia="0.0256957 0.0253694 0.00326147" />
+          <joint name="right_hip_roll_joint" range="-1.571 0.4189" actuatorfrcrange="-180 180" damping="0" frictionloss="0" axis="1 0 0" limited="true" actuatorfrclimited="true" />
+          <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_hip_roll_link" />
+          <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_hip_roll_link" />
+          <geom name="right_hip_roll_link_collision" size="0.0522183 0.0646258" pos="0.0094132 1.87896e-05 -0.126644" quat="0 1 0 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+          <body name="right_hip_yaw_link" pos="0 0 -0.14">
+            <inertial pos="-0.0122317 0.00417584 -0.140584" quat="0.802646 0.0418303 0.0248673 0.594467" mass="1.37283" diaginertia="0.0313939 0.0313337 0.00120065" />
+            <joint name="right_hip_yaw_joint" range="-1.833 0.7854" actuatorfrcrange="-120 120" damping="0" frictionloss="0" limited="true" actuatorfrclimited="true" />
+            <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_hip_yaw_link" />
+            <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_hip_yaw_link" />
+            <geom name="right_hip_yaw_link_collision" size="0.0342382 0.0718966" pos="-0.00909362 -0.0116924 -0.0999049" quat="0.092859 0.875668 -0.473901 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+            <body name="right_knee_link" pos="-0.015 0 -0.16">
+              <inertial pos="0.0160718 -0.00222694 -0.150906" quat="0.716826 -0.0271978 -0.0266813 0.69621" mass="3.33157" diaginertia="0.107529 0.106214 0.00434" />
+              <joint name="right_knee_joint" range="-0.209 2.094" actuatorfrcrange="-120 120" damping="0" frictionloss="0" axis="0 1 0" limited="true" actuatorfrclimited="true" />
+              <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_knee_link" />
+              <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_knee_link1" />
+              <geom name="right_knee_link_collision" size="0.0382804 0.0804206" pos="0.0344018 -7.49431e-05 -0.107408" quat="0.997919 0.000466909 0.0644848 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+              <body name="right_ankle_pitch_link" pos="0.015 0 -0.4">
+                <inertial pos="-0.00657427 0 -0.00567651" quat="0.587325 0.393764 0.393764 0.587325" mass="0.153642" diaginertia="4.40651e-05 3.9372e-05 1.57117e-05" />
+                <joint name="right_ankle_pitch_joint" range="-0.8727 0.5236" actuatorfrcrange="-45 45" damping="0" frictionloss="0" axis="0 1 0" limited="true" actuatorfrclimited="true" />
+                <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_ankle_pitch_link" />
+                <body name="right_ankle_roll_link" pos="0 0 -0.0085505">
+                  <inertial pos="0.0193145 0 -0.0248963" quat="0.453132 0.542834 0.542843 0.453127" mass="0.594517" diaginertia="0.0028997 0.00283645 0.000768267" />
+                  <joint name="right_ankle_roll_joint" range="-0.2618 0.2618" actuatorfrcrange="-45 45" damping="0" frictionloss="0" axis="1 0 0" limited="true" actuatorfrclimited="true" />
+                  <geom name="right_ankle_roll_link" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_ankle_roll_link" />
+                  <geom name="right_foot8_collision" class="collision" size="0.01 0.025005" pos="0.075 -0.0265 -0.03" quat="0.707107 -0.0141393 0.706965 0" type="capsule" contype="0" conaffinity="0" />
+                  <geom name="right_foot2_collision" class="collision" size="0.01 0.099" pos="0.024 -0.018 -0.03" quat="0.707107 0 -0.707107 0" type="capsule" contype="0" conaffinity="0" />
+                  <geom name="right_foot3_collision" class="collision" size="0.01 0.1025" pos="0.0275 -0.01 -0.03" quat="0.707107 0 -0.707107 0" type="capsule" contype="0" conaffinity="0" />
+                  <geom name="right_foot4_collision" class="collision" size="0.01 0.1035" pos="0.0285 0 -0.03" quat="0.707107 0 -0.707107 0" type="capsule" contype="0" conaffinity="0" />
+                  <geom name="right_foot5_collision" class="collision" size="0.01 0.1025" pos="0.0275 0.01 -0.03" quat="0.707107 0 -0.707107 0" type="capsule" contype="0" conaffinity="0" />
+                  <geom name="right_foot6_collision" class="collision" size="0.01 0.099" pos="0.024 0.018 -0.03" quat="0.707107 0 -0.707107 0" type="capsule" contype="0" conaffinity="0" />
+                  <geom name="right_foot7_collision" class="collision" size="0.01 0.025" pos="0.075 0.026 -0.03" quat="0.707107 0 0.707107 0" type="capsule" contype="0" conaffinity="0" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="waist_yaw_link" pos="0 0 0.109">
+        <inertial pos="0 0 0" mass="0" diaginertia="0 0 0" />
+        <joint name="waist_yaw_joint" range="-1.545 1.545" actuatorfrcrange="-120 120" damping="0" frictionloss="0" limited="true" actuatorfrclimited="true" />
+        <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.95686 0.95686 0.95686 1" mesh="waist_yaw_link" />
+        <frame pos="0 0 0.039">
+          <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.95686 0.95686 0.95686 1" mesh="waist_roll_link" />
+          <body name="torso_link" pos="-0.005 0 0.015">
+            <inertial pos="0.00130403 -8.54867e-05 0.20024" quat="0.999961 0.000430882 0.00851079 -0.00237763" mass="13.3295" diaginertia="0.913519 0.880766 0.0762759" />
+            <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.64706 0.61961 0.58431 1" mesh="torso_link" />
+            <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.64706 0.61961 0.58431 1" mesh="torso_link" />
+            <geom name="torso_link_collision" size="0.0920876 0.162207" pos="0.00427818 -2.77826e-07 0.24113" quat="0 1 0 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+            <site name="imu_in_torso" size="0.01" pos="-0.03959 -0.00224 0.14792" />
+            <body name="left_shoulder_pitch_link" pos="0.005 0.14504 0.24686" quat="0.991445 0.130526 0 0">
+              <inertial pos="-0.00848887 0.0520413 -0.0243492" quat="0.588518 0.42395 -0.315463 0.611879" mass="1.09983" diaginertia="0.00500373 0.00492074 0.000863859" />
+              <joint name="left_shoulder_pitch_joint" range="-2.094 2.094" actuatorfrcrange="-45 45" damping="0" frictionloss="0" axis="0 1 0" limited="true" actuatorfrclimited="true" />
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_shoulder_pitch_link" />
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_shoulder_pitch_link" />
+              <geom name="left_shoulder_pitch_link_collision" size="0.0388907 0.0194411" pos="0.000184579 0.0397974 -0.0160118" quat="0.906221 0.422773 0.00523833 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+              <body name="left_shoulder_roll_link" pos="0 0.06 -0.03">
+                <inertial pos="-0.00241284 0.00873911 -0.109215" quat="0.713286 0.0304367 -0.0231726 0.699828" mass="1.24577" diaginertia="0.0182494 0.017986 0.00111107" />
+                <joint name="left_shoulder_roll_joint" range="-0.524 2.0944" actuatorfrcrange="-45 45" damping="0" frictionloss="0" axis="1 0 0" limited="true" actuatorfrclimited="true" />
+                <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_shoulder_roll_link" />
+                <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_shoulder_roll_link" />
+                <geom name="left_shoulder_roll_link_collision" size="0.0372357 0.0638721" pos="-0.000171147 0.00712731 -0.0640506" quat="0.998472 0.0552522 -0.001342 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+                <body name="left_shoulder_yaw_link" pos="0 0.0096 -0.12">
+                  <inertial pos="1.20538e-06 0.00991 -0.105494" quat="0.998886 0.0471947 -1.85281e-05 0.00027265" mass="0.961881" diaginertia="0.0115976 0.0115204 0.000550348" />
+                  <joint name="left_shoulder_yaw_joint" range="-1.484 1.484" actuatorfrcrange="-45 45" damping="0" frictionloss="0" limited="true" actuatorfrclimited="true" />
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_shoulder_yaw_link" />
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_shoulder_yaw_link" />
+                  <geom name="left_shoulder_yaw_link_collision" size="0.0339416 0.0202162" pos="9.52855e-10 0.000690626 -0.0921678" quat="0 1 0 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+                  <body name="left_elbow_link" pos="0 0 -0.11">
+                    <inertial pos="0.000133432 0.00197619 -0.0660705" quat="0.999986 0.00436297 -0.000310283 -0.00286884" mass="0.541924" diaginertia="0.00379637 0.00354108 0.000584203" />
+                    <joint name="left_elbow_joint" range="-2.0944 0.2094" actuatorfrcrange="-45 45" damping="0" frictionloss="0" axis="0 1 0" limited="true" actuatorfrclimited="true" />
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_elbow_link" />
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_elbow_link" />
+                    <geom name="left_elbow_link_collision" size="0.034581 0.0333714" pos="-6.34718e-11 2.0002e-07 -0.0320376" quat="0 1 0 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+                    <body name="left_wrist_yaw_link" pos="0 0 -0.11">
+                      <inertial pos="-6.66313e-06 0.00216261 -0.0194057" quat="0.997223 0.0744799 1.89878e-05 -1.32491e-05" mass="0.210902" diaginertia="0.00031034 0.000289059 0.000194885" />
+                      <joint name="left_wrist_yaw_joint" range="-1.484 1.484" actuatorfrcrange="-10 10" damping="0" frictionloss="0" limited="true" actuatorfrclimited="true" />
+                      <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_wrist_yaw_link" />
+                      <body name="left_wrist_pitch_link" pos="0 0 -0.055">
+                        <inertial pos="0.000183119 0.000764746 -0.0255401" quat="0.706728 -0.00333255 -0.00206119 0.707474" mass="0.552096" diaginertia="0.000919759 0.000910899 0.000232155" />
+                        <joint name="left_wrist_pitch_joint" range="-1.571 1.571" actuatorfrcrange="-10 10" damping="0" frictionloss="0" axis="0 1 0" limited="true" actuatorfrclimited="true" />
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_wrist_pitch_link" />
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.66667 0.66667 0.66667 1" mesh="left_wrist_pitch_link" />
+                        <geom name="left_wrist_pitch_link_collision" size="0.0263555 0.0281963" pos="-3.07435e-10 2.09035e-10 -0.025" quat="0 1 0 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+                        <body name="left_wrist_roll_link" pos="0 0 -0.05">
+                          <inertial pos="0.001294 -0.0027456 -0.0794465" quat="0.740735 -0.0196155 0.0098567 0.671438" mass="0.483976" diaginertia="0.0042108 0.00413124 0.00034004" />
+                          <joint name="left_wrist_roll_joint" range="-1.047 1.047" actuatorfrcrange="-10 10" damping="0" frictionloss="0" axis="1 0 0" limited="true" actuatorfrclimited="true" />
+                          <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="left_wrist_roll_link" />
+                          <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="left_wrist_roll_link" />
+                          <geom name="left_wrist_roll_link_collision" size="0.0293143 0.0579379" pos="0.00291781 -0.00280246 -0.0575601" quat="0.999909 -0.00586293 -0.0121539 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="right_shoulder_pitch_link" pos="0.005 -0.14504 0.24686" quat="0.991445 -0.130526 0 0">
+              <inertial pos="-0.00848887 -0.0520413 -0.0243492" quat="0.42395 0.588518 -0.611879 0.315463" mass="1.09983" diaginertia="0.00500373 0.00492074 0.000863859" />
+              <joint name="right_shoulder_pitch_joint" range="-2.094 2.094" actuatorfrcrange="-45 45" damping="0" frictionloss="0" axis="0 1 0" limited="true" actuatorfrclimited="true" />
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_shoulder_pitch_link" />
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_shoulder_pitch_link" />
+              <geom name="right_shoulder_pitch_link_collision" size="0.0388896 0.0194461" pos="3.54585e-05 -0.0398003 -0.0160105" quat="0.906238 -0.422767 0.00100604 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+              <body name="right_shoulder_roll_link" pos="0 -0.06 -0.03">
+                <inertial pos="-0.00241284 -0.00873911 -0.109215" quat="0.699828 -0.0231726 0.0304367 0.713286" mass="1.24577" diaginertia="0.0182494 0.017986 0.00111107" />
+                <joint name="right_shoulder_roll_joint" range="-2.0944 0.524" actuatorfrcrange="-45 45" damping="0" frictionloss="0" axis="1 0 0" limited="true" actuatorfrclimited="true" />
+                <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_shoulder_roll_link" />
+                <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_shoulder_roll_link" />
+                <geom name="right_shoulder_roll_link_collision" size="0.0371406 0.0647378" pos="0.000515778 -0.00708856 -0.0644872" quat="0.998492 -0.0547481 0.00398976 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+                <body name="right_shoulder_yaw_link" pos="0 -0.0096 -0.12">
+                  <inertial pos="1.20538e-06 -0.00991 -0.105494" quat="0.998886 -0.0471947 -1.85281e-05 -0.00027265" mass="0.961881" diaginertia="0.0115976 0.0115204 0.000550348" />
+                  <joint name="right_shoulder_yaw_joint" range="-1.484 1.484" actuatorfrcrange="-45 45" damping="0" frictionloss="0" limited="true" actuatorfrclimited="true" />
+                  <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_shoulder_yaw_link" />
+                  <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_shoulder_yaw_link" />
+                  <geom name="right_shoulder_yaw_link_collision" size="0.0339416 0.0202162" pos="-4.39899e-10 -0.000690621 -0.0921678" quat="0 1 0 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+                  <body name="right_elbow_link" pos="0 0 -0.11">
+                    <inertial pos="0.000133432 -0.00197619 -0.0660705" quat="0.999986 -0.00436297 -0.000310283 0.00286884" mass="0.541924" diaginertia="0.00379637 0.00354108 0.000584203" />
+                    <joint name="right_elbow_joint" range="-2.0944 0.2094" actuatorfrcrange="-45 45" damping="0" frictionloss="0" axis="0 1 0" limited="true" actuatorfrclimited="true" />
+                    <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_elbow_link" />
+                    <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_elbow_link" />
+                    <geom name="right_elbow_link_collision" size="0.0345806 0.0333718" pos="1.07726e-10 1.16402e-05 -0.0320376" quat="0 1 0 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+                    <body name="right_wrist_yaw_link" pos="0 0 -0.11">
+                      <inertial pos="-6.66313e-06 -0.00216261 -0.0194057" quat="0.997223 -0.0744799 1.89878e-05 1.32491e-05" mass="0.210902" diaginertia="0.00031034 0.000289059 0.000194885" />
+                      <joint name="right_wrist_yaw_joint" range="-1.484 1.484" actuatorfrcrange="-10 10" damping="0" frictionloss="0" limited="true" actuatorfrclimited="true" />
+                      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_wrist_yaw_link" />
+                      <body name="right_wrist_pitch_link" pos="0 0 -0.055">
+                        <inertial pos="0.000183119 -0.000764746 -0.0255401" quat="0.707474 -0.00206119 -0.00333255 0.706728" mass="0.552096" diaginertia="0.000919759 0.000910899 0.000232155" />
+                        <joint name="right_wrist_pitch_joint" range="-1.571 1.571" actuatorfrcrange="-10 10" damping="0" frictionloss="0" axis="0 1 0" limited="true" actuatorfrclimited="true" />
+                        <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_wrist_pitch_link" />
+                        <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_wrist_pitch_link" />
+                        <geom name="right_wrist_pitch_link_collision" size="0.0263555 0.0281963" pos="4.60377e-10 -5.84136e-10 -0.025" quat="0 1 0 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+                        <body name="right_wrist_roll_link" pos="0 0 -0.05">
+                          <inertial pos="0.001294 0.0027456 -0.0794465" quat="0.671438 0.0098567 -0.0196155 0.740735" mass="0.483976" diaginertia="0.0042108 0.00413124 0.00034004" />
+                          <joint name="right_wrist_roll_joint" range="-1.047 1.047" actuatorfrcrange="-10 10" damping="0" frictionloss="0" axis="1 0 0" limited="true" actuatorfrclimited="true" />
+                          <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_wrist_roll_link" />
+                          <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="right_wrist_roll_link" />
+                          <geom name="right_wrist_roll_link_collision" size="0.029323 0.0579256" pos="0.00316229 0.00280218 -0.0575584" quat="0.999932 0.00593355 -0.0100472 0" type="capsule" contype="0" conaffinity="0" condim="1" group="3" rgba="0.2 0.6 0.2 0.5" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </frame>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <pair geom1="floor" geom2="pelvis_collision" name="pelvis_collision__floor" />
+    <pair geom1="floor" geom2="left_hip_roll_link_collision" name="left_hip_roll_link_collision__floor" />
+    <pair geom1="floor" geom2="left_hip_yaw_link_collision" name="left_hip_yaw_link_collision__floor" />
+    <pair geom1="floor" geom2="left_knee_link_collision" name="left_knee_link_collision__floor" />
+    <pair geom1="floor" geom2="left_foot8_collision" name="left_foot8_floor" />
+    <pair geom1="floor" geom2="left_foot2_collision" name="left_foot2_floor" />
+    <pair geom1="floor" geom2="left_foot3_collision" name="left_foot3_floor" />
+    <pair geom1="floor" geom2="left_foot4_collision" name="left_foot4_floor" />
+    <pair geom1="floor" geom2="left_foot5_collision" name="left_foot5_floor" />
+    <pair geom1="floor" geom2="left_foot6_collision" name="left_foot6_floor" />
+    <pair geom1="floor" geom2="left_foot7_collision" name="left_foot7_floor" />
+    <pair geom1="floor" geom2="right_hip_roll_link_collision" name="right_hip_roll_link_collision__floor" />
+    <pair geom1="floor" geom2="right_hip_yaw_link_collision" name="right_hip_yaw_link_collision__floor" />
+    <pair geom1="floor" geom2="right_knee_link_collision" name="right_knee_link_collision__floor" />
+    <pair geom1="floor" geom2="right_foot8_collision" name="right_foot8_floor" />
+    <pair geom1="floor" geom2="right_foot2_collision" name="right_foot2_floor" />
+    <pair geom1="floor" geom2="right_foot3_collision" name="right_foot3_floor" />
+    <pair geom1="floor" geom2="right_foot4_collision" name="right_foot4_floor" />
+    <pair geom1="floor" geom2="right_foot5_collision" name="right_foot5_floor" />
+    <pair geom1="floor" geom2="right_foot6_collision" name="right_foot6_floor" />
+    <pair geom1="floor" geom2="right_foot7_collision" name="right_foot7_floor" />
+    <pair geom1="floor" geom2="torso_link_collision" name="torso_link_collision__floor" />
+    <pair geom1="floor" geom2="left_shoulder_pitch_link_collision" name="left_shoulder_pitch_link_collision__floor" />
+    <pair geom1="floor" geom2="left_shoulder_roll_link_collision" name="left_shoulder_roll_link_collision__floor" />
+    <pair geom1="floor" geom2="left_shoulder_yaw_link_collision" name="left_shoulder_yaw_link_collision__floor" />
+    <pair geom1="floor" geom2="left_elbow_link_collision" name="left_elbow_link_collision__floor" />
+    <pair geom1="floor" geom2="left_wrist_pitch_link_collision" name="left_wrist_pitch_link_collision__floor" />
+    <pair geom1="floor" geom2="left_wrist_roll_link_collision" name="left_wrist_roll_link_collision__floor" />
+    <pair geom1="floor" geom2="right_shoulder_pitch_link_collision" name="right_shoulder_pitch_link_collision__floor" />
+    <pair geom1="floor" geom2="right_shoulder_roll_link_collision" name="right_shoulder_roll_link_collision__floor" />
+    <pair geom1="floor" geom2="right_shoulder_yaw_link_collision" name="right_shoulder_yaw_link_collision__floor" />
+    <pair geom1="floor" geom2="right_elbow_link_collision" name="right_elbow_link_collision__floor" />
+    <pair geom1="floor" geom2="right_wrist_pitch_link_collision" name="right_wrist_pitch_link_collision__floor" />
+    <pair geom1="floor" geom2="right_wrist_roll_link_collision" name="right_wrist_roll_link_collision__floor" />
+    <pair geom1="pelvis_collision" geom2="left_knee_link_collision" name="pelvis_collision__left_knee_link_collision" condim="1" />
+    <pair geom1="pelvis_collision" geom2="left_foot8_collision" name="pelvis_collision__left_foot8_collision" friction="0.8 0.8" />
+    <pair geom1="pelvis_collision" geom2="left_foot2_collision" name="pelvis_collision__left_foot2_collision" friction="0.8 0.8" />
+    <pair geom1="pelvis_collision" geom2="left_foot3_collision" name="pelvis_collision__left_foot3_collision" friction="0.8 0.8" />
+    <pair geom1="pelvis_collision" geom2="left_foot4_collision" name="pelvis_collision__left_foot4_collision" friction="0.8 0.8" />
+    <pair geom1="pelvis_collision" geom2="left_foot5_collision" name="pelvis_collision__left_foot5_collision" friction="0.8 0.8" />
+    <pair geom1="pelvis_collision" geom2="left_foot6_collision" name="pelvis_collision__left_foot6_collision" friction="0.8 0.8" />
+    <pair geom1="pelvis_collision" geom2="left_foot7_collision" name="pelvis_collision__left_foot7_collision" friction="0.8 0.8" />
+    <pair geom1="pelvis_collision" geom2="right_knee_link_collision" name="pelvis_collision__right_knee_link_collision" condim="1" />
+    <pair geom1="pelvis_collision" geom2="right_foot8_collision" name="pelvis_collision__right_foot8_collision" friction="0.8 0.8" />
+    <pair geom1="pelvis_collision" geom2="right_foot2_collision" name="pelvis_collision__right_foot2_collision" friction="0.8 0.8" />
+    <pair geom1="pelvis_collision" geom2="right_foot3_collision" name="pelvis_collision__right_foot3_collision" friction="0.8 0.8" />
+    <pair geom1="pelvis_collision" geom2="right_foot4_collision" name="pelvis_collision__right_foot4_collision" friction="0.8 0.8" />
+    <pair geom1="pelvis_collision" geom2="right_foot5_collision" name="pelvis_collision__right_foot5_collision" friction="0.8 0.8" />
+    <pair geom1="pelvis_collision" geom2="right_foot6_collision" name="pelvis_collision__right_foot6_collision" friction="0.8 0.8" />
+    <pair geom1="pelvis_collision" geom2="right_foot7_collision" name="pelvis_collision__right_foot7_collision" friction="0.8 0.8" />
+    <pair geom1="pelvis_collision" geom2="left_shoulder_yaw_link_collision" name="pelvis_collision__left_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="pelvis_collision" geom2="left_elbow_link_collision" name="pelvis_collision__left_elbow_link_collision" condim="1" />
+    <pair geom1="pelvis_collision" geom2="left_wrist_pitch_link_collision" name="pelvis_collision__left_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="pelvis_collision" geom2="left_wrist_roll_link_collision" name="pelvis_collision__left_wrist_roll_link_collision" condim="1" />
+    <pair geom1="pelvis_collision" geom2="right_shoulder_yaw_link_collision" name="pelvis_collision__right_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="pelvis_collision" geom2="right_elbow_link_collision" name="pelvis_collision__right_elbow_link_collision" condim="1" />
+    <pair geom1="pelvis_collision" geom2="right_wrist_pitch_link_collision" name="pelvis_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="pelvis_collision" geom2="right_wrist_roll_link_collision" name="pelvis_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="left_foot8_collision" name="left_hip_roll_link_collision__left_foot8_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_roll_link_collision" geom2="left_foot2_collision" name="left_hip_roll_link_collision__left_foot2_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_roll_link_collision" geom2="left_foot3_collision" name="left_hip_roll_link_collision__left_foot3_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_roll_link_collision" geom2="left_foot4_collision" name="left_hip_roll_link_collision__left_foot4_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_roll_link_collision" geom2="left_foot5_collision" name="left_hip_roll_link_collision__left_foot5_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_roll_link_collision" geom2="left_foot6_collision" name="left_hip_roll_link_collision__left_foot6_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_roll_link_collision" geom2="left_foot7_collision" name="left_hip_roll_link_collision__left_foot7_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_hip_roll_link_collision" name="left_hip_roll_link_collision__right_hip_roll_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_hip_yaw_link_collision" name="left_hip_roll_link_collision__right_hip_yaw_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_knee_link_collision" name="left_hip_roll_link_collision__right_knee_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_foot8_collision" name="left_hip_roll_link_collision__right_foot8_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_foot2_collision" name="left_hip_roll_link_collision__right_foot2_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_foot3_collision" name="left_hip_roll_link_collision__right_foot3_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_foot4_collision" name="left_hip_roll_link_collision__right_foot4_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_foot5_collision" name="left_hip_roll_link_collision__right_foot5_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_foot6_collision" name="left_hip_roll_link_collision__right_foot6_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_foot7_collision" name="left_hip_roll_link_collision__right_foot7_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_roll_link_collision" geom2="torso_link_collision" name="left_hip_roll_link_collision__torso_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="left_shoulder_pitch_link_collision" name="left_hip_roll_link_collision__left_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="left_shoulder_roll_link_collision" name="left_hip_roll_link_collision__left_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="left_shoulder_yaw_link_collision" name="left_hip_roll_link_collision__left_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="left_elbow_link_collision" name="left_hip_roll_link_collision__left_elbow_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="left_wrist_pitch_link_collision" name="left_hip_roll_link_collision__left_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="left_wrist_roll_link_collision" name="left_hip_roll_link_collision__left_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_shoulder_pitch_link_collision" name="left_hip_roll_link_collision__right_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_shoulder_roll_link_collision" name="left_hip_roll_link_collision__right_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_shoulder_yaw_link_collision" name="left_hip_roll_link_collision__right_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_elbow_link_collision" name="left_hip_roll_link_collision__right_elbow_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_wrist_pitch_link_collision" name="left_hip_roll_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="left_hip_roll_link_collision" geom2="right_wrist_roll_link_collision" name="left_hip_roll_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_hip_roll_link_collision" name="left_hip_yaw_link_collision__right_hip_roll_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_hip_yaw_link_collision" name="left_hip_yaw_link_collision__right_hip_yaw_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_knee_link_collision" name="left_hip_yaw_link_collision__right_knee_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_foot8_collision" name="left_hip_yaw_link_collision__right_foot8_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_foot2_collision" name="left_hip_yaw_link_collision__right_foot2_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_foot3_collision" name="left_hip_yaw_link_collision__right_foot3_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_foot4_collision" name="left_hip_yaw_link_collision__right_foot4_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_foot5_collision" name="left_hip_yaw_link_collision__right_foot5_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_foot6_collision" name="left_hip_yaw_link_collision__right_foot6_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_foot7_collision" name="left_hip_yaw_link_collision__right_foot7_collision" friction="0.8 0.8" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="torso_link_collision" name="left_hip_yaw_link_collision__torso_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="left_shoulder_pitch_link_collision" name="left_hip_yaw_link_collision__left_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="left_shoulder_roll_link_collision" name="left_hip_yaw_link_collision__left_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="left_shoulder_yaw_link_collision" name="left_hip_yaw_link_collision__left_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="left_elbow_link_collision" name="left_hip_yaw_link_collision__left_elbow_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="left_wrist_pitch_link_collision" name="left_hip_yaw_link_collision__left_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="left_wrist_roll_link_collision" name="left_hip_yaw_link_collision__left_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_shoulder_pitch_link_collision" name="left_hip_yaw_link_collision__right_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_shoulder_roll_link_collision" name="left_hip_yaw_link_collision__right_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_shoulder_yaw_link_collision" name="left_hip_yaw_link_collision__right_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_elbow_link_collision" name="left_hip_yaw_link_collision__right_elbow_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_wrist_pitch_link_collision" name="left_hip_yaw_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="left_hip_yaw_link_collision" geom2="right_wrist_roll_link_collision" name="left_hip_yaw_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="right_hip_roll_link_collision" name="left_knee_link_collision__right_hip_roll_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="right_hip_yaw_link_collision" name="left_knee_link_collision__right_hip_yaw_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="right_knee_link_collision" name="left_knee_link_collision__right_knee_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="right_foot8_collision" name="left_knee_link_collision__right_foot8_collision" friction="0.8 0.8" />
+    <pair geom1="left_knee_link_collision" geom2="right_foot2_collision" name="left_knee_link_collision__right_foot2_collision" friction="0.8 0.8" />
+    <pair geom1="left_knee_link_collision" geom2="right_foot3_collision" name="left_knee_link_collision__right_foot3_collision" friction="0.8 0.8" />
+    <pair geom1="left_knee_link_collision" geom2="right_foot4_collision" name="left_knee_link_collision__right_foot4_collision" friction="0.8 0.8" />
+    <pair geom1="left_knee_link_collision" geom2="right_foot5_collision" name="left_knee_link_collision__right_foot5_collision" friction="0.8 0.8" />
+    <pair geom1="left_knee_link_collision" geom2="right_foot6_collision" name="left_knee_link_collision__right_foot6_collision" friction="0.8 0.8" />
+    <pair geom1="left_knee_link_collision" geom2="right_foot7_collision" name="left_knee_link_collision__right_foot7_collision" friction="0.8 0.8" />
+    <pair geom1="left_knee_link_collision" geom2="torso_link_collision" name="left_knee_link_collision__torso_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="left_shoulder_pitch_link_collision" name="left_knee_link_collision__left_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="left_shoulder_roll_link_collision" name="left_knee_link_collision__left_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="left_shoulder_yaw_link_collision" name="left_knee_link_collision__left_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="left_elbow_link_collision" name="left_knee_link_collision__left_elbow_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="left_wrist_pitch_link_collision" name="left_knee_link_collision__left_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="left_wrist_roll_link_collision" name="left_knee_link_collision__left_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="right_shoulder_pitch_link_collision" name="left_knee_link_collision__right_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="right_shoulder_roll_link_collision" name="left_knee_link_collision__right_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="right_shoulder_yaw_link_collision" name="left_knee_link_collision__right_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="right_elbow_link_collision" name="left_knee_link_collision__right_elbow_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="right_wrist_pitch_link_collision" name="left_knee_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="left_knee_link_collision" geom2="right_wrist_roll_link_collision" name="left_knee_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_foot8_collision" geom2="right_hip_roll_link_collision" name="left_foot8_collision__right_hip_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_hip_yaw_link_collision" name="left_foot8_collision__right_hip_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_knee_link_collision" name="left_foot8_collision__right_knee_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_foot8_collision" name="left_foot8_collision__right_foot8_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_foot2_collision" name="left_foot8_collision__right_foot2_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_foot3_collision" name="left_foot8_collision__right_foot3_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_foot4_collision" name="left_foot8_collision__right_foot4_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_foot5_collision" name="left_foot8_collision__right_foot5_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_foot6_collision" name="left_foot8_collision__right_foot6_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_foot7_collision" name="left_foot8_collision__right_foot7_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="torso_link_collision" name="left_foot8_collision__torso_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="left_shoulder_pitch_link_collision" name="left_foot8_collision__left_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="left_shoulder_roll_link_collision" name="left_foot8_collision__left_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="left_shoulder_yaw_link_collision" name="left_foot8_collision__left_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="left_elbow_link_collision" name="left_foot8_collision__left_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="left_wrist_pitch_link_collision" name="left_foot8_collision__left_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="left_wrist_roll_link_collision" name="left_foot8_collision__left_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_shoulder_pitch_link_collision" name="left_foot8_collision__right_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_shoulder_roll_link_collision" name="left_foot8_collision__right_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_shoulder_yaw_link_collision" name="left_foot8_collision__right_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_elbow_link_collision" name="left_foot8_collision__right_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_wrist_pitch_link_collision" name="left_foot8_collision__right_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot8_collision" geom2="right_wrist_roll_link_collision" name="left_foot8_collision__right_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_hip_roll_link_collision" name="left_foot2_collision__right_hip_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_hip_yaw_link_collision" name="left_foot2_collision__right_hip_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_knee_link_collision" name="left_foot2_collision__right_knee_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_foot8_collision" name="left_foot2_collision__right_foot8_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_foot2_collision" name="left_foot2_collision__right_foot2_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_foot3_collision" name="left_foot2_collision__right_foot3_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_foot4_collision" name="left_foot2_collision__right_foot4_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_foot5_collision" name="left_foot2_collision__right_foot5_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_foot6_collision" name="left_foot2_collision__right_foot6_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_foot7_collision" name="left_foot2_collision__right_foot7_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="torso_link_collision" name="left_foot2_collision__torso_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="left_shoulder_pitch_link_collision" name="left_foot2_collision__left_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="left_shoulder_roll_link_collision" name="left_foot2_collision__left_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="left_shoulder_yaw_link_collision" name="left_foot2_collision__left_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="left_elbow_link_collision" name="left_foot2_collision__left_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="left_wrist_pitch_link_collision" name="left_foot2_collision__left_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="left_wrist_roll_link_collision" name="left_foot2_collision__left_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_shoulder_pitch_link_collision" name="left_foot2_collision__right_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_shoulder_roll_link_collision" name="left_foot2_collision__right_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_shoulder_yaw_link_collision" name="left_foot2_collision__right_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_elbow_link_collision" name="left_foot2_collision__right_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_wrist_pitch_link_collision" name="left_foot2_collision__right_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot2_collision" geom2="right_wrist_roll_link_collision" name="left_foot2_collision__right_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_hip_roll_link_collision" name="left_foot3_collision__right_hip_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_hip_yaw_link_collision" name="left_foot3_collision__right_hip_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_knee_link_collision" name="left_foot3_collision__right_knee_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_foot8_collision" name="left_foot3_collision__right_foot8_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_foot2_collision" name="left_foot3_collision__right_foot2_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_foot3_collision" name="left_foot3_collision__right_foot3_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_foot4_collision" name="left_foot3_collision__right_foot4_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_foot5_collision" name="left_foot3_collision__right_foot5_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_foot6_collision" name="left_foot3_collision__right_foot6_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_foot7_collision" name="left_foot3_collision__right_foot7_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="torso_link_collision" name="left_foot3_collision__torso_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="left_shoulder_pitch_link_collision" name="left_foot3_collision__left_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="left_shoulder_roll_link_collision" name="left_foot3_collision__left_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="left_shoulder_yaw_link_collision" name="left_foot3_collision__left_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="left_elbow_link_collision" name="left_foot3_collision__left_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="left_wrist_pitch_link_collision" name="left_foot3_collision__left_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="left_wrist_roll_link_collision" name="left_foot3_collision__left_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_shoulder_pitch_link_collision" name="left_foot3_collision__right_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_shoulder_roll_link_collision" name="left_foot3_collision__right_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_shoulder_yaw_link_collision" name="left_foot3_collision__right_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_elbow_link_collision" name="left_foot3_collision__right_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_wrist_pitch_link_collision" name="left_foot3_collision__right_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot3_collision" geom2="right_wrist_roll_link_collision" name="left_foot3_collision__right_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_hip_roll_link_collision" name="left_foot4_collision__right_hip_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_hip_yaw_link_collision" name="left_foot4_collision__right_hip_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_knee_link_collision" name="left_foot4_collision__right_knee_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_foot8_collision" name="left_foot4_collision__right_foot8_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_foot2_collision" name="left_foot4_collision__right_foot2_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_foot3_collision" name="left_foot4_collision__right_foot3_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_foot4_collision" name="left_foot4_collision__right_foot4_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_foot5_collision" name="left_foot4_collision__right_foot5_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_foot6_collision" name="left_foot4_collision__right_foot6_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_foot7_collision" name="left_foot4_collision__right_foot7_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="torso_link_collision" name="left_foot4_collision__torso_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="left_shoulder_pitch_link_collision" name="left_foot4_collision__left_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="left_shoulder_roll_link_collision" name="left_foot4_collision__left_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="left_shoulder_yaw_link_collision" name="left_foot4_collision__left_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="left_elbow_link_collision" name="left_foot4_collision__left_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="left_wrist_pitch_link_collision" name="left_foot4_collision__left_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="left_wrist_roll_link_collision" name="left_foot4_collision__left_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_shoulder_pitch_link_collision" name="left_foot4_collision__right_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_shoulder_roll_link_collision" name="left_foot4_collision__right_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_shoulder_yaw_link_collision" name="left_foot4_collision__right_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_elbow_link_collision" name="left_foot4_collision__right_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_wrist_pitch_link_collision" name="left_foot4_collision__right_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot4_collision" geom2="right_wrist_roll_link_collision" name="left_foot4_collision__right_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_hip_roll_link_collision" name="left_foot5_collision__right_hip_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_hip_yaw_link_collision" name="left_foot5_collision__right_hip_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_knee_link_collision" name="left_foot5_collision__right_knee_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_foot8_collision" name="left_foot5_collision__right_foot8_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_foot2_collision" name="left_foot5_collision__right_foot2_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_foot3_collision" name="left_foot5_collision__right_foot3_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_foot4_collision" name="left_foot5_collision__right_foot4_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_foot5_collision" name="left_foot5_collision__right_foot5_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_foot6_collision" name="left_foot5_collision__right_foot6_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_foot7_collision" name="left_foot5_collision__right_foot7_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="torso_link_collision" name="left_foot5_collision__torso_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="left_shoulder_pitch_link_collision" name="left_foot5_collision__left_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="left_shoulder_roll_link_collision" name="left_foot5_collision__left_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="left_shoulder_yaw_link_collision" name="left_foot5_collision__left_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="left_elbow_link_collision" name="left_foot5_collision__left_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="left_wrist_pitch_link_collision" name="left_foot5_collision__left_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="left_wrist_roll_link_collision" name="left_foot5_collision__left_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_shoulder_pitch_link_collision" name="left_foot5_collision__right_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_shoulder_roll_link_collision" name="left_foot5_collision__right_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_shoulder_yaw_link_collision" name="left_foot5_collision__right_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_elbow_link_collision" name="left_foot5_collision__right_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_wrist_pitch_link_collision" name="left_foot5_collision__right_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot5_collision" geom2="right_wrist_roll_link_collision" name="left_foot5_collision__right_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_hip_roll_link_collision" name="left_foot6_collision__right_hip_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_hip_yaw_link_collision" name="left_foot6_collision__right_hip_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_knee_link_collision" name="left_foot6_collision__right_knee_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_foot8_collision" name="left_foot6_collision__right_foot8_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_foot2_collision" name="left_foot6_collision__right_foot2_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_foot3_collision" name="left_foot6_collision__right_foot3_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_foot4_collision" name="left_foot6_collision__right_foot4_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_foot5_collision" name="left_foot6_collision__right_foot5_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_foot6_collision" name="left_foot6_collision__right_foot6_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_foot7_collision" name="left_foot6_collision__right_foot7_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="torso_link_collision" name="left_foot6_collision__torso_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="left_shoulder_pitch_link_collision" name="left_foot6_collision__left_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="left_shoulder_roll_link_collision" name="left_foot6_collision__left_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="left_shoulder_yaw_link_collision" name="left_foot6_collision__left_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="left_elbow_link_collision" name="left_foot6_collision__left_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="left_wrist_pitch_link_collision" name="left_foot6_collision__left_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="left_wrist_roll_link_collision" name="left_foot6_collision__left_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_shoulder_pitch_link_collision" name="left_foot6_collision__right_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_shoulder_roll_link_collision" name="left_foot6_collision__right_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_shoulder_yaw_link_collision" name="left_foot6_collision__right_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_elbow_link_collision" name="left_foot6_collision__right_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_wrist_pitch_link_collision" name="left_foot6_collision__right_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot6_collision" geom2="right_wrist_roll_link_collision" name="left_foot6_collision__right_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_hip_roll_link_collision" name="left_foot7_collision__right_hip_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_hip_yaw_link_collision" name="left_foot7_collision__right_hip_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_knee_link_collision" name="left_foot7_collision__right_knee_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_foot8_collision" name="left_foot7_collision__right_foot8_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_foot2_collision" name="left_foot7_collision__right_foot2_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_foot3_collision" name="left_foot7_collision__right_foot3_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_foot4_collision" name="left_foot7_collision__right_foot4_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_foot5_collision" name="left_foot7_collision__right_foot5_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_foot6_collision" name="left_foot7_collision__right_foot6_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_foot7_collision" name="left_foot7_collision__right_foot7_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="torso_link_collision" name="left_foot7_collision__torso_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="left_shoulder_pitch_link_collision" name="left_foot7_collision__left_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="left_shoulder_roll_link_collision" name="left_foot7_collision__left_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="left_shoulder_yaw_link_collision" name="left_foot7_collision__left_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="left_elbow_link_collision" name="left_foot7_collision__left_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="left_wrist_pitch_link_collision" name="left_foot7_collision__left_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="left_wrist_roll_link_collision" name="left_foot7_collision__left_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_shoulder_pitch_link_collision" name="left_foot7_collision__right_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_shoulder_roll_link_collision" name="left_foot7_collision__right_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_shoulder_yaw_link_collision" name="left_foot7_collision__right_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_elbow_link_collision" name="left_foot7_collision__right_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_wrist_pitch_link_collision" name="left_foot7_collision__right_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="left_foot7_collision" geom2="right_wrist_roll_link_collision" name="left_foot7_collision__right_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_hip_roll_link_collision" geom2="right_foot8_collision" name="right_hip_roll_link_collision__right_foot8_collision" friction="0.8 0.8" />
+    <pair geom1="right_hip_roll_link_collision" geom2="right_foot2_collision" name="right_hip_roll_link_collision__right_foot2_collision" friction="0.8 0.8" />
+    <pair geom1="right_hip_roll_link_collision" geom2="right_foot3_collision" name="right_hip_roll_link_collision__right_foot3_collision" friction="0.8 0.8" />
+    <pair geom1="right_hip_roll_link_collision" geom2="right_foot4_collision" name="right_hip_roll_link_collision__right_foot4_collision" friction="0.8 0.8" />
+    <pair geom1="right_hip_roll_link_collision" geom2="right_foot5_collision" name="right_hip_roll_link_collision__right_foot5_collision" friction="0.8 0.8" />
+    <pair geom1="right_hip_roll_link_collision" geom2="right_foot6_collision" name="right_hip_roll_link_collision__right_foot6_collision" friction="0.8 0.8" />
+    <pair geom1="right_hip_roll_link_collision" geom2="right_foot7_collision" name="right_hip_roll_link_collision__right_foot7_collision" friction="0.8 0.8" />
+    <pair geom1="right_hip_roll_link_collision" geom2="torso_link_collision" name="right_hip_roll_link_collision__torso_link_collision" condim="1" />
+    <pair geom1="right_hip_roll_link_collision" geom2="left_shoulder_pitch_link_collision" name="right_hip_roll_link_collision__left_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="right_hip_roll_link_collision" geom2="left_shoulder_roll_link_collision" name="right_hip_roll_link_collision__left_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="right_hip_roll_link_collision" geom2="left_shoulder_yaw_link_collision" name="right_hip_roll_link_collision__left_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="right_hip_roll_link_collision" geom2="left_elbow_link_collision" name="right_hip_roll_link_collision__left_elbow_link_collision" condim="1" />
+    <pair geom1="right_hip_roll_link_collision" geom2="left_wrist_pitch_link_collision" name="right_hip_roll_link_collision__left_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="right_hip_roll_link_collision" geom2="left_wrist_roll_link_collision" name="right_hip_roll_link_collision__left_wrist_roll_link_collision" condim="1" />
+    <pair geom1="right_hip_roll_link_collision" geom2="right_shoulder_pitch_link_collision" name="right_hip_roll_link_collision__right_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="right_hip_roll_link_collision" geom2="right_shoulder_roll_link_collision" name="right_hip_roll_link_collision__right_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="right_hip_roll_link_collision" geom2="right_shoulder_yaw_link_collision" name="right_hip_roll_link_collision__right_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="right_hip_roll_link_collision" geom2="right_elbow_link_collision" name="right_hip_roll_link_collision__right_elbow_link_collision" condim="1" />
+    <pair geom1="right_hip_roll_link_collision" geom2="right_wrist_pitch_link_collision" name="right_hip_roll_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="right_hip_roll_link_collision" geom2="right_wrist_roll_link_collision" name="right_hip_roll_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="right_hip_yaw_link_collision" geom2="torso_link_collision" name="right_hip_yaw_link_collision__torso_link_collision" condim="1" />
+    <pair geom1="right_hip_yaw_link_collision" geom2="left_shoulder_pitch_link_collision" name="right_hip_yaw_link_collision__left_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="right_hip_yaw_link_collision" geom2="left_shoulder_roll_link_collision" name="right_hip_yaw_link_collision__left_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="right_hip_yaw_link_collision" geom2="left_shoulder_yaw_link_collision" name="right_hip_yaw_link_collision__left_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="right_hip_yaw_link_collision" geom2="left_elbow_link_collision" name="right_hip_yaw_link_collision__left_elbow_link_collision" condim="1" />
+    <pair geom1="right_hip_yaw_link_collision" geom2="left_wrist_pitch_link_collision" name="right_hip_yaw_link_collision__left_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="right_hip_yaw_link_collision" geom2="left_wrist_roll_link_collision" name="right_hip_yaw_link_collision__left_wrist_roll_link_collision" condim="1" />
+    <pair geom1="right_hip_yaw_link_collision" geom2="right_shoulder_pitch_link_collision" name="right_hip_yaw_link_collision__right_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="right_hip_yaw_link_collision" geom2="right_shoulder_roll_link_collision" name="right_hip_yaw_link_collision__right_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="right_hip_yaw_link_collision" geom2="right_shoulder_yaw_link_collision" name="right_hip_yaw_link_collision__right_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="right_hip_yaw_link_collision" geom2="right_elbow_link_collision" name="right_hip_yaw_link_collision__right_elbow_link_collision" condim="1" />
+    <pair geom1="right_hip_yaw_link_collision" geom2="right_wrist_pitch_link_collision" name="right_hip_yaw_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="right_hip_yaw_link_collision" geom2="right_wrist_roll_link_collision" name="right_hip_yaw_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="right_knee_link_collision" geom2="torso_link_collision" name="right_knee_link_collision__torso_link_collision" condim="1" />
+    <pair geom1="right_knee_link_collision" geom2="left_shoulder_pitch_link_collision" name="right_knee_link_collision__left_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="right_knee_link_collision" geom2="left_shoulder_roll_link_collision" name="right_knee_link_collision__left_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="right_knee_link_collision" geom2="left_shoulder_yaw_link_collision" name="right_knee_link_collision__left_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="right_knee_link_collision" geom2="left_elbow_link_collision" name="right_knee_link_collision__left_elbow_link_collision" condim="1" />
+    <pair geom1="right_knee_link_collision" geom2="left_wrist_pitch_link_collision" name="right_knee_link_collision__left_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="right_knee_link_collision" geom2="left_wrist_roll_link_collision" name="right_knee_link_collision__left_wrist_roll_link_collision" condim="1" />
+    <pair geom1="right_knee_link_collision" geom2="right_shoulder_pitch_link_collision" name="right_knee_link_collision__right_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="right_knee_link_collision" geom2="right_shoulder_roll_link_collision" name="right_knee_link_collision__right_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="right_knee_link_collision" geom2="right_shoulder_yaw_link_collision" name="right_knee_link_collision__right_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="right_knee_link_collision" geom2="right_elbow_link_collision" name="right_knee_link_collision__right_elbow_link_collision" condim="1" />
+    <pair geom1="right_knee_link_collision" geom2="right_wrist_pitch_link_collision" name="right_knee_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="right_knee_link_collision" geom2="right_wrist_roll_link_collision" name="right_knee_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="right_foot8_collision" geom2="torso_link_collision" name="right_foot8_collision__torso_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot8_collision" geom2="left_shoulder_pitch_link_collision" name="right_foot8_collision__left_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot8_collision" geom2="left_shoulder_roll_link_collision" name="right_foot8_collision__left_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot8_collision" geom2="left_shoulder_yaw_link_collision" name="right_foot8_collision__left_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot8_collision" geom2="left_elbow_link_collision" name="right_foot8_collision__left_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot8_collision" geom2="left_wrist_pitch_link_collision" name="right_foot8_collision__left_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot8_collision" geom2="left_wrist_roll_link_collision" name="right_foot8_collision__left_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot8_collision" geom2="right_shoulder_pitch_link_collision" name="right_foot8_collision__right_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot8_collision" geom2="right_shoulder_roll_link_collision" name="right_foot8_collision__right_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot8_collision" geom2="right_shoulder_yaw_link_collision" name="right_foot8_collision__right_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot8_collision" geom2="right_elbow_link_collision" name="right_foot8_collision__right_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot8_collision" geom2="right_wrist_pitch_link_collision" name="right_foot8_collision__right_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot8_collision" geom2="right_wrist_roll_link_collision" name="right_foot8_collision__right_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot2_collision" geom2="torso_link_collision" name="right_foot2_collision__torso_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot2_collision" geom2="left_shoulder_pitch_link_collision" name="right_foot2_collision__left_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot2_collision" geom2="left_shoulder_roll_link_collision" name="right_foot2_collision__left_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot2_collision" geom2="left_shoulder_yaw_link_collision" name="right_foot2_collision__left_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot2_collision" geom2="left_elbow_link_collision" name="right_foot2_collision__left_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot2_collision" geom2="left_wrist_pitch_link_collision" name="right_foot2_collision__left_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot2_collision" geom2="left_wrist_roll_link_collision" name="right_foot2_collision__left_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot2_collision" geom2="right_shoulder_pitch_link_collision" name="right_foot2_collision__right_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot2_collision" geom2="right_shoulder_roll_link_collision" name="right_foot2_collision__right_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot2_collision" geom2="right_shoulder_yaw_link_collision" name="right_foot2_collision__right_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot2_collision" geom2="right_elbow_link_collision" name="right_foot2_collision__right_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot2_collision" geom2="right_wrist_pitch_link_collision" name="right_foot2_collision__right_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot2_collision" geom2="right_wrist_roll_link_collision" name="right_foot2_collision__right_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot3_collision" geom2="torso_link_collision" name="right_foot3_collision__torso_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot3_collision" geom2="left_shoulder_pitch_link_collision" name="right_foot3_collision__left_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot3_collision" geom2="left_shoulder_roll_link_collision" name="right_foot3_collision__left_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot3_collision" geom2="left_shoulder_yaw_link_collision" name="right_foot3_collision__left_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot3_collision" geom2="left_elbow_link_collision" name="right_foot3_collision__left_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot3_collision" geom2="left_wrist_pitch_link_collision" name="right_foot3_collision__left_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot3_collision" geom2="left_wrist_roll_link_collision" name="right_foot3_collision__left_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot3_collision" geom2="right_shoulder_pitch_link_collision" name="right_foot3_collision__right_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot3_collision" geom2="right_shoulder_roll_link_collision" name="right_foot3_collision__right_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot3_collision" geom2="right_shoulder_yaw_link_collision" name="right_foot3_collision__right_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot3_collision" geom2="right_elbow_link_collision" name="right_foot3_collision__right_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot3_collision" geom2="right_wrist_pitch_link_collision" name="right_foot3_collision__right_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot3_collision" geom2="right_wrist_roll_link_collision" name="right_foot3_collision__right_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot4_collision" geom2="torso_link_collision" name="right_foot4_collision__torso_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot4_collision" geom2="left_shoulder_pitch_link_collision" name="right_foot4_collision__left_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot4_collision" geom2="left_shoulder_roll_link_collision" name="right_foot4_collision__left_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot4_collision" geom2="left_shoulder_yaw_link_collision" name="right_foot4_collision__left_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot4_collision" geom2="left_elbow_link_collision" name="right_foot4_collision__left_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot4_collision" geom2="left_wrist_pitch_link_collision" name="right_foot4_collision__left_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot4_collision" geom2="left_wrist_roll_link_collision" name="right_foot4_collision__left_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot4_collision" geom2="right_shoulder_pitch_link_collision" name="right_foot4_collision__right_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot4_collision" geom2="right_shoulder_roll_link_collision" name="right_foot4_collision__right_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot4_collision" geom2="right_shoulder_yaw_link_collision" name="right_foot4_collision__right_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot4_collision" geom2="right_elbow_link_collision" name="right_foot4_collision__right_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot4_collision" geom2="right_wrist_pitch_link_collision" name="right_foot4_collision__right_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot4_collision" geom2="right_wrist_roll_link_collision" name="right_foot4_collision__right_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot5_collision" geom2="torso_link_collision" name="right_foot5_collision__torso_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot5_collision" geom2="left_shoulder_pitch_link_collision" name="right_foot5_collision__left_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot5_collision" geom2="left_shoulder_roll_link_collision" name="right_foot5_collision__left_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot5_collision" geom2="left_shoulder_yaw_link_collision" name="right_foot5_collision__left_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot5_collision" geom2="left_elbow_link_collision" name="right_foot5_collision__left_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot5_collision" geom2="left_wrist_pitch_link_collision" name="right_foot5_collision__left_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot5_collision" geom2="left_wrist_roll_link_collision" name="right_foot5_collision__left_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot5_collision" geom2="right_shoulder_pitch_link_collision" name="right_foot5_collision__right_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot5_collision" geom2="right_shoulder_roll_link_collision" name="right_foot5_collision__right_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot5_collision" geom2="right_shoulder_yaw_link_collision" name="right_foot5_collision__right_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot5_collision" geom2="right_elbow_link_collision" name="right_foot5_collision__right_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot5_collision" geom2="right_wrist_pitch_link_collision" name="right_foot5_collision__right_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot5_collision" geom2="right_wrist_roll_link_collision" name="right_foot5_collision__right_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot6_collision" geom2="torso_link_collision" name="right_foot6_collision__torso_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot6_collision" geom2="left_shoulder_pitch_link_collision" name="right_foot6_collision__left_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot6_collision" geom2="left_shoulder_roll_link_collision" name="right_foot6_collision__left_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot6_collision" geom2="left_shoulder_yaw_link_collision" name="right_foot6_collision__left_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot6_collision" geom2="left_elbow_link_collision" name="right_foot6_collision__left_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot6_collision" geom2="left_wrist_pitch_link_collision" name="right_foot6_collision__left_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot6_collision" geom2="left_wrist_roll_link_collision" name="right_foot6_collision__left_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot6_collision" geom2="right_shoulder_pitch_link_collision" name="right_foot6_collision__right_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot6_collision" geom2="right_shoulder_roll_link_collision" name="right_foot6_collision__right_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot6_collision" geom2="right_shoulder_yaw_link_collision" name="right_foot6_collision__right_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot6_collision" geom2="right_elbow_link_collision" name="right_foot6_collision__right_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot6_collision" geom2="right_wrist_pitch_link_collision" name="right_foot6_collision__right_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot6_collision" geom2="right_wrist_roll_link_collision" name="right_foot6_collision__right_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot7_collision" geom2="torso_link_collision" name="right_foot7_collision__torso_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot7_collision" geom2="left_shoulder_pitch_link_collision" name="right_foot7_collision__left_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot7_collision" geom2="left_shoulder_roll_link_collision" name="right_foot7_collision__left_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot7_collision" geom2="left_shoulder_yaw_link_collision" name="right_foot7_collision__left_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot7_collision" geom2="left_elbow_link_collision" name="right_foot7_collision__left_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot7_collision" geom2="left_wrist_pitch_link_collision" name="right_foot7_collision__left_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot7_collision" geom2="left_wrist_roll_link_collision" name="right_foot7_collision__left_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot7_collision" geom2="right_shoulder_pitch_link_collision" name="right_foot7_collision__right_shoulder_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot7_collision" geom2="right_shoulder_roll_link_collision" name="right_foot7_collision__right_shoulder_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot7_collision" geom2="right_shoulder_yaw_link_collision" name="right_foot7_collision__right_shoulder_yaw_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot7_collision" geom2="right_elbow_link_collision" name="right_foot7_collision__right_elbow_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot7_collision" geom2="right_wrist_pitch_link_collision" name="right_foot7_collision__right_wrist_pitch_link_collision" friction="0.8 0.8" />
+    <pair geom1="right_foot7_collision" geom2="right_wrist_roll_link_collision" name="right_foot7_collision__right_wrist_roll_link_collision" friction="0.8 0.8" />
+    <pair geom1="torso_link_collision" geom2="left_elbow_link_collision" name="torso_link_collision__left_elbow_link_collision" condim="1" />
+    <pair geom1="torso_link_collision" geom2="left_wrist_pitch_link_collision" name="torso_link_collision__left_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="torso_link_collision" geom2="left_wrist_roll_link_collision" name="torso_link_collision__left_wrist_roll_link_collision" condim="1" />
+    <pair geom1="torso_link_collision" geom2="right_elbow_link_collision" name="torso_link_collision__right_elbow_link_collision" condim="1" />
+    <pair geom1="torso_link_collision" geom2="right_wrist_pitch_link_collision" name="torso_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="torso_link_collision" geom2="right_wrist_roll_link_collision" name="torso_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_shoulder_pitch_link_collision" geom2="left_wrist_pitch_link_collision" name="left_shoulder_pitch_link_collision__left_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="left_shoulder_pitch_link_collision" geom2="left_wrist_roll_link_collision" name="left_shoulder_pitch_link_collision__left_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_shoulder_pitch_link_collision" geom2="right_shoulder_pitch_link_collision" name="left_shoulder_pitch_link_collision__right_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="left_shoulder_pitch_link_collision" geom2="right_shoulder_roll_link_collision" name="left_shoulder_pitch_link_collision__right_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="left_shoulder_pitch_link_collision" geom2="right_shoulder_yaw_link_collision" name="left_shoulder_pitch_link_collision__right_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="left_shoulder_pitch_link_collision" geom2="right_elbow_link_collision" name="left_shoulder_pitch_link_collision__right_elbow_link_collision" condim="1" />
+    <pair geom1="left_shoulder_pitch_link_collision" geom2="right_wrist_pitch_link_collision" name="left_shoulder_pitch_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="left_shoulder_pitch_link_collision" geom2="right_wrist_roll_link_collision" name="left_shoulder_pitch_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_shoulder_roll_link_collision" geom2="left_wrist_pitch_link_collision" name="left_shoulder_roll_link_collision__left_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="left_shoulder_roll_link_collision" geom2="left_wrist_roll_link_collision" name="left_shoulder_roll_link_collision__left_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_shoulder_roll_link_collision" geom2="right_shoulder_pitch_link_collision" name="left_shoulder_roll_link_collision__right_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="left_shoulder_roll_link_collision" geom2="right_shoulder_roll_link_collision" name="left_shoulder_roll_link_collision__right_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="left_shoulder_roll_link_collision" geom2="right_shoulder_yaw_link_collision" name="left_shoulder_roll_link_collision__right_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="left_shoulder_roll_link_collision" geom2="right_elbow_link_collision" name="left_shoulder_roll_link_collision__right_elbow_link_collision" condim="1" />
+    <pair geom1="left_shoulder_roll_link_collision" geom2="right_wrist_pitch_link_collision" name="left_shoulder_roll_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="left_shoulder_roll_link_collision" geom2="right_wrist_roll_link_collision" name="left_shoulder_roll_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_shoulder_yaw_link_collision" geom2="left_wrist_roll_link_collision" name="left_shoulder_yaw_link_collision__left_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_shoulder_yaw_link_collision" geom2="right_shoulder_pitch_link_collision" name="left_shoulder_yaw_link_collision__right_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="left_shoulder_yaw_link_collision" geom2="right_shoulder_roll_link_collision" name="left_shoulder_yaw_link_collision__right_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="left_shoulder_yaw_link_collision" geom2="right_shoulder_yaw_link_collision" name="left_shoulder_yaw_link_collision__right_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="left_shoulder_yaw_link_collision" geom2="right_elbow_link_collision" name="left_shoulder_yaw_link_collision__right_elbow_link_collision" condim="1" />
+    <pair geom1="left_shoulder_yaw_link_collision" geom2="right_wrist_pitch_link_collision" name="left_shoulder_yaw_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="left_shoulder_yaw_link_collision" geom2="right_wrist_roll_link_collision" name="left_shoulder_yaw_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_elbow_link_collision" geom2="right_shoulder_pitch_link_collision" name="left_elbow_link_collision__right_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="left_elbow_link_collision" geom2="right_shoulder_roll_link_collision" name="left_elbow_link_collision__right_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="left_elbow_link_collision" geom2="right_shoulder_yaw_link_collision" name="left_elbow_link_collision__right_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="left_elbow_link_collision" geom2="right_elbow_link_collision" name="left_elbow_link_collision__right_elbow_link_collision" condim="1" />
+    <pair geom1="left_elbow_link_collision" geom2="right_wrist_pitch_link_collision" name="left_elbow_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="left_elbow_link_collision" geom2="right_wrist_roll_link_collision" name="left_elbow_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_wrist_pitch_link_collision" geom2="right_shoulder_pitch_link_collision" name="left_wrist_pitch_link_collision__right_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="left_wrist_pitch_link_collision" geom2="right_shoulder_roll_link_collision" name="left_wrist_pitch_link_collision__right_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="left_wrist_pitch_link_collision" geom2="right_shoulder_yaw_link_collision" name="left_wrist_pitch_link_collision__right_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="left_wrist_pitch_link_collision" geom2="right_elbow_link_collision" name="left_wrist_pitch_link_collision__right_elbow_link_collision" condim="1" />
+    <pair geom1="left_wrist_pitch_link_collision" geom2="right_wrist_pitch_link_collision" name="left_wrist_pitch_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="left_wrist_pitch_link_collision" geom2="right_wrist_roll_link_collision" name="left_wrist_pitch_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="left_wrist_roll_link_collision" geom2="right_shoulder_pitch_link_collision" name="left_wrist_roll_link_collision__right_shoulder_pitch_link_collision" condim="1" />
+    <pair geom1="left_wrist_roll_link_collision" geom2="right_shoulder_roll_link_collision" name="left_wrist_roll_link_collision__right_shoulder_roll_link_collision" condim="1" />
+    <pair geom1="left_wrist_roll_link_collision" geom2="right_shoulder_yaw_link_collision" name="left_wrist_roll_link_collision__right_shoulder_yaw_link_collision" condim="1" />
+    <pair geom1="left_wrist_roll_link_collision" geom2="right_elbow_link_collision" name="left_wrist_roll_link_collision__right_elbow_link_collision" condim="1" />
+    <pair geom1="left_wrist_roll_link_collision" geom2="right_wrist_pitch_link_collision" name="left_wrist_roll_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="left_wrist_roll_link_collision" geom2="right_wrist_roll_link_collision" name="left_wrist_roll_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="right_shoulder_pitch_link_collision" geom2="right_wrist_pitch_link_collision" name="right_shoulder_pitch_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="right_shoulder_pitch_link_collision" geom2="right_wrist_roll_link_collision" name="right_shoulder_pitch_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="right_shoulder_roll_link_collision" geom2="right_wrist_pitch_link_collision" name="right_shoulder_roll_link_collision__right_wrist_pitch_link_collision" condim="1" />
+    <pair geom1="right_shoulder_roll_link_collision" geom2="right_wrist_roll_link_collision" name="right_shoulder_roll_link_collision__right_wrist_roll_link_collision" condim="1" />
+    <pair geom1="right_shoulder_yaw_link_collision" geom2="right_wrist_roll_link_collision" name="right_shoulder_yaw_link_collision__right_wrist_roll_link_collision" condim="1" />
+  </contact>
+  <actuator>
+    <general name="left_hip_pitch_joint" joint="left_hip_pitch_joint" ctrlrange="-5.618 4.571" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="60" biasprm="0 -60 -10" />
+    <general name="left_hip_roll_joint" joint="left_hip_roll_joint" ctrlrange="-3.4189 4.571" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="60" biasprm="0 -60 -10" />
+    <general name="left_hip_yaw_joint" joint="left_hip_yaw_joint" ctrlrange="-1.9854 3.033" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="100" biasprm="0 -100 -4" />
+    <general name="left_knee_joint" joint="left_knee_joint" ctrlrange="-1.409 3.294" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="100" biasprm="0 -100 -6" />
+    <general name="left_ankle_pitch_joint" joint="left_ankle_pitch_joint" ctrlrange="-1.68792 1.33882" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="55.2" biasprm="0 -55.2 -6" />
+    <general name="left_ankle_roll_joint" joint="left_ankle_roll_joint" ctrlrange="-1.07702 1.07702" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="55.2" biasprm="0 -55.2 -8" />
+    <general name="right_hip_pitch_joint" joint="right_hip_pitch_joint" ctrlrange="-5.618 4.571" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="60" biasprm="0 -60 -10" />
+    <general name="right_hip_roll_joint" joint="right_hip_roll_joint" ctrlrange="-4.571 3.4189" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="60" biasprm="0 -60 -10" />
+    <general name="right_hip_yaw_joint" joint="right_hip_yaw_joint" ctrlrange="-3.033 1.9854" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="100" biasprm="0 -100 -4" />
+    <general name="right_knee_joint" joint="right_knee_joint" ctrlrange="-1.409 3.294" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="100" biasprm="0 -100 -6" />
+    <general name="right_ankle_pitch_joint" joint="right_ankle_pitch_joint" ctrlrange="-1.68792 1.33882" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="55.2" biasprm="0 -55.2 -6" />
+    <general name="right_ankle_roll_joint" joint="right_ankle_roll_joint" ctrlrange="-1.07702 1.07702" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="55.2" biasprm="0 -55.2 -8" />
+    <general name="waist_yaw_joint" joint="waist_yaw_joint" ctrlrange="-4.045 4.045" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="48" biasprm="0 -48 -2" />
+    <general name="left_shoulder_pitch_joint" joint="left_shoulder_pitch_joint" ctrlrange="-3.0315 3.0315" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="48" biasprm="0 -48 -2" />
+    <general name="left_shoulder_roll_joint" joint="left_shoulder_roll_joint" ctrlrange="-1.4615 3.0319" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="48" biasprm="0 -48 -2" />
+    <general name="left_shoulder_yaw_joint" joint="left_shoulder_yaw_joint" ctrlrange="-2.4215 2.4215" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="48" biasprm="0 -48 -2" />
+    <general name="left_elbow_joint" joint="left_elbow_joint" ctrlrange="-3.0319 1.1469" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="48" biasprm="0 -48 -2" />
+    <general name="left_wrist_yaw_joint" joint="left_wrist_yaw_joint" ctrlrange="-1.734 1.734" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="40" biasprm="0 -40 -2" />
+    <general name="left_wrist_pitch_joint" joint="left_wrist_pitch_joint" ctrlrange="-1.821 1.821" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="40" biasprm="0 -40 -2" />
+    <general name="left_wrist_roll_joint" joint="left_wrist_roll_joint" ctrlrange="-1.297 1.297" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="40" biasprm="0 -40 -2" />
+    <general name="right_shoulder_pitch_joint" joint="right_shoulder_pitch_joint" ctrlrange="-3.0315 3.0315" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="48" biasprm="0 -48 -2" />
+    <general name="right_shoulder_roll_joint" joint="right_shoulder_roll_joint" ctrlrange="-3.0319 1.4615" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="48" biasprm="0 -48 -2" />
+    <general name="right_shoulder_yaw_joint" joint="right_shoulder_yaw_joint" ctrlrange="-2.4215 2.4215" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="48" biasprm="0 -48 -2" />
+    <general name="right_elbow_joint" joint="right_elbow_joint" ctrlrange="-3.0319 1.1469" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="48" biasprm="0 -48 -2" />
+    <general name="right_wrist_yaw_joint" joint="right_wrist_yaw_joint" ctrlrange="-1.734 1.734" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="40" biasprm="0 -40 -2" />
+    <general name="right_wrist_pitch_joint" joint="right_wrist_pitch_joint" ctrlrange="-1.821 1.821" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="40" biasprm="0 -40 -2" />
+    <general name="right_wrist_roll_joint" joint="right_wrist_roll_joint" ctrlrange="-1.297 1.297" ctrllimited="true" forcelimited="false" biastype="affine" gainprm="40" biasprm="0 -40 -2" />
+  </actuator>
+</mujoco>

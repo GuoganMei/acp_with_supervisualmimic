@@ -110,6 +110,11 @@ tools/download_data.sh     # G1 description + 40 LAFAN1 G1 clips, RP1 meshes + M
 (pinned commit) and copies the capsule-collision MJCF of [`assets/rp1_28dof_mjlab`](assets/rp1_28dof_mjlab) next to
 them (`data/rp1_28dof_mjlab/`), which is the model PartyMimic and the evaluator simulate.
 
+The T3_27dof adapter (`--robot t3_27dof`), its model assets and the reusable SuperMimic H5 → NPZ conversion are
+documented in [T3_27dof integration](docs/t3_27dof.md).
+For launching T3 training from a local agent on DLC, see [DLC training guide](docs/dlc_training.md)
+(remote SOMA NPZ data, code snapshots, submission, logs and resume).
+
 ## Data
 
 Every clip is public:

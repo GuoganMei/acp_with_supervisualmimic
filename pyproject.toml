@@ -18,6 +18,9 @@ dependencies = [
   "pillow",
 ]
 
+[project.optional-dependencies]
+data = ["h5py>=3.8"]
+
 [tool.uv]
 required-environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
 # CUDA 12.8 torch (Blackwell-capable); pinned to versions tested with this code.

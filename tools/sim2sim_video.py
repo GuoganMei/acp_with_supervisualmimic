@@ -40,6 +40,11 @@ def median_clip(split_dir: str, stem: str | None = None) -> dict:
 def scene_model(xml: str, boxes: int = 0, box_rgba=(0.66, 0.60, 0.52, 1.0)) -> mujoco.MjModel:
     """The robot on a checker floor; ``boxes`` adds that many mocap boxes ``terrain<i>`` (tools/terrain_video.py)."""
     spec = mujoco.MjSpec.from_file(xml)
+    for light in list(spec.lights):
+        spec.delete(light)
+    for texture in list(spec.textures):
+        if texture.type == mujoco.mjtTexture.mjTEXTURE_SKYBOX:
+            spec.delete(texture)
     for i in range(boxes):
         b = spec.worldbody.add_body(name=f"terrain{i}", mocap=True)  # at the origin: the scene extent sets the lighting
         b.add_geom(name=f"terrain{i}", type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.05, 0.05, 0.05], rgba=list(box_rgba),
@@ -50,8 +55,11 @@ def scene_model(xml: str, boxes: int = 0, box_rgba=(0.66, 0.60, 0.52, 1.0)) -> m
                      rgb1=[0.93, 0.95, 0.98], rgb2=[0.78, 0.84, 0.92], width=512, height=3072)
     mat = spec.add_material(name="grid", texrepeat=[1, 1], reflectance=0.02)
     mat.textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = tex.name
-    spec.worldbody.add_geom(name="floor", type=mujoco.mjtGeom.mjGEOM_PLANE, size=[0, 0, 0.05], material="grid",
-                            contype=0, conaffinity=0)
+    floor = next((g for g in spec.geoms if g.name == "floor"), None)
+    if floor is None:
+        floor = spec.worldbody.add_geom(name="floor", type=mujoco.mjtGeom.mjGEOM_PLANE, size=[0, 0, 0.05])
+    floor.material = "grid"
+    floor.contype, floor.conaffinity = 0, 0
     spec.worldbody.add_light(pos=[0, 0, 5], dir=[0.3, 0.2, -1], diffuse=[0.55, 0.55, 0.55], castshadow=True,
                              type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL)
     spec.visual.headlight.ambient = [0.35, 0.35, 0.35]

@@ -87,6 +87,8 @@ uv run python tools/data/t3_h5_to_npz.py --out "$DATASET_DIR" --verify-only
 
 ## 后续远程训练
 
+MM 停走/转向与带显式地形的 MotionBricks 楼梯混合数据，见 [数据适配说明](t3_mm_stairs.md)。
+
 从本地 agent 提交 DLC 任务的完整流程、默认配置和续训方法见 [DLC 启动训练文档](dlc_training.md)。
 
 将适配后的 PartyMimic 代码和模型同步到远程、准备好本仓库依赖后，直接读取已生成的 `clips/`：

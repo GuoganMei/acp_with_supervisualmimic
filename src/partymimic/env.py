@@ -18,6 +18,7 @@ from mjlab.sim import MujocoCfg, Simulation, SimulationCfg
 from mjlab.terrains import TerrainEntityCfg
 
 from . import terrain
+from .sampling import TerrainFlatPools
 from .dr import DomainRandomizer, XiLayout
 from .mdp import MAX_STEP_REWARD, MDP, flatten_state
 from .motion import CONTROL_DT, MotionLib
@@ -108,7 +109,7 @@ class TrackingSim:
     def __init__(self, sim_cfg: SimulationCfg, num_envs: int, robot: RobotSpec, motion: MotionLib, mdp: MDP,
                  device: str, gamma: float = 0.99, eval_mode: bool = False, max_episode_steps: int = 500,
                  reset_noise: bool = True, randomize: bool | None = None, fail_reset: float = 0.0, div_k: int = 0,
-                 div_tau: float = 0.5):  # fmt: skip
+                 div_tau: float = 0.5, terrain_flat_split: bool = False):  # fmt: skip
         """``randomize`` (default: not eval_mode) switches domain randomization, observation noise and
         delay, and pushes; ``eval_mode`` switches evaluation bookkeeping (no auto-reset, episode starts
         exactly on the reference)."""
@@ -127,6 +128,12 @@ class TrackingSim:
         self.max_episode_steps = max_episode_steps if not eval_mode else 10**9
         self.reset_noise = reset_noise and not eval_mode
         dev = self.device
+        self.reset_pools = None
+        self.all_env_ids = torch.arange(self.N, device=dev)
+        if terrain_flat_split:
+            if eval_mode or not terrain.enabled or motion.clip_has_terrain is None:
+                raise ValueError("--terrain_flat_split requires training with loaded explicit terrain")
+            self.reset_pools = TerrainFlatPools(motion.clip_has_terrain[motion.bin_clip], self.N)
         self.default_q = self.robot.data.default_joint_pos[0].clone()
         self.alpha = torch.tensor(robot.action_scale_list(), device=dev)
 
@@ -170,6 +177,8 @@ class TrackingSim:
         self.G_max = MAX_STEP_REWARD / (1 - gamma)
         self.bin_G = torch.full((motion.num_bins,), 0.0, device=dev)
         self.bin_w_avg = torch.full((motion.num_bins,), 1.0 / motion.num_bins, device=dev)
+        if self.reset_pools is not None:
+            self.bin_w_avg = self.reset_pools.normalize(self.bin_w_avg)
         # InstantTrack: share of resets sent one bin before recent failure points (per-bin termination rate)
         self.fail_reset = fail_reset
         # train.py --reset_alloc lp: an alloc.Allocator's share (alloc_lambda) is mixed into the reset distribution; with
@@ -184,6 +193,8 @@ class TrackingSim:
         self.div_p = None
         if div_k > 0:
             lab = motion.bin_clusters(div_k)
+            if self.reset_pools is not None:
+                lab = lab + div_k * self.reset_pools.bin_group
             n_c = torch.bincount(lab, minlength=div_k).float()
             mass = torch.where(n_c > 0, n_c.clamp(min=1) ** div_tau, torch.zeros_like(n_c))
             self.div_p = (mass / mass.sum())[lab] / n_c[lab]
@@ -211,29 +222,41 @@ class TrackingSim:
         return (p, R, root_v[:, :3].clone(), w, d.joint_pos.clone(), d.joint_vel.clone())
 
     # ------------------------------------------------------------------ reset
-    def sample_frames(self, n: int, gate: torch.Tensor | None = None) -> tuple[torch.Tensor, torch.Tensor]:
+    def sample_frames(self, n: int, gate: torch.Tensor | None = None,
+                      env_ids: torch.Tensor | None = None) -> tuple[torch.Tensor, torch.Tensor]:
         """``gate`` (reset_masked): a 0-dim bool; the running average bin_w_avg only advances where it is true (the
         eager reset samples only when an episode ended)."""
         m = self.motion
-        soft = torch.softmax(-25.0 * self.bin_G / self.G_max, 0)
+        pools = self.reset_pools
+        logits = -25.0 * self.bin_G / self.G_max
+        soft = torch.softmax(logits, 0) if pools is None else pools.softmax(logits)
         if gate is None:
             self.bin_w_avg.mul_(0.999).add_(0.001 * soft)
         else:
             self.bin_w_avg.copy_(torch.where(gate, self.bin_w_avg * 0.999 + 0.001 * soft, self.bin_w_avg))
         floor = 1.0 / m.num_bins if self.div_p is None else self.div_p
+        history = self.bin_w_avg / self.bin_w_avg.sum()
+        if pools is not None:
+            floor = pools.normalize(torch.ones_like(soft) if self.div_p is None else self.div_p)
+            history = pools.normalize(self.bin_w_avg)
         if self.alloc is not None and self.alloc_lambda > 0 and not self.alloc_last:
             probs = (1 - self.alloc_lambda) * floor + self.alloc_lambda * self.alloc.bin_probs()
         else:
-            probs = 0.5 * floor + 0.4 * soft + 0.1 * self.bin_w_avg / self.bin_w_avg.sum()
+            probs = 0.5 * floor + 0.4 * soft + 0.1 * history
         if self.fail_reset > 0:
             fail = torch.zeros_like(self.bin_fail).index_add_(0, self.bin_prev, self.bin_fail)
-            fail = fail / fail.sum().clamp(min=1e-6)
+            fail = fail / fail.sum().clamp(min=1e-6) if pools is None else pools.normalize(fail, probs)
             probs = (1 - self.fail_reset) * probs + self.fail_reset * torch.where(fail.sum() > 0, fail, probs)
         if self.alloc is not None and self.alloc_lambda > 0 and self.alloc_last:
             probs = (1 - self.alloc_lambda) * probs + self.alloc_lambda * self.alloc.bin_probs()
         if self.alloc is not None:
             self.alloc.record_mixed(probs)
-        bins = torch.multinomial(probs, n, replacement=True)
+        if pools is None:
+            bins = torch.multinomial(probs, n, replacement=True)
+        else:
+            if env_ids is None:
+                raise ValueError("Environment IDs are required for split sampling")
+            bins = pools.sample(probs, env_ids)
         start = m.bin_start[bins]
         clip_end = m.clip_end[m.bin_clip[bins]]
         end = torch.minimum(start + 50, clip_end)  # keep >= 1 step before the clip end
@@ -247,7 +270,7 @@ class TrackingSim:
         n = len(env_ids)
         dev = self.device
         if frames is None:
-            frames, bins = self.sample_frames(n)
+            frames, bins = self.sample_frames(n, env_ids=env_ids)
         else:
             bins = self.motion.frame_bin[frames]
         m, c = self.motion, self.spec.dr
@@ -296,7 +319,7 @@ class TrackingSim:
         d = mask
         d1 = d.unsqueeze(-1)
         if frames is None:
-            frames, bins = self.sample_frames(N, gate=d.any())
+            frames, bins = self.sample_frames(N, gate=d.any(), env_ids=self.all_env_ids)
         else:
             bins = m.frame_bin[frames]
         p, R, v, w, q, qd = (x.clone() for x in m.ref_state(frames))

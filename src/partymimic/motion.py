@@ -184,11 +184,12 @@ class MotionLib:
         return self.body_p[f], self.body_R[f], self.body_v[f], self.body_w[f]
 
     terrain_boxes: torch.Tensor | None = None  # --terrain: (num_clips, terrain.BOXES, terrain.BOX), set_terrain
+    clip_has_terrain: torch.Tensor | None = None
 
     def set_terrain(self, motion_dir: str) -> int:
         """Load the clips' terrain (terrain.load) before set_ref_contact; returns the number of terrain clips."""
-        self.terrain_boxes, n = terrain.load(motion_dir, self.names, self.device)
-        return n
+        self.terrain_boxes, self.clip_has_terrain = terrain.load(motion_dir, self.names, self.device)
+        return int(self.clip_has_terrain.sum())
 
     interface = "joint"
     obs_err = "none"  # --obs_err: error block of the joint interface (mdp.obs_err_dim)

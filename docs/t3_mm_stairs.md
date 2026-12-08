@@ -45,7 +45,31 @@ H5 的 `terrain/box_center`、`box_half_extents` 和 `box_quaternion_wxyz` 转�
 
 `terrain.json` 的 key 与 NPZ stem 严格一致，覆盖全部动作；MM 条目为空列表，楼梯条目为真实
 box 列表。开启 `--terrain` 时可直接加载，不触发地形推断，也不会因推断移动动作文件。
-`index.json` 保留各来源和类别，但本次没有修改采样器或设置平地/楼梯比例。
+`index.json` 保留各来源和类别。默认采样仍不设置平地/楼梯比例；训练时可用下面的环境分组开关。
+
+## 平地 / 地形环境各半
+
+训练添加 `--terrain --terrain_flat_split`，并指定此数据集的 `clips/`：前半环境固定采空地形条目，
+后半环境固定采非空地形条目。4096 环境即平地、楼梯各 2048 个，异步重置不会改变所属组。
+开关要求偶数环境、已有的显式 `terrain.json`，且平地和地形两组都有动作；不触发地形推断。
+
+每组内部继续按 1 秒 bin 抽起点。多样性使用该组出现的特征簇计算簇质量，当前回报 softmax、
+历史难度、失败点分布分别在组内归一化后混合。某组没有失败统计时只回退到该组基础分布，
+楼梯困难或频繁失败不会占用平地环境。普通重置和 CUDA Graph 的 masked 重置均执行相同分组。
+此开关暂不与 `--reset_alloc lp` 或 `--start_alloc lp` 组合。
+
+每个仿真步写入 replay 的两类 transition 数量相同。replay minibatch 仍均匀抽样，策略还会过滤
+片尾不足想象长度的起点，因此不承诺每个优化 batch 严格各半。训练 CSV 增加 `flat_env_share`、
+两组即时奖励与失败终止占比，以及最近一次策略更新有效起点的 `pi_flat_share`。
+平地池包含 walk、brake、stand、turn，不代表纯 walk 获得一半环境。
+
+验证命令（仿真检查只读远程动作数据，不创建训练优化器）：
+
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -p test_split_sampling.py -v
+PM_SPLIT_TEST_MOTION_DIR=/path/to/clips PYTHONPATH=src \
+  python -m unittest discover -s tests -p test_split_sampling.py -v
+```
 
 已生成并全量回读验证 2,604 条、1,176,704 帧，均为 50 Hz，按帧数/帧率计约 6.537 小时：
 

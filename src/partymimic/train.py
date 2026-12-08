@@ -190,7 +190,17 @@ parser.add_argument("--terrain", action="store_true",
 parser.add_argument("--terrain_soft", type=float, default=0.0,
                     help="edge width (m) of the boxes in the height scan (sigmoid edges: gradients of the scan in x, y "
                          "and heading through the world model); 0: hard edges. Contacts and rewards use the hard boxes")
+parser.add_argument("--terrain_flat_split", action="store_true",
+                    help="pin half the environments to flat clips and half to terrain clips; reset components are "
+                         "normalized within each pool; replay minibatches remain uniformly sampled")
 args = parser.parse_args()
+if args.terrain_flat_split:
+    if not args.terrain or args.num_envs < 2 or args.num_envs % 2:
+        parser.error("--terrain_flat_split requires --terrain and a positive even --num_envs")
+    if args.reset_alloc != "none" or args.start_alloc != "none":
+        parser.error("--terrain_flat_split currently requires --reset_alloc none --start_alloc none")
+    if not os.path.isfile(os.path.join(args.motion_dir or REPO, "terrain.json")):
+        parser.error("--terrain_flat_split requires --motion_dir with an existing explicit terrain.json")
 if args.kp_skip is None:
     args.kp_skip = args.interface == "sparse5"
 if args.kp_aux is None:
@@ -244,6 +254,11 @@ motion = MotionLib.from_dir(args.motion_dir or robot.motion_dir, robot, kin, dev
 motion.set_interface(args.interface, robot.tracked_bodies, args.obs_err)
 if args.terrain:
     print(f"terrain: {motion.set_terrain(args.motion_dir or robot.motion_dir)} of {len(motion.names)} clips", flush=True)
+    if args.terrain_flat_split:
+        with open(os.path.join(args.motion_dir, "terrain.json")) as stream:
+            explicit_names = json.load(stream)
+        if not set(motion.names).issubset(explicit_names):
+            raise ValueError("--terrain_flat_split requires an explicit terrain entry for every loaded clip")
 layout = XiLayout(robot, dev)
 normalize_xi = layout.normalize
 _rc, _s = RewardCfg(), args.std_scale
@@ -562,6 +577,7 @@ def wm_update():
 
 HOOK = os.environ.get("PM_HOOK")  # diagnostics: a script exec'd in these globals before the listed iterations
 HOOK_AT = {int(x) for x in os.environ.get("PM_HOOK_AT", "").split(",") if x}
+PI_FLAT_SHARE = torch.zeros((), device=ldev)
 
 
 def sample_valid_starts(B: int):
@@ -583,6 +599,8 @@ def sample_valid_starts(B: int):
     j = torch.arange(B, device=f.device)
     nv = ok.sum().clamp(min=1)
     idx = order[torch.where(j < nv, j, j % nv)]
+    if args.terrain_flat_split:
+        PI_FLAT_SHARE.copy_((~motion.clip_has_terrain[motion.clip_id[f[idx]]]).float().mean())
     return {k: v[idx] for k, v in s.items()}, {k: v[idx] for k, v in h.items()}
 
 
@@ -865,7 +883,10 @@ sim_cfg = make_sim(robot)
 mdp.reward, mdp.termination, mdp.obs = torch.compile(mdp.reward), torch.compile(mdp.termination), torch.compile(mdp.obs)
 motion.goal = torch.compile(motion.goal)
 env = TrackingSim(sim_cfg, args.num_envs, robot, motion, mdp, dev, gamma=args.gamma, fail_reset=args.fail_reset,
-                  div_k=args.div_k, div_tau=args.div_tau)
+                  div_k=args.div_k, div_tau=args.div_tau, terrain_flat_split=args.terrain_flat_split)
+if args.terrain_flat_split:
+    print(f"terrain_flat_split: {args.num_envs // 2} flat + {args.num_envs // 2} terrain environments; "
+          f"{int((~motion.clip_has_terrain).sum())} flat + {int(motion.clip_has_terrain.sum())} terrain clips", flush=True)
 env.set_act_lag(*ACT_LAG)
 CKPT_AT = {int(x) for x in args.ckpt_at.split(",") if x}
 PROFILE = os.environ.get("PM_PROFILE") == "1"  # time the physics substep and the phases of an iteration
@@ -933,6 +954,13 @@ def _collect_core():
     CG["f"].copy_(env.f), CG["ep_step"].copy_(env.ep_step), CG["a_prev"].copy_(env.a_prev)
     env.f, env.ep_step, env.a_prev = CG["f"], CG["ep_step"], CG["a_prev"]
     core = {"done": out["done"], "term": out["term"], "f": out["f"], "r_mean": out["r"].mean() / 0.1}
+    if args.terrain_flat_split:
+        flat = ~motion.clip_has_terrain[motion.clip_id[out["f"]]]
+        core["flat_share"] = flat.float().mean()
+        for name, group in (("flat", flat), ("terrain", ~flat)):
+            core[name + "_reward"] = (out["r"] * group).sum() / (args.num_envs // 2) / 0.1
+            core[name + "_term"] = (out["term"] & group).float().sum()
+            core[name + "_done"] = (out["done"] & group).float().sum()
     if ALLOC is not None:
         ALLOC.observe(out["f"], out["r"], out["term"])
     out = env.step_tail_masked(out)  # writes f, ep_step, a_prev in place
@@ -998,6 +1026,9 @@ def collect(n_steps: int, stats: dict):
         # every step appends; steps without an ended episode carry NaN means (skipped in the log)
         for k_s, k_c in (("ep_len", "ep_len"), ("ep_ret", "ep_ret"), ("term", "term_sum"), ("done", "done_sum")):
             stats[k_s].append(core[k_c].clone())
+        if args.terrain_flat_split:
+            for key in ("flat_share", "flat_reward", "terrain_reward", "flat_term", "terrain_term", "flat_done", "terrain_done"):
+                stats.setdefault(key, []).append(core[key].clone())
 
 
 assert not env.push_enabled, "the collection graph: no pushes"
@@ -1205,12 +1236,15 @@ if start_it == 0:
     log_f.write("iteration,wall_h,sim_steps,wm_loss,wm_err8,pi_loss,v_loss,imag_rew,pi_gradnorm,imag_survival,sim_rew,ep_len,ep_ret_norm,term_frac,it_per_s,lr"
                 ",pi_lr,pi_mult,nonfinite" + (",wm_skip,v_skip" if args.wm_guard > 0 or args.v_guard > 0 else "")
                 + (",v_sat" if args.v_clip > 0 else "")
-                + (",al_ent,al_top1,al_n_on,al_n_cool,al_noise" if ALLOC is not None else "") + "\n")  # fmt: skip
+                + (",al_ent,al_top1,al_n_on,al_n_cool,al_noise" if ALLOC is not None else "")
+                + (",flat_env_share,flat_sim_rew,terrain_sim_rew,flat_term_frac,terrain_term_frac,pi_flat_share"
+                   if args.terrain_flat_split else "") + "\n")  # fmt: skip
     log_f.flush()
 LOG_EXTRA = "pi_lr" in open(log_path).readline()  # lr = base LR; pi_lr = policy LR (x pi_mult)
 LOG_SKIP = "wm_skip" in open(log_path).readline()
 LOG_VSAT = "v_sat" in open(log_path).readline()
 LOG_ALLOC = "al_ent" in open(log_path).readline()
+LOG_SPLIT = "flat_env_share" in open(log_path).readline()
 # periodic checkpoints hold only the deployed policy (what the evaluators read) and are written by one background writer
 # (a failed write is re-raised in the training loop or at the end, at most 2 queued); last.pt is written at the end
 CKPT_POOL, CKPT_PENDING = ThreadPoolExecutor(max_workers=1), []
@@ -1323,6 +1357,11 @@ for it in range(start_it, args.iterations):
         AL_DIAG = ALLOC.diag() if ALLOC is not None else None
         if LOG_ALLOC:
             extra += [AL_DIAG[k] for k in ("ent", "top1", "n_learn", "n_stuck", "noise")]
+        if LOG_SPLIT:
+            split_terms = [sum(float(v) for v in stats[g + "_term"]) /
+                           max(sum(float(v) for v in stats[g + "_done"]), 1) for g in ("flat", "terrain")]
+            extra += [mean(stats["flat_share"]), mean(stats["flat_reward"]), mean(stats["terrain_reward"]),
+                      *split_terms, float(PI_FLAT_SHARE)]
         log_f.write(",".join(f"{x:.6g}" if isinstance(x, float) else str(x) for x in row + extra) + "\n")
         deadline = args.lr_decay_by > 0 and it + 1 >= args.lr_decay_by
         if args.lr_decay_ret > 0 and DECAY_AT[0] is None and (row[12] >= args.lr_decay_ret or deadline):
@@ -1337,6 +1376,8 @@ for it in range(start_it, args.iterations):
               + (" | kp_aux rms {:.4f}".format(*KP_DIAG.tolist()) if args.kp_aux > 0 else "")
               + (" | alloc ent {ent:.2f} top {top1:.2f} on {n_learn} cooled {n_stuck}".format(**AL_DIAG) if AL_DIAG is not None else "")
               + (f" | v_sat {float(V_SAT):.3f}" if args.v_clip > 0 else "")
+              + (f" | flat_env {mean(stats['flat_share']):.3f} pi_flat {float(PI_FLAT_SHARE):.3f}"
+                 if args.terrain_flat_split else "")
               + (f" | skipped wm {int(WM_SKIP)} v {int(V_SKIP)}" if args.wm_guard > 0 or args.v_guard > 0 else ""), flush=True)  # fmt: skip
         WM_SKIP.zero_(), V_SKIP.zero_()
         stats = {k: [] for k in stats}

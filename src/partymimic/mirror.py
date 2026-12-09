@@ -27,7 +27,7 @@ class Mirror:
         self.sign = torch.tensor(robot.mirror_sign or sign, device=device)
         self.M = torch.diag(torch.tensor([1.0, -1.0, 1.0], device=device))
         self.xi_slices = xi_slices
-        unknown = set(xi_slices) - {"friction", "joint_offset", "com", "payload", "terrain"}
+        unknown = set(xi_slices) - {"friction", "joint_offset", "com", "payload", "terrain", "kp", "kd", "armature"}
         assert not unknown, f"mirror of sim-context entries {unknown} not defined"
 
     def joints(self, x: torch.Tensor) -> torch.Tensor:
@@ -46,6 +46,9 @@ class Mirror:
         out[..., c.start + 1] = -xi[..., c.start + 1]  # lateral COM offset
         if "payload" in self.xi_slices:  # left / right wrist
             out[..., self.xi_slices["payload"]] = xi[..., self.xi_slices["payload"]].flip(-1)
+        for name in ("kp", "kd", "armature"):
+            if name in self.xi_slices:
+                out[..., self.xi_slices[name]] = xi[..., self.xi_slices[name]][..., self.perm]
         if "terrain" in self.xi_slices:
             out[..., self.xi_slices["terrain"]] = terrain.mirror(xi[..., self.xi_slices["terrain"]])
         return out

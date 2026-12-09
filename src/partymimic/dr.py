@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import math
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
 import mujoco
@@ -50,6 +50,8 @@ class DomainRandCfg:
     pd_gain_scale: tuple[tuple[tuple[int, ...], tuple[float, float], tuple[float, float]], ...] = ()
     """(actuator ids, kp scale range, kd scale range), per joint and episode."""
     armature_range: tuple[float, float] | None = None
+    armature_startup: bool = False
+    """Keep sampled armature across episode resets (SuperMimic MotorDR lifecycle)."""
     damping_range: tuple[float, float] | None = None
     """Per-joint scale of the rotor armature / passive joint damping, per episode."""
     push_interval_s: tuple[float, float] | None = None
@@ -77,6 +79,22 @@ def _match(patterns: dict[str, float], names, default: float = 0.0) -> list[floa
                 val = v
         out.append(val)
     return out
+
+
+def with_motor_dr(robot: RobotSpec) -> RobotSpec:
+    """SuperMimic T3 MotorDR: independent reset PD scales and startup armature scales."""
+    if robot.name != "t3_27dof":
+        raise ValueError("--motor_dr currently requires t3_27dof")
+    acts = robot.robot_cfg().articulation.actuators
+    if len(acts) != robot.num_joints or any(a.target_names_expr != (n,) for a, n in zip(acts, robot.joint_names)):
+        raise ValueError("MotorDR requires one position actuator per joint in joint order")
+    upper = tuple(i for i, n in enumerate(robot.joint_names) if re.search("shoulder|elbow|wrist", n))
+    lower = tuple(i for i, n in enumerate(robot.joint_names) if re.search("waist|hip|knee|ankle", n))
+    if set(upper + lower) != set(range(robot.num_joints)):
+        raise ValueError("MotorDR has no range for one or more joints")
+    return replace(robot, dr=replace(robot.dr, pd_gain_scale=((upper, (0.9, 1.1), (0.9, 1.1)),
+                                                             (lower, (0.8, 1.2), (0.8, 1.2))),
+                                    armature_range=(0.8, 1.2), armature_startup=True))
 
 
 class XiLayout:
@@ -114,8 +132,13 @@ class XiLayout:
                 [max((c.solref_timeconst[1] - c.solref_timeconst[0]) / 2, 1e-6),
                  max((c.solref_dampratio[1] - c.solref_dampratio[0]) / 2, 1e-6)])  # fmt: skip
         if c.pd_gain_scale:
-            add("kp", [1.0] * J, [0.2] * J)
-            add("kd", [1.0] * J, [0.5] * J)
+            acts = robot.robot_cfg().articulation.actuators
+            for key, offset in (("kp", 1), ("kd", 2)):
+                ranges = {pat: entry[offset] for entry in c.pd_gain_scale for i in entry[0]
+                          for pat in acts[i].target_names_expr}
+                center = _match({pat: sum(r) / 2 for pat, r in ranges.items()}, robot.joint_names, 1.0)
+                half = _match({pat: max((r[1] - r[0]) / 2, 1e-6) for pat, r in ranges.items()}, robot.joint_names, 1.0)
+                add(key, center, half)
         if c.armature_range is not None:
             add("armature", [sum(c.armature_range) / 2] * J, [(c.armature_range[1] - c.armature_range[0]) / 2] * J)
         if c.damping_range is not None:
@@ -174,16 +197,34 @@ class DomainRandomizer:
             alpha = (math.log(c.link_mass_range[0]) / 2, math.log(c.link_mass_range[1]) / 2)
             self._terms.append((dr.pseudo_inertia, cfg, dict(alpha_range=alpha)))
             self.link_body_ids = ent.indexing.body_ids[[ent.body_names.index(b) for b in layout.link_bodies]]
-        for act_ids, kp, kd in c.pd_gain_scale:
-            cfg = SceneEntityCfg("robot", actuator_ids=list(act_ids))
-            self._terms.append((dr.pd_gains, cfg, dict(kp_range=kp, kd_range=kd, operation="scale")))
-        if c.armature_range is not None:
+        if c.pd_gain_scale:
+            from mjlab.actuator import BuiltinPositionActuator
+
+            by_name = {}
+            kp_ranges, kd_ranges = {}, {}
+            for act_ids, kp, kd in c.pd_gain_scale:
+                for i in act_ids:
+                    act = ent.actuators[i]
+                    if not isinstance(act, BuiltinPositionActuator):
+                        raise ValueError("Capturable PD randomization requires BuiltinPositionActuator")
+                    for name, ctrl in zip(act.target_names, act.global_ctrl_ids.tolist(), strict=True):
+                        by_name[name], kp_ranges[name], kd_ranges[name] = ctrl, kp, kd
+            self.pd_joint_ids = torch.tensor([i for i, n in enumerate(robot.joint_names) if n in by_name], device=dev)
+            names = [robot.joint_names[i] for i in self.pd_joint_ids.tolist()]
+            self.pd_ctrl_ids = torch.tensor([by_name[n] for n in names], device=dev)
+            self.kp_ranges = torch.tensor([kp_ranges[n] for n in names], device=dev)
+            self.kd_ranges = torch.tensor([kd_ranges[n] for n in names], device=dev)
+        if c.armature_range is not None and not c.armature_startup:
             cfg = SceneEntityCfg("robot", joint_names=(".*",))
             self._terms.append((dr.joint_armature, cfg, dict(ranges=c.armature_range, operation="scale", shared_random=False)))
         if c.damping_range is not None:
             cfg = SceneEntityCfg("robot", joint_names=(".*",))
             self._terms.append((dr.joint_damping, cfg, dict(ranges=c.damping_range, operation="scale", shared_random=False)))
         fields = {"geom_friction"}
+        if c.pd_gain_scale:
+            fields.update(("actuator_gainprm", "actuator_biasprm"))
+        if c.armature_range is not None and c.armature_startup:
+            fields.add("dof_armature")
         if c.com_mass_range is None and not eval_mode:
             fields.add("body_ipos")
         if c.wrist_payload > 0:
@@ -228,15 +269,41 @@ class DomainRandomizer:
             b = self.wrist_body_ids
             sim.model.body_mass[:, b] = sim.get_default_field("body_mass")[b] + kg
             sim.recompute_constants(RecomputeLevel.set_const)
+        if c.armature_range is not None and c.armature_startup and not self.eval_mode:
+            cfg = SceneEntityCfg("robot", joint_names=(".*",))
+            cfg.resolve(self.env.scene)
+            dr.joint_armature(self.env, None, asset_cfg=cfg, ranges=c.armature_range,
+                              operation="scale", shared_random=False)
+            sim.recompute_constants(RecomputeLevel.set_const_0)
+            xi[:, self.layout.slices["armature"]] = (sim.model.dof_armature[:, self.dof_ids]
+                                                      / sim.get_default_field("dof_armature")[self.dof_ids])
+
+    def _reset_pd(self, xi: torch.Tensor, mask: torch.Tensor):
+        sim, ids, joints = self.env.sim, self.pd_ctrl_ids, self.pd_joint_ids
+        shape = (xi.shape[0], len(ids))
+        kp = self.kp_ranges[:, 0] + torch.rand(shape, device=xi.device) * self.kp_ranges.diff(dim=-1).squeeze(-1)
+        kd = self.kd_ranges[:, 0] + torch.rand(shape, device=xi.device) * self.kd_ranges.diff(dim=-1).squeeze(-1)
+        gain, bias = sim.model.actuator_gainprm, sim.model.actuator_biasprm
+        default_gain, default_bias = sim.get_default_field("actuator_gainprm"), sim.get_default_field("actuator_biasprm")
+        m = mask[:, None]
+        gain[:, ids, 0] = torch.where(m, default_gain[ids, 0] * kp, gain[:, ids, 0])
+        bias[:, ids, 1] = torch.where(m, default_bias[ids, 1] * kp, bias[:, ids, 1])
+        bias[:, ids, 2] = torch.where(m, default_bias[ids, 2] * kd, bias[:, ids, 2])
+        for key, actual in (("kp", gain[:, ids, 0] / default_gain[ids, 0]),
+                            ("kd", bias[:, ids, 2] / default_bias[ids, 2])):
+            sl = self.layout.slices[key]
+            xi[:, sl.start + joints] = actual
 
     # ------------------------------------------------------------------ per episode
     def reset_masked(self, xi: torch.Tensor, mask: torch.Tensor):
-        """reset() of the worlds where mask is true (joint offsets only; TrackingSim.reset_masked checks the config)."""
+        """Capturable encoder-offset and implicit-PD reset of the masked worlds."""
         if self.eval_mode:
             return
         sl = self.layout.slices["joint_offset"]
         new = (2 * torch.rand(xi.shape[0], self.J, device=xi.device) - 1) * self.joint_offset_half
         xi[:, sl] = torch.where(mask.unsqueeze(-1), new, xi[:, sl])
+        if self.cfg.pd_gain_scale:
+            self._reset_pd(xi, mask)
 
     def reset(self, xi: torch.Tensor, env_ids: torch.Tensor):
         if self.eval_mode:
@@ -263,13 +330,10 @@ class DomainRandomizer:
             b = self.link_body_ids
             xi[env_ids, L.slices["link_mass"]] = sim.model.body_mass[env_ids[:, None], b] / sim.get_default_field("body_mass")[b]
         if c.pd_gain_scale:
-            kp = torch.ones(n, self.J, device=dev)
-            kd = torch.ones(n, self.J, device=dev)
-            for act in env.robot.actuators:
-                kp[:, act.target_ids] = act.stiffness[env_ids] / act.default_stiffness[env_ids]
-                kd[:, act.target_ids] = act.damping[env_ids] / act.default_damping[env_ids]
-            xi[env_ids, L.slices["kp"]], xi[env_ids, L.slices["kd"]] = kp, kd
-        if c.armature_range is not None:
+            mask = torch.zeros(env.num_envs, dtype=torch.bool, device=dev)
+            mask[env_ids] = True
+            self._reset_pd(xi, mask)
+        if c.armature_range is not None and not c.armature_startup:
             xi[env_ids, L.slices["armature"]] = sim.model.dof_armature[env_ids[:, None], self.dof_ids] / sim.get_default_field("dof_armature")[self.dof_ids]
         if c.damping_range is not None:
             default = sim.get_default_field("dof_damping")[self.dof_ids]

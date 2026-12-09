@@ -161,8 +161,10 @@ class TrackingSim:
             adr = lambda name: int(m.sensor_adr[m.sensor(f"robot/{name}").id])  # noqa: E731
             self._gyro_adr, self._accel_adr = adr(robot.sensing.imu.gyro_sensor), adr(robot.sensing.imu.accel_sensor)
         self.push_timer = torch.zeros(self.N, device=dev)
+        self.push_count = torch.zeros((), dtype=torch.long, device=dev)
         self.push_enabled = robot.dr.push_interval_s is not None and self.randomize
         if self.push_enabled:
+            self.push_velocity = torch.tensor(robot.dr.push_velocity, device=dev)
             self.push_timer.uniform_(*robot.dr.push_interval_s)
 
         # ---- episode bookkeeping ----
@@ -301,6 +303,8 @@ class TrackingSim:
         self.ep_disc_ret.index_fill_(0, env_ids, 0.0)
         self.ep_ret.index_fill_(0, env_ids, 0.0)
         self.randomizer.reset(self.xi, env_ids)  # after scene.reset, which would restore actuator defaults
+        if self.push_enabled:
+            self.push_timer[env_ids] = torch.empty(n, device=dev).uniform_(*c.push_interval_s)
         if terrain.enabled:
             boxes = self.motion.terrain_boxes[self.motion.clip_id[frames]]
             self.xi[env_ids, self.layout.slices["terrain"]] = boxes.flatten(-2)
@@ -311,9 +315,9 @@ class TrackingSim:
         """reset() of the worlds where ``mask`` is true, as fixed-size masked updates of all worlds (no host-side ids, so
         it can be captured in a CUDA graph). Worlds outside the mask are left bitwise unchanged; the reset worlds get the
         same values as reset() would give them for the same frames and random draws (random draws are made for all
-        worlds, so the random stream differs from reset()). Only the configuration used here is supported: no pushes,
-        no sensing state, no per-episode mjlab randomization terms, no actuator delays."""
-        assert not self.eval_mode and not self.pipe.stateful and not self.push_enabled
+        worlds, so the random stream differs from reset()). Implicit PD randomization and startup armature are supported;
+        stateful sensing, per-episode mjlab randomization terms and actuator delay buffers are not."""
+        assert not self.eval_mode and not self.pipe.stateful
         assert not self.randomizer._terms and self.spec.dr.solref_geoms is None and self.spec.dr.com_mass_range is None
         N, dev, m, c = self.N, self.device, self.motion, self.spec.dr
         d = mask
@@ -363,6 +367,9 @@ class TrackingSim:
         self.ep_disc_ret.masked_fill_(d, 0.0)
         self.ep_ret.masked_fill_(d, 0.0)
         self.randomizer.reset_masked(self.xi, d)
+        if self.push_enabled:
+            timer = torch.empty(N, device=dev).uniform_(*c.push_interval_s)
+            self.push_timer.copy_(torch.where(d, timer, self.push_timer))
         if terrain.enabled:
             sl = self.layout.slices["terrain"]
             boxes = self.motion.terrain_boxes[self.motion.clip_id[frames]]
@@ -437,17 +444,18 @@ class TrackingSim:
         return self._obs
 
     def _push(self, done: torch.Tensor) -> torch.Tensor:
-        """Root velocity kicks at random intervals (between steps, after s1 is recorded)."""
+        """Capturable world-frame velocity kicks after recording s1; cut replay windows at the jump."""
         self.push_timer -= CONTROL_DT
         due = (self.push_timer <= 0) & ~done
-        ids = due.nonzero(as_tuple=False).squeeze(-1)
-        if len(ids) > 0:
-            c = self.spec.dr
-            _, _, v, w, _, _ = self.state()
-            kick = torch.stack([torch.empty(len(ids), device=self.device).uniform_(-h, h) for h in c.push_velocity], -1)
-            vel = torch.cat((v[ids], w[ids]), -1) + kick
-            self.robot.write_root_link_velocity_to_sim(vel, env_ids=ids)
-            self.push_timer[ids] = torch.empty(len(ids), device=self.device).uniform_(*c.push_interval_s)
+        self.push_count.add_(due.long().sum())
+        idx = self.robot.indexing
+        pose = self.sim.data.qpos[:, idx.free_joint_q_adr]
+        kick = (2 * torch.rand(self.N, 6, device=self.device) - 1) * self.push_velocity
+        delta = torch.cat((kick[:, :3], quat_apply_inverse(pose[:, 3:7], kick[:, 3:])), -1)
+        velocity = self.sim.data.qvel[:, idx.free_joint_v_adr]
+        self.sim.data.qvel[:, idx.free_joint_v_adr] = torch.where(due[:, None], velocity + delta, velocity)
+        timer = torch.empty(self.N, device=self.device).uniform_(*self.spec.dr.push_interval_s)
+        self.push_timer.copy_(torch.where(due, timer, self.push_timer))
         return due
 
     # ------------------------------------------------------------------ step

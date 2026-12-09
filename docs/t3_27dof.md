@@ -28,6 +28,8 @@ T3 的 hinge anchor 和 reference 均为零，符合当前 FK 的计算约定。
 可用 `PARTYMIMIC_T3_ASSET_DIR` 覆盖资源目录，目录内需包含 XML、控制 JSON 和 meshes。
 `PARTYMIMIC_T3_MOTION_DIR` 可以覆盖默认动作路径。
 
+Kp/Kd、armature 与 push 的可选训练配置及对照实验见 [T3 MotorDR](t3_motor_dr.md)。
+
 ## SOMA 数据
 
 在 `dsw_4090_7` 上，设置：

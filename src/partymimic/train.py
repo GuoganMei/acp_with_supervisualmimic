@@ -54,6 +54,12 @@ parser.add_argument("--wrist_std_mult", type=float, default=0.5,
 parser.add_argument("--wrist_payload", type=float, default=2.0,
                     help="hidden payload randomization: up to this many kg at each wrist, once per env (0 = off)")
 parser.add_argument("--payload_p0", type=float, default=0.25, help="--wrist_payload: share of envs without payload")
+parser.add_argument("--motor_dr", action="store_true",
+                    help="T3 SuperMimic MotorDR: per-episode upper/lower PD scales and startup armature scales")
+parser.add_argument("--push_interval", type=float, nargs=2, default=None, metavar=("MIN", "MAX"),
+                    help="seconds between world-frame root velocity kicks (off by default)")
+parser.add_argument("--push_velocity", type=float, nargs=6, default=(0.5, 0.5, 0.0, 0.0, 0.0, 0.0),
+                    help="push half-ranges: vx vy vz wx wy wz (m/s and rad/s)")
 parser.add_argument("--kp_skip", action=ON, default=None,
                     help="sparse5 (default on): reference-action skip on an estimated reference, a = kp2q(goal) / alpha + dec(...), "
                          "kp2q an MLP from the goal to q_ref(f+1) - q0 fit to the motion library before training, frozen")
@@ -241,6 +247,16 @@ os.makedirs(args.log_dir, exist_ok=True)
 json.dump(vars(args), open(os.path.join(args.log_dir, "args.json"), "w"), indent=2)
 
 robot = get_robot(args.robot)
+if args.motor_dr:
+    from partymimic.dr import with_motor_dr
+    robot = with_motor_dr(robot)
+if args.push_interval is not None:
+    if not (0 < args.push_interval[0] <= args.push_interval[1]) or any(x < 0 or not math.isfinite(x) for x in args.push_velocity):
+        raise ValueError("Push requires finite nonnegative velocity ranges and 0 < min_interval <= max_interval")
+    if not all(math.isfinite(x) for x in args.push_interval):
+        raise ValueError("Push interval must be finite")
+    robot = dataclasses.replace(robot, dr=dataclasses.replace(robot.dr, push_interval_s=tuple(args.push_interval),
+                                                              push_velocity=tuple(args.push_velocity)))
 if args.wrist_payload > 0:
     robot = dataclasses.replace(robot, dr=dataclasses.replace(robot.dr, wrist_payload=args.wrist_payload,
                                                               payload_p0=args.payload_p0))
@@ -496,7 +512,8 @@ def real_returns(s, xi_n):
     training reward recomputed on the recorded states: the simulator stores it without the contact term), bootstrapped
     with the critic if the episode did not end; (B,) returns, (B,) 1 where the whole window is recorded, (B, J) the
     recorded action at the start."""
-    w, ok = buffer.forward_from(s["age"], s["env"], HZ, ("s1", "a", "a_prev", "f", "done"))
+    w, ok = buffer.forward_from(s["age"], s["env"], HZ, ("s1", "a", "a_prev", "f", "done", "cut"))
+    ok = ok & ~(w["cut"] & ~w["done"]).any(0)
     B = ok.shape[0]
     S1 = unflatten_state(w["s1"].flatten(0, 1))
     r, _ = reward_term(S1, (w["f"] + 1).flatten(), w["a"].flatten(0, 1), w["a_prev"].flatten(0, 1))
@@ -888,6 +905,23 @@ if args.terrain_flat_split:
     print(f"terrain_flat_split: {args.num_envs // 2} flat + {args.num_envs // 2} terrain environments; "
           f"{int((~motion.clip_has_terrain).sum())} flat + {int(motion.clip_has_terrain.sum())} terrain clips", flush=True)
 env.set_act_lag(*ACT_LAG)
+dr_report = {"motor_dr": args.motor_dr, "push_interval_s": args.push_interval,
+             "push_velocity": args.push_velocity if env.push_enabled else None, "xi_dim": layout.dim}
+if args.motor_dr:
+    rand, model = env.randomizer, env.sim.model
+    for name in ("kp", "kd", "armature"):
+        values = env.xi[:, layout.slices[name]]
+        dr_report[name + "_scale_min_max"] = [float(values.min()), float(values.max())]
+    dr_report["armature_startup"] = robot.dr.armature_startup
+    actual_kp = (model.actuator_gainprm[:, rand.pd_ctrl_ids, 0]
+                 / env.sim.get_default_field("actuator_gainprm")[rand.pd_ctrl_ids, 0])
+    actual_kd = (model.actuator_biasprm[:, rand.pd_ctrl_ids, 2]
+                 / env.sim.get_default_field("actuator_biasprm")[rand.pd_ctrl_ids, 2])
+    assert torch.allclose(actual_kp, env.xi[:, layout.slices["kp"]])
+    assert torch.allclose(actual_kd, env.xi[:, layout.slices["kd"]])
+    dr_report["pd_context_matches_model"] = True
+with open(os.path.join(args.log_dir, "domain_randomization.json"), "w") as stream:
+    json.dump(dr_report, stream, indent=2)
 CKPT_AT = {int(x) for x in args.ckpt_at.split(",") if x}
 PROFILE = os.environ.get("PM_PROFILE") == "1"  # time the physics substep and the phases of an iteration
 PROF_T = {"collect": 0.0, "wm": 0.0, "pi": 0.0, "n": 0}
@@ -1031,7 +1065,8 @@ def collect(n_steps: int, stats: dict):
                 stats.setdefault(key, []).append(core[key].clone())
 
 
-assert not env.push_enabled, "the collection graph: no pushes"
+print(f"domain_randomization: motor_dr={args.motor_dr}, push_interval={args.push_interval}, "
+      f"push_velocity={args.push_velocity if env.push_enabled else None}, xi_dim={layout.dim}", flush=True)
 # the replay buffer keeps its fill level on the device, so the captured sampling follows it: capture at once
 buffer.use_device_ptr(device_size=True)
 
@@ -1238,13 +1273,14 @@ if start_it == 0:
                 + (",v_sat" if args.v_clip > 0 else "")
                 + (",al_ent,al_top1,al_n_on,al_n_cool,al_noise" if ALLOC is not None else "")
                 + (",flat_env_share,flat_sim_rew,terrain_sim_rew,flat_term_frac,terrain_term_frac,pi_flat_share"
-                   if args.terrain_flat_split else "") + "\n")  # fmt: skip
+                   if args.terrain_flat_split else "") + (",push_events" if env.push_enabled else "") + "\n")  # fmt: skip
     log_f.flush()
 LOG_EXTRA = "pi_lr" in open(log_path).readline()  # lr = base LR; pi_lr = policy LR (x pi_mult)
 LOG_SKIP = "wm_skip" in open(log_path).readline()
 LOG_VSAT = "v_sat" in open(log_path).readline()
 LOG_ALLOC = "al_ent" in open(log_path).readline()
 LOG_SPLIT = "flat_env_share" in open(log_path).readline()
+LOG_PUSH = "push_events" in open(log_path).readline()
 # periodic checkpoints hold only the deployed policy (what the evaluators read) and are written by one background writer
 # (a failed write is re-raised in the training loop or at the end, at most 2 queued); last.pt is written at the end
 CKPT_POOL, CKPT_PENDING = ThreadPoolExecutor(max_workers=1), []
@@ -1362,6 +1398,8 @@ for it in range(start_it, args.iterations):
                            max(sum(float(v) for v in stats[g + "_done"]), 1) for g in ("flat", "terrain")]
             extra += [mean(stats["flat_share"]), mean(stats["flat_reward"]), mean(stats["terrain_reward"]),
                       *split_terms, float(PI_FLAT_SHARE)]
+        if LOG_PUSH:
+            extra += [int(env.push_count)]
         log_f.write(",".join(f"{x:.6g}" if isinstance(x, float) else str(x) for x in row + extra) + "\n")
         deadline = args.lr_decay_by > 0 and it + 1 >= args.lr_decay_by
         if args.lr_decay_ret > 0 and DECAY_AT[0] is None and (row[12] >= args.lr_decay_ret or deadline):
@@ -1378,6 +1416,7 @@ for it in range(start_it, args.iterations):
               + (f" | v_sat {float(V_SAT):.3f}" if args.v_clip > 0 else "")
               + (f" | flat_env {mean(stats['flat_share']):.3f} pi_flat {float(PI_FLAT_SHARE):.3f}"
                  if args.terrain_flat_split else "")
+              + (f" | pushes {int(env.push_count)}" if env.push_enabled else "")
               + (f" | skipped wm {int(WM_SKIP)} v {int(V_SKIP)}" if args.wm_guard > 0 or args.v_guard > 0 else ""), flush=True)  # fmt: skip
         WM_SKIP.zero_(), V_SKIP.zero_()
         stats = {k: [] for k in stats}

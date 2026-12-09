@@ -218,7 +218,12 @@ class MotionLib:
         return torch.minimum(fut, end.unsqueeze(-1))
 
     def goal(self, f: torch.Tensor, K: int) -> torch.Tensor:
-        """Goal features from the reference only: K future frames relative to the current reference frame."""
+        """K future targets relative to frame f; hold the final pose beyond the clip.
+
+        Goal velocities differentiate that held-pose sequence, matching the raw-window
+        deployment graph: half the one-sided velocity at the actual last frame and
+        zero after it. Reference state/reward velocities keep their measured values.
+        """
         fut = self.future_frames(f, K)  # (B,K)
         H = yaw_mat(self.root_R[f])  # (B,3,3)
         Ht = H.transpose(-1, -2).unsqueeze(1)
@@ -230,8 +235,12 @@ class MotionLib:
             return feats.reshape(f.shape[0], -1)
         dp = mv3(Ht, self.root_p[fut] - self.root_p[f].unsqueeze(1))
         rot = mat_to_6d(mm3(Ht, self.root_R[fut]))
+        end = self.clip_end[self.clip_id[f]].unsqueeze(-1)
+        requested = f.unsqueeze(-1) + torch.arange(1, K + 1, device=f.device)
+        velocity_scale = ((requested < end).to(self.q.dtype) + 0.5 * (requested == end)).unsqueeze(-1)
         feats = torch.cat(
-            (dp, rot, self.root_v_local[fut], self.root_w_local[fut], self.q[fut], self.qd[fut] * 0.1), -1
+            (dp, rot, self.root_v_local[fut] * velocity_scale, self.root_w_local[fut] * velocity_scale,
+             self.q[fut], self.qd[fut] * (0.1 * velocity_scale)), -1
         )  # (B,K,15+2J)
         return feats.reshape(f.shape[0], -1)
 

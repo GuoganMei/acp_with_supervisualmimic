@@ -219,18 +219,20 @@ def window(motion: MotionLib, f: int, K: int):
 
 
 def check_geometry(dep: DeployBlink, motion: MotionLib, n: int = 200) -> float:
-    """Graph goal against MotionLib.goal on frames at least two away from the clip end (where MotionLib switches to
-    one-sided differences)."""
+    """Check raw-window goals, including the held-pose tail and short clips."""
     g = torch.Generator().manual_seed(0)
-    ok = (motion.clip_end[motion.clip_id] - torch.arange(motion.num_frames)) > dep.K + 1
-    ok &= torch.arange(motion.num_frames) > motion.clip_start[motion.clip_id]
-    frames = ok.nonzero().flatten()
+    frames = torch.arange(motion.num_frames)
     frames = frames[torch.randint(len(frames), (n,), generator=g)]
+    tail = (motion.clip_end[:, None] - torch.arange(dep.K + 1)).clamp(min=0)
+    tail = torch.maximum(tail, motion.clip_start[:, None])
+    frames = torch.cat((frames, tail.flatten()))
     err = 0.0
     for f in frames.tolist():
         jp, rr = window(motion, f, dep.K)
         ref = motion.goal(torch.tensor([f]), dep.K)
         err = max(err, (dep.goal(jp, rr) - ref).abs().max().item())
+    if err > 1e-4:
+        raise ValueError(f"deployment goal differs from training goal: max error {err:g}")
     return err
 
 

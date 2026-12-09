@@ -138,6 +138,30 @@ PYTHONPATH=src PM_LAZY_FK=0 uv run python tools/eval_tracking.py \
 `completed_clips_only`，避免把提前终止造成的短轨迹误判为更高精度。`--max_clips` 仅用于 smoke 检查。
 动作库过大时降低 `--group` 并使用 `PM_LAZY_FK=1`。
 
+评估额外输出最后 `--tail_frames` 个参考控制步的 `tail_metrics`（默认 10 步，即 0.2 秒）、
+最后一个有效步的 `last_alive_metrics` 和全程的峰值误差。提前终止且未进入末段时，末段样本数为零，
+`tail_metrics` 为 `null`，不会把缺失的末段误报为零误差。
+`completion_rate` 要求完整播放且未触发训练终止；时间上限导致的提前截断不算完成。
+`tracking_success_rate` 还要求每个有效步的身体 MPJPE、关节 MAE 和全局根位置误差都达标，默认阈值分别为
+100 mm、10° 和 300 mm，可用 `--max_body_error_mm`、`--max_joint_error_deg` 和
+`--max_root_error_mm` 修改。这些阈值是可配置的诊断口径，不是论文的统一成功标准；JSON 保存实际阈值。
+训练终止仍检查根部高度和倾斜，因此未触发终止或播放完成本身都不代表跟踪达标。
+
+### 片尾参考目标
+
+未来目标超过片段边界时保持该片段最后的位姿，不能跨入下一个片段。joint 接口的目标速度按这段
+冻结后的位置/旋转序列取中央差分：真实最后一帧使用原单边速度的 1/2，越界补帧的根线速度、根角速度和
+关节速度均为零。片段内部的目标与 sparse5 位姿接口保持原有计算方式；状态、奖励及重置使用的真实
+参考速度不修改。这样 `MotionLib.goal` 与部署 ONNX 从钳制原始窗口计算的目标一致，导出检查也覆盖片尾
+和短于目标窗口的片段。
+
+2026-12-09 对照了 [Uni-SuperMimic 的动作实现](https://github.com/Motphys/Uni-SuperMimic/blob/main/tasks/src/unisupermimic_g1/motion.py)
+和 [终止实现](https://github.com/Motphys/Uni-SuperMimic/blob/main/tasks/src/unisupermimic_g1/mdp.py)：
+该版本同样钳制未来帧并复用末帧速度，硬终止同样只检查高度和倾斜。本地修复是在保留片段边界和训练终止
+口径的基础上补齐目标序列的一致性，没有迁入其 G1 配置或训练流程。
+已有 checkpoint 可直接加载，但 joint 接口片尾输入会发生变化，比较新旧结果时应注明此修复；
+合成数据和接口回归不能替代原 checkpoint、原动作的片尾复测。
+
 ## 验证
 
 ```bash

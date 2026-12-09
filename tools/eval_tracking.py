@@ -2,7 +2,9 @@
 
 Each full clip starts at its first reference frame. No noise, pushes, payload or
 domain randomization. Error statistics use alive steps, including the terminating
-step; completion and progress must be read alongside errors. Body errors align
+step; completion means the full clip played without training termination. Tracking
+success additionally requires every alive step to meet the reported thresholds.
+Body errors align
 reference XY and yaw to the robot, matching MDP.reward; global errors do not.
 Checkpoints may use different reference interfaces.
 """
@@ -42,15 +44,12 @@ def pose_errors(p, R, q, bp, bR, rp, rR, rq, rbp, rbR, wrists, ankles):
     }
 
 
-def summarize(rows):
-    n = sum(r["steps"] for r in rows)
-    if not n:
-        return {"n_clips": 0, "steps": 0}
-    total = lambda key: sum(r["sums"][key] for r in rows) / n
+def error_metrics(sums, steps):
+    """Convert accumulated metre/radian errors; no samples means no metric."""
+    if not steps:
+        return None
+    total = lambda key: sums[key] / steps
     return {
-        "n_clips": len(rows), "steps": n,
-        "completion_rate": sum(not r["failed"] for r in rows) / len(rows),
-        "mean_progress": sum(r["progress"] for r in rows) / len(rows),
         "body_mpjpe_mm": 1000 * total("body_distance"),
         "body_rmse_mm": 1000 * total("body_squared") ** 0.5,
         "body_orientation_rmse_deg": 180 / torch.pi * total("body_orientation_squared") ** 0.5,
@@ -59,6 +58,31 @@ def summarize(rows):
         "joint_mae_deg": 180 / torch.pi * total("joint_abs"),
         "wrist_mpjpe_mm": 1000 * total("wrist_distance"),
         "ankle_mpjpe_mm": 1000 * total("ankle_distance"),
+    }
+
+
+def tracking_pass(errors, args):
+    """Per-step tracking gate, independent of the training fall detector."""
+    return ((errors["body_distance"] <= args.max_body_error_mm / 1000)
+            & (errors["joint_abs"] <= args.max_joint_error_deg * torch.pi / 180)
+            & (errors["root_distance"] <= args.max_root_error_mm / 1000))
+
+
+def summarize(rows):
+    n = sum(r["steps"] for r in rows)
+    if not n:
+        return {"n_clips": len(rows), "steps": 0}
+    sums = {key: sum(r["sums"][key] for r in rows) for key in rows[0]["sums"]}
+    tail_steps = sum(r["tail_steps"] for r in rows)
+    tail_sums = {key: sum(r["tail_sums"][key] for r in rows) for key in sums}
+    return {
+        "n_clips": len(rows), "steps": n,
+        "completion_rate": sum(r["completed"] for r in rows) / len(rows),
+        "tracking_success_rate": sum(r["tracking_success"] for r in rows) / len(rows),
+        "mean_progress": sum(r["progress"] for r in rows) / len(rows),
+        **error_metrics(sums, n),
+        "tail_steps": tail_steps,
+        "tail_metrics": error_metrics(tail_sums, tail_steps),
         "norm_return": sum(r["norm_return"] for r in rows) / len(rows),
     }
 
@@ -115,6 +139,8 @@ def evaluate(ckpt, files, args):
             ends = motion.clip_end[clip_of]
             lengths = motion.clip_len[clip_of] - 1
             count, ret = torch.zeros(W, device=dev), torch.zeros(W, device=dev)
+            tail_count = torch.zeros(W, device=dev)
+            within_thresholds = torch.ones(W, device=dev, dtype=torch.bool)
             acc, hist, step = None, None, 0
             while not bool(env.done_eval.all()):
                 obs = env.observe()
@@ -130,13 +156,23 @@ def evaluate(ckpt, files, args):
                                      motion.root_p[f1], motion.root_R[f1], motion.q[f1], rbp, rbR, wrists, ankles)
                 if acc is None:
                     acc = {k: torch.zeros(W, device=dev, dtype=torch.float64) for k in errors}
+                    tail_acc = {k: torch.zeros_like(v) for k, v in acc.items()}
+                    last_errors = {k: torch.zeros_like(v) for k, v in acc.items()}
+                    peaks = {k: torch.zeros_like(acc[k]) for k in ("body_distance", "joint_abs", "root_distance")}
                     # Independent check that reported alignment matches the training reward.
                     torch.testing.assert_close(errors["body_squared"][alive], out["terms"]["e_body_pos"][alive],
                                                atol=1e-6, rtol=1e-4)
                 if not bool(torch.stack([torch.isfinite(v[alive]).all() for v in errors.values()]).all()):
                     raise RuntimeError("Nonfinite active tracking metric")
+                tail = alive & (f1 > ends - args.tail_frames)
                 for k, values in errors.items():
                     acc[k] += torch.where(alive, values, 0.0).double()
+                    tail_acc[k] += torch.where(tail, values, 0.0).double()
+                    last_errors[k] = torch.where(alive, values.double(), last_errors[k])
+                for k in peaks:
+                    peaks[k] = torch.maximum(peaks[k], torch.where(alive, errors[k], 0.0))
+                within_thresholds &= ~alive | tracking_pass(errors, args)
+                tail_count += tail
                 count += alive
                 ret += torch.where(alive, out["r"], 0.0)
                 env.f = torch.minimum(env.f, ends - 1)
@@ -146,10 +182,18 @@ def evaluate(ckpt, files, args):
                           f'{time.monotonic() - started:.0f}s', flush=True)
             for i, clip in enumerate(clips.tolist()):
                 sums = {k: v[i].item() for k, v in acc.items()}
+                completed = not bool(env.failed_eval[i]) and count[i].item() == lengths[i].item()
+                tail_sums = {k: v[i].item() for k, v in tail_acc.items()}
                 row = {"name": motion.names[clip], "frames": int(lengths[i]) + 1,
                        "steps": int(count[i]), "failed": bool(env.failed_eval[i]),
+                       "completed": completed, "tracking_success": completed and bool(within_thresholds[i]),
                        "progress": min(count[i].item() / lengths[i].item(), 1.0),
-                       "norm_return": (ret[i] / (lengths[i] * MAX_STEP_REWARD)).item(), "sums": sums}
+                       "norm_return": (ret[i] / (lengths[i] * MAX_STEP_REWARD)).item(), "sums": sums,
+                       "tail_steps": int(tail_count[i]), "tail_sums": tail_sums,
+                       "last_alive_metrics": error_metrics({k: v[i].item() for k, v in last_errors.items()}, 1),
+                       "peak_body_mpjpe_mm": 1000 * peaks["body_distance"][i].item(),
+                       "peak_joint_mae_deg": 180 / torch.pi * peaks["joint_abs"][i].item(),
+                       "peak_root_position_mm": 1000 * peaks["root_distance"][i].item()}
                 row["metrics"] = summarize([row])
                 rows.append(row)
             print(f'{a["interface"]}: {len(rows)}/{len(files)} clips evaluated', flush=True)
@@ -160,7 +204,7 @@ def evaluate(ckpt, files, args):
     return {"checkpoint": str(Path(ckpt).resolve()), "checkpoint_sha256": hashlib.sha256(Path(ckpt).read_bytes()).hexdigest(),
             "iteration": ck.get("iteration"), "interface": a["interface"], "robot": a["robot"],
             "eval_seconds": time.monotonic() - started, "all_alive_steps": summarize(rows),
-            "completed_clips_only": summarize([r for r in rows if not r["failed"]]), "per_clip": rows}
+            "completed_clips_only": summarize([r for r in rows if r["completed"]]), "per_clip": rows}
 
 
 def main():
@@ -173,9 +217,17 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--max_clips", type=int, default=None, help="first N files, for a smoke run only")
+    parser.add_argument("--tail_frames", type=int, default=10, help="report errors in the last N reference transitions")
+    parser.add_argument("--max_body_error_mm", type=float, default=100., help="tracking success: per-step aligned body MPJPE limit")
+    parser.add_argument("--max_joint_error_deg", type=float, default=10., help="tracking success: per-step joint MAE limit")
+    parser.add_argument("--max_root_error_mm", type=float, default=300., help="tracking success: per-step global root distance limit")
     args = parser.parse_args()
     if args.worlds < 1 or args.group < 1:
         parser.error("--worlds and --group must be positive")
+    if args.tail_frames < 1:
+        parser.error("--tail_frames must be positive")
+    if not all(0 < x < float("inf") for x in (args.max_body_error_mm, args.max_joint_error_deg, args.max_root_error_mm)):
+        parser.error("tracking error limits must be positive and finite")
     files = sorted(args.motion_dir.glob("*.npz"))
     if args.max_clips is not None:
         files = files[:args.max_clips]
@@ -185,6 +237,11 @@ def main():
     result = {"motion_dir": str(args.motion_dir.resolve()), "seed": args.seed,
               "protocol": "full clips from first frame; no randomization or noise; deterministic policy; alive-step errors",
               "body_alignment": "reference XY and yaw aligned to robot, reference height retained",
+              "completion_definition": "all reference transitions played without training termination",
+              "tracking_success_definition": "completed and all alive steps meet all three error limits; configurable diagnostic, not a benchmark standard",
+              "tracking_thresholds": {"body_mpjpe_mm": args.max_body_error_mm, "joint_mae_deg": args.max_joint_error_deg,
+                                      "root_position_mm": args.max_root_error_mm},
+              "tail_frames": args.tail_frames,
               "n_clips": len(files), "results": []}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     for checkpoint in args.ckpts:

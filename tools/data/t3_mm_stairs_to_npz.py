@@ -3,7 +3,8 @@
 Run on the data host. Outputs standard 50 Hz PartyMimic NPZ clips and a complete
 clip-stem -> terrain-box mapping, including explicit empty entries for flat clips.
 MM previews can change on subsequent runtime ticks: only windows[:, 0] is the
-realized timeline; previews are not concatenated or counted as extra frames.
+realized timeline. --motion-format motion_matching preserves windows[:, 1:] for
+the policy without counting previews as extra frames. Stairs stay ordinary.
 """
 from __future__ import annotations
 
@@ -18,7 +19,7 @@ import numpy as np
 
 from t3_h5_to_npz import (
     FPS, atomic_json, joint_order, model_metadata, sha256, signature, text,
-    validate_arrays, verify_clip, write_clip,
+    MM_VERSIONS, validate_arrays, verify_clip, write_clip,
 )
 
 VERSION = 1
@@ -137,14 +138,18 @@ def verify_output(output: Path, model: Path) -> dict:
     return report
 
 
-def convert(mm_dir: Path, stairs_h5: Path, mm_package: Path, output: Path, model: Path) -> dict:
+def convert(mm_dir: Path, stairs_h5: Path, mm_package: Path, output: Path, model: Path,
+            motion_format: str = "ordinary", mm_precision: str = "mixed") -> dict:
     output.parent.mkdir(parents=True, exist_ok=True)
     with (output.parent / f".{output.name}.conversion.lock").open("a+b") as lock:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
-        return _convert(mm_dir.resolve(), stairs_h5.resolve(), mm_package.resolve(), output, model)
+        return _convert(mm_dir.resolve(), stairs_h5.resolve(), mm_package.resolve(), output, model, motion_format, mm_precision)
 
 
-def _convert(mm_dir: Path, stairs_h5: Path, mm_package: Path, output: Path, model: Path) -> dict:
+def _convert(mm_dir: Path, stairs_h5: Path, mm_package: Path, output: Path, model: Path,
+             motion_format: str, mm_precision: str) -> dict:
+    if motion_format not in ("ordinary", "motion_matching"):
+        raise ValueError(f"Unknown motion format: {motion_format}")
     names, root = model_metadata(model)
     source_manifest = mm_dir / "manifest.json"
     mm = json.loads(source_manifest.read_text())
@@ -174,9 +179,12 @@ def _convert(mm_dir: Path, stairs_h5: Path, mm_package: Path, output: Path, mode
               "stairs_h5": str(stairs_h5), "stairs_signature": before,
               "stairs_sha256": sha256(stairs_h5), "mjcf_sha256": sha256(model),
               "converter_sha256": sha256(Path(__file__)),
+              "motion_format": motion_format,
               "mm_timeline": "windows[:,0,:] at 50 Hz; no preview concatenation",
               "quality_filter": "exclude error and mirrors inherited from error; keep warning/unchecked",
               "terrain_transform": "none; already in root_trans world coordinates"}
+    if motion_format == "motion_matching":
+        config["mm_precision"] = mm_precision
     config_path = output / "conversion.json"
     if config_path.exists():
         if json.loads(config_path.read_text()) != config:
@@ -193,10 +201,11 @@ def _convert(mm_dir: Path, stairs_h5: Path, mm_package: Path, output: Path, mode
     summaries = collections.defaultdict(lambda: {"clips": 0, "frames": 0, "source_frames": 0,
                                                 "source_seconds": 0.0})
 
-    def save(category, source_motion, pos, quat, joints, src_fps, metadata, boxes):
+    def save(category, source_motion, pos, quat, joints, src_fps, metadata, boxes, mm_future=None):
         source_frames = len(pos)
         pos, quat, joints = resample(pos, quat, joints, src_fps)
-        row, _, _ = write_clip(output, category, names, (source_motion, pos, quat, joints))
+        row, _, _ = write_clip(output, category, names, (source_motion, pos, quat, joints),
+                               mm_future=mm_future, mm_precision=mm_precision)
         row.update(source_dataset=metadata.pop("source_dataset"), category=category,
                    source_fps=src_fps, source_frames=source_frames,
                    source_timeline_seconds=(source_frames - 1) / src_fps,
@@ -219,11 +228,14 @@ def _convert(mm_dir: Path, stairs_h5: Path, mm_package: Path, output: Path, mode
                     or stable.shape != (clip["ticks"],) or stable.dtype != np.bool_):
                 raise ValueError(f"Invalid MM windows/stable mask: {path}")
             current = windows[:, 0]
+            future = None
+            if motion_format == "motion_matching":
+                future = windows[:, 1:, [*range(7), *(7 + i for i in order)]]
             metadata = {"source_dataset": "mm_landing_turn10", "source_file": str(path),
                         "source_sha256": clip["sha256"], "source_metadata": clip,
                         "stable_frames": int(stable.sum()), "stable_usage": "source stop label, not foot contact"}
             save("mm_" + clip["kind"], clip["name"], current[:, :3], current[:, 3:7],
-                 current[:, 7:][:, order], FPS, metadata, [])
+                 current[:, 7:][:, order], FPS, metadata, [], future)
     print(f"MM: {len(rows)} clips converted", flush=True)
 
     with h5py.File(stairs_h5, "r") as file:
@@ -283,6 +295,8 @@ def _convert(mm_dir: Path, stairs_h5: Path, mm_package: Path, output: Path, mode
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mm-precision", choices=MM_VERSIONS, default="mixed")
+    parser.add_argument("--motion-format", choices=("ordinary", "motion_matching"), default="ordinary")
     parser.add_argument("--mm-dir", type=Path)
     parser.add_argument("--stairs-h5", type=Path)
     parser.add_argument("--mm-package", type=Path, help="MM runtime package.json; validates root/units/layout")
@@ -295,7 +309,7 @@ def main():
     else:
         if any(v is None for v in (args.mm_dir, args.stairs_h5, args.mm_package)):
             parser.error("--mm-dir, --stairs-h5 and --mm-package are required")
-        index = convert(args.mm_dir, args.stairs_h5, args.mm_package, args.out, args.mjcf)
+        index = convert(args.mm_dir, args.stairs_h5, args.mm_package, args.out, args.mjcf, args.motion_format, args.mm_precision)
         report = {k: index[k] for k in ("num_clips", "total_frames", "hours", "num_excluded", "datasets")}
     print(json.dumps(report, indent=2), flush=True)
 

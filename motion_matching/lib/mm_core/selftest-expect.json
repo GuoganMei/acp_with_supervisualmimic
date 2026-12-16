@@ -1,0 +1,26 @@
+{
+ "note": "mm_pkg selftest <package dir> --expect selftest-expect.json (package only); replay ids agree on x86-64 and aarch64 (qemu), for the mmrs- and mmrp- form, and for an mmr.h-only driver linked against the shipped libmmr_core.a (static, dynamic executable and shared object)",
+ "packages": {
+  "mmrp-a10e08dbaa875e5a": {
+   "replay_id": "51cfbdb08e89bb68",
+   "state_hash_sha256": "6073ca2290d8bad05b158c69e1e1b86bc623bae35fc568ad1b011f107b5e24c6",
+   "ticks": 1500,
+   "windows_sha256": "0ac0df7db1911b152a434f746073d882c89853b5790e17a02a9d2f8021d7b3b7"
+  },
+  "mmrp-aaff583c4d511823": {
+   "replay_id": "03eb6ed63d21b07a",
+   "state_hash_sha256": "232a453f78ef82b81ce24808e8aa8adb14d927709ca167f03cf95dfd9dfb6eff",
+   "ticks": 1500,
+   "windows_sha256": "0ac0df7db1911b152a434f746073d882c89853b5790e17a02a9d2f8021d7b3b7"
+  },
+  "mmrs-f2b469b1b94aef03": {
+   "replay_id": "51cfbdb08e89bb68",
+   "state_hash_sha256": "6073ca2290d8bad05b158c69e1e1b86bc623bae35fc568ad1b011f107b5e24c6",
+   "ticks": 1500,
+   "windows_sha256": "0ac0df7db1911b152a434f746073d882c89853b5790e17a02a9d2f8021d7b3b7"
+  }
+ },
+ "release": "0.1.0+46cd0ab1e383",
+ "schema": "mm-pkg-selftest-expect/1",
+ "script": "mm-pkg-selftest/1"
+}

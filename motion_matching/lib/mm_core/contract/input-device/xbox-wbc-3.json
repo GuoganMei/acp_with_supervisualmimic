@@ -1,0 +1,90 @@
+{
+  "profile": "input-device/xbox-wbc@3",
+  "rule": "Maps TARS_WBC JoyState indices to the canonical pad state consumed by mm-input (contract C-62 rev 3). No dead zones, filters or speeds here (those live in the package run.input). Canonical convention (mm-input, web Gamepad standard mapping): lx and rx right-positive, ly and ry up-positive, l2 and r2 0 released .. 1 fully pressed. @3 (2026-10-22): the sign and range of every axis verified against the T3 robot's joystick node; adds the trigger axis mapping (requires the reader capability input_device.axis.trigger@1; a reader without it refuses the profile).",
+  "source": "Axis layout: TARS_WBC src/common/joy_handler.cpp (0 LX, 1 LY, 2 LT, 3 RX, 4 RY, 5 RT). Signs and ranges: modules/drivers/ts_joystick_drivers/tars_joy_linux_node.py (scale = -1/(1-deadzone)/32767, the ROS joy convention: stick left = +1, stick up = +1, trigger released = +1, fully pressed = -1; without --default_trig_val, as started by scripts/humanoid/robots/start_algorithms.sh, an axis reads 0.0 until it first moves). Measured on T3-22, session 6460358463153 (2026-10-22 12:20): raw axis 2 at 0.0 for the first 12.4 s, then +1.000 at rest; canonical vy and wz with the @2 mapping correlated -0.96 / -0.98 with the stick. Buttons: the T3-22 pad reports the stick clicks at 8 (left) and 9 (right) and no guide button in the joystick node's numbering (session 6460358463153: all 7 presses of raw 9 with the right stick deflected and the left stick at 0, 12:23:33-12:23:40; the press of raw 8 at 12:21:50.7 with the left stick fully up and the right stick at 0; raw 10 never pressed). WBC joy_handler's XBox table (GUIDE 8, LS 9, RS 10) is not used by any joy_sources combo. guide is not mapped (canonical guide never pressed); confirm the indices with a button check before each new pad model.",
+  "requires": [
+    "input_device.axis.trigger@1"
+  ],
+  "axes": {
+    "lx": {
+      "index": 0,
+      "scale": -1.0,
+      "note": "the node reports stick left = +1; canonical lx is right-positive"
+    },
+    "ly": {
+      "index": 1,
+      "scale": 1.0,
+      "note": "stick up = +1 on both sides"
+    },
+    "l2": {
+      "index": 2,
+      "trigger": {
+        "released": 1.0,
+        "pressed": -1.0,
+        "zero_until_moved": true
+      },
+      "note": "canonical = clamp((raw - released) / (pressed - released), 0, 1) = (1 - raw) / 2; until the axis first reports a non-zero value it is released (canonical 0): the node reads 0.0 for an untouched trigger"
+    },
+    "rx": {
+      "index": 3,
+      "scale": -1.0,
+      "note": "the node reports stick left = +1; canonical rx is right-positive"
+    },
+    "ry": {
+      "index": 4,
+      "scale": 1.0,
+      "note": "stick up = +1 on both sides"
+    },
+    "r2": {
+      "index": 5,
+      "trigger": {
+        "released": 1.0,
+        "pressed": -1.0,
+        "zero_until_moved": true
+      },
+      "note": "as l2 (not used by mm-input run.input of defaults_table@3)"
+    }
+  },
+  "buttons": {
+    "a": 0,
+    "b": 1,
+    "x": 2,
+    "y": 3,
+    "lb": 4,
+    "rb": 5,
+    "back": 6,
+    "start": 7,
+    "ls": 8,
+    "rs": 9
+  },
+  "reserved_for_wbc": [
+    "back",
+    "guide",
+    "lb+rb+x",
+    "every combo listed in config/default_t.yaml joy_sources"
+  ],
+  "shared_with_mm": {
+    "start": "WBC consumes the START rising edge only while disabled (re-enable after BACK or a protection stop) and in kWarmUp (manual kWarmUp -> kRun when t_auto_traj_switch is false); in kRun it has no WBC action. The MM controller (t_motion_matching_joy_v2) and its mm-input are stepped only in kRun with the mm_v2 chain active, so START reaches mm-input only there, where it is run.input.pad_resume (defaults_table@3). A START already held when the chain enters kRun is ignored until released (run.input.buttons_armed_after_release). MM never overrides WBC disable / protection: those reset the MM controller. Note: the T3 motor driver also reads START (held 3 s: driver homing, tars_robot_body_node.cpp); keep START presses short."
+  },
+  "web_device_equivalent": {
+    "note": "PLAY ?mmPadProfile=xbox-wbc passes these combos to the WASM core (mmr_open_options.reserved_combos) so the browser gamepad behaves as the robot pad (C-62 rev 2). The device itself reads its live joy_sources.",
+    "source": "TARS_WBC config/default_t.yaml joy_sources at fcba6e8",
+    "combos": [
+      "back",
+      "guide",
+      "lb+rb+x",
+      "rb+y",
+      "rb+a",
+      "rb+b",
+      "rb+x",
+      "lb+y",
+      "lb+a",
+      "lb+x",
+      "lb+rb+b",
+      "b",
+      "x+b",
+      "x+y"
+    ]
+  },
+  "status": "axis signs and trigger range verified on T3-22 (2026-10-22) from the joystick node source and a recorded session; stick-click indices inferred from the same session (confirm with the gantry button check)"
+}

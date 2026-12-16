@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mmr/t_motion_matching_joy_v2.yaml@2",
+  "title": "TARS_WBC t_motion_matching_joy_v2 deployment configuration",
+  "description": "Deployment keys only (contract C-60). Any motion-matching behaviour key is rejected; behaviour comes from the RuntimePackage. Schema @2 (C-38 rev 2): tracker_check is interface (default) | require_verified. Schema @1 (deprecated, still read): tracker_check require_profile | allow_missing_profile, both mapped to interface with a config_deprecated event (the tracker file-hash binding they selected is withdrawn: a tracker update must not invalidate a package); any other @1 value is refused.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "mm_root",
+    "log",
+    "input_device_profile",
+    "verify_level"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "t_motion_matching_joy_v2.yaml@2",
+        "t_motion_matching_joy_v2.yaml@1"
+      ]
+    },
+    "mm_root": {
+      "type": "string",
+      "description": "Directory holding packages/<package_id>/ and state.json {active, previous}. Absolute path on the target."
+    },
+    "verify_level": {
+      "enum": [
+        "hash",
+        "recompile_plan",
+        "rebuild_index"
+      ],
+      "description": "Package verification at init (contract C-33). Deployment default: hash (an mmrp- package loads compiled/ after the CHECKSUMS and identity check); recompile_plan / rebuild_index rebuild and compare bit for bit (MMR_E_INDEX_MISMATCH falls back to previous) at the cost of init time."
+    },
+    "tracker_check": {
+      "enum": [
+        "interface",
+        "require_verified",
+        "require_profile",
+        "allow_missing_profile"
+      ],
+      "description": "Tracker policy at init (C-38 rev 2). The controller always runs the interface check of the chain experiment through mm-core (mmr_tracker_describe + mmr_tracker_check) and refuses an incompatible tracker (package rejected, fallback to previous), and always looks up verification records in <mm_root>/verifications/ (events tracker_interface, tracker_verification; header tracker_check). interface (@2 default): an interface-compatible tracker without a matching record loads as UNVERIFIED (logged, never claimed verified). require_verified (@2): an unverified tracker is also refused. require_profile / allow_missing_profile: @1 only, mapped to interface."
+    },
+    "input_device_profile": {
+      "type": "string",
+      "description": "Path to an input-device profile, e.g. xbox-wbc-1.json (axis/button indices and signs only)."
+    },
+    "log": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dir",
+        "capacity_mb",
+        "ring_rows",
+        "capture"
+      ],
+      "properties": {
+        "dir": {
+          "type": "string"
+        },
+        "capacity_mb": {
+          "type": "integer",
+          "minimum": 64,
+          "description": "Rotation limit for the log root; oldest complete sessions removed first."
+        },
+        "ring_rows": {
+          "type": "integer",
+          "minimum": 256,
+          "description": "Preallocated ring capacity in WBC ticks."
+        },
+        "capture": {
+          "enum": [
+            "full",
+            "hash"
+          ],
+          "description": "full: windows.bin stores every point; hash: only window hashes (contract C-71)."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema": {
+            "const": "t_motion_matching_joy_v2.yaml@1"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "tracker_check"
+        ],
+        "properties": {
+          "tracker_check": {
+            "enum": [
+              "require_profile",
+              "allow_missing_profile"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema": {
+            "const": "t_motion_matching_joy_v2.yaml@2"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tracker_check": {
+            "enum": [
+              "interface",
+              "require_verified"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

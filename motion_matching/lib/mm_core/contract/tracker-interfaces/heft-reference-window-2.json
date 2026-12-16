@@ -1,0 +1,172 @@
+{
+  "interface": "heft-reference-window@2",
+  "capability": "tracker.interface.heft_reference_window@2",
+  "contract": "mmr-semantics/1 C-18..C-23, C-38 rev 2, C-63 (docs/mm-runtime-contract.md)",
+  "rule": "Interface contract between the MM reference window (mm-core, package) and a t_heft tracker. heft-reference-window@2 (2026-10-26) = heft-reference-window@1 unchanged except the window length: F is the package's run.reference_window.future_points (defaults_table@6, 6..50, i.e. up to 1 s ahead) instead of the fixed 6. A package declares @2 exactly when its F differs from 6; packages with F = 6 keep declaring @1. How the window's core steps are generated (run.reference_window.generator: the held-input full preview, or the committed clip) is a package semantics, not part of this interface. It names WHAT the adapter hands over and WHICH tracker-side facts are read to check it. It names no tracker identity: model and configuration hashes are recorded for traceability (mm-tracker-descriptor/1 files_sha256) and matched only by verification records (mm-verification-record/1), never by this interface. Changing anything below is a new interface version (heft-reference-window@3), never an in-place edit.",
+  "window": {
+    "reference_hz": 50,
+    "future_points": "F = the package's run.reference_window.future_points (integer 6..50; mmr_package_info.future_points)",
+    "points": "j = 0..F (F + 1 points); point j is the reference at tau_{w+j} (C-18)",
+    "time_from_start_s": "j * double(0.02f) = j * 0.0199999995529651641845703125 (t_heft control_dt is float, sampling time t0 + step * double(control_dt))",
+    "history_points_sent": 0,
+    "history_semantics": "the tracker keeps its own history: past steps are the point 0 values it consumed on earlier ticks (t_heft command window, past_from_latest); the adapter never sends past points and published points are never revised (C-19)",
+    "future_sampling": "first_point: future step s is sampled at front().time_from_start + s * double(control_dt) (t_heft teleop_future_from_first_point = true)",
+    "fields": {
+      "joint_positions": "rad, joint_trajectory, by joint name (order free), positions only",
+      "pelvis_position": "m, multi_dof_joint_trajectory joint 'pelvis' transforms[0].translation, core world frame",
+      "pelvis_orientation": "unit quaternion; the core window is wxyz (canonical w > 0, C-23), handed over as geometry Pose (x, y, z, w)",
+      "joint_velocities": "not provided",
+      "frame_trajectory": "not provided"
+    }
+  },
+  "units": "m,s,rad",
+  "quaternion_order": "wxyz",
+  "frame": {
+    "coordinates": "right-handed,z-up,x-forward,y-left",
+    "root_link": "pelvis",
+    "position": "core world frame; root z is the absolute pelvis height (t_heft target_root_z_obs)",
+    "yaw_alignment": "performed by the tracker (t_heft world_to_init, once per activation)"
+  },
+  "joints": "the package joint set must equal the tracker policy joint set exactly (any order; mapping by name)",
+  "package_requirements": {
+    "robot.units": "m,s,rad",
+    "robot.coordinates": "right-handed,z-up,x-forward,y-left",
+    "robot.quaternion_order": "wxyz",
+    "robot.root_link": "pelvis",
+    "declaration": "manifest/dependencies.json tracker_interfaces lists this interface and package.json requires lists its capability (resolver mmrs-resolver/2). Packages without a declaration (mmrs-resolver/1, including those with the legacy tracker/profile.json heft_t3_14cat@1) are treated as declaring heft-reference-window@1, the only reference window mm-core produced before declarations existed."
+  },
+  "tracker_facts": {
+    "reader": "mmr_tracker_describe(\"heft-reference-window@1\", <t_heft experiment directory>) -> mm-tracker-descriptor/1",
+    "metadata.json": {
+      "arch": "must be 'heft' (otherwise the directory is not a t_heft experiment: describe fails)",
+      "robot": "optional string; the tracker robot when present",
+      "joint_names": "the policy joint set (descriptor joint_names)",
+      "anchor_body_name": "must be 'pelvis'",
+      "student_future_steps": "the reference steps the policy consumes (descriptor reference_steps); steps[0] must be 0, every positive step must be <= F, negative steps are served by the tracker history",
+      "observation_items.policy[].name": "every name must be one of observation_items below"
+    },
+    "t_heft.yaml": {
+      "control_dt": "top-level plain scalar, float; must equal 0.02f (default 0.02 when the file or the key is absent, as t_heft config.hpp)",
+      "teleop_future_from_first_point": "top-level plain scalar, bool; must be true (default true when absent, as t_heft config.hpp)"
+    },
+    "robot_identification": "metadata.json robot when present, otherwise the known_robots entry whose joint set equals the policy joint set; neither -> robot unknown (incompatible)",
+    "identity_files": [
+      "policy.onnx",
+      "policy.onnx.data",
+      "metadata.json",
+      "t_heft.yaml"
+    ],
+    "identity_rule": "sha256 of each identity file is recorded in the descriptor (files_sha256, 'missing' when absent) for verification records and logs; never compared by the interface check"
+  },
+  "known_robots": {
+    "t3": [
+      "left_hip_pitch_joint",
+      "right_hip_pitch_joint",
+      "waist_yaw_joint",
+      "left_hip_roll_joint",
+      "right_hip_roll_joint",
+      "left_hip_yaw_joint",
+      "right_hip_yaw_joint",
+      "left_knee_joint",
+      "right_knee_joint",
+      "left_ankle_pitch_joint",
+      "right_ankle_pitch_joint",
+      "left_shoulder_pitch_joint",
+      "right_shoulder_pitch_joint",
+      "left_ankle_roll_joint",
+      "right_ankle_roll_joint",
+      "left_shoulder_roll_joint",
+      "right_shoulder_roll_joint",
+      "left_shoulder_yaw_joint",
+      "right_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "right_elbow_joint",
+      "left_wrist_yaw_joint",
+      "right_wrist_yaw_joint",
+      "left_wrist_pitch_joint",
+      "right_wrist_pitch_joint",
+      "left_wrist_roll_joint",
+      "right_wrist_roll_joint"
+    ]
+  },
+  "observation_items": {
+    "boot_indicator_state_obs": "none (tracker internal)",
+    "command_obs": "pelvis_position, pelvis_orientation (every consumed step)",
+    "target_joint_pos_obs": "joint_positions (every consumed step)",
+    "target_projected_gravity_b_obs": "pelvis_orientation (every consumed step)",
+    "target_root_z_obs": "pelvis_position z (every consumed step)",
+    "target_root_z_obs_zero": "none (constant 0)",
+    "root_angvel_b_history": "none (proprioception)",
+    "projected_gravity_history": "none (proprioception)",
+    "joint_pos_history": "none (proprioception)",
+    "joint_vel_history": "none (proprioception)",
+    "prev_actions": "none (policy history)"
+  },
+  "observation_items_source": "t_heft obs_builder.cpp generators at TARS_WBC 1e1c636; a tracker consuming another item needs a new interface version",
+  "checks": [
+    {
+      "code": "interface_unknown",
+      "rule": "the descriptor names an interface this core implements (mmr_tracker_interfaces())"
+    },
+    {
+      "code": "interface_not_declared",
+      "rule": "the package declares the descriptor's interface (or implies heft-reference-window@1, see package_requirements.declaration)"
+    },
+    {
+      "code": "descriptor_format",
+      "rule": "the descriptor is mm-tracker-descriptor/1 with every field of the right type"
+    },
+    {
+      "code": "package_frame",
+      "rule": "the package robot units / coordinates / quaternion_order / root_link are those above"
+    },
+    {
+      "code": "robot_unknown",
+      "rule": "the tracker robot is identified (robot_identification)"
+    },
+    {
+      "code": "robot_mismatch",
+      "rule": "tracker robot == package robot"
+    },
+    {
+      "code": "joint_duplicate",
+      "rule": "no duplicate joint name on either side"
+    },
+    {
+      "code": "joint_missing",
+      "rule": "every tracker policy joint is a package joint"
+    },
+    {
+      "code": "joint_extra",
+      "rule": "every package joint is a tracker policy joint"
+    },
+    {
+      "code": "control_dt",
+      "rule": "float(control_dt) == 0.02f"
+    },
+    {
+      "code": "reference_steps",
+      "rule": "steps non-empty, unique, steps[0] == 0"
+    },
+    {
+      "code": "future_steps_exceed_window",
+      "rule": "max positive step <= F (6)"
+    },
+    {
+      "code": "future_sampling",
+      "rule": "future_sampling == first_point"
+    },
+    {
+      "code": "anchor_body",
+      "rule": "anchor_body == pelvis"
+    },
+    {
+      "code": "quaternion_order",
+      "rule": "the tracker side expects wxyz in the window (the adapter converts to Pose xyzw)"
+    },
+    {
+      "code": "observation_item_unknown",
+      "rule": "every observation item is listed above"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "registry": "mmr-capabilities@10",
+  "rule": "A package lists the capabilities it needs in package.json 'requires'. A core binary lists what it implements (mmr_capabilities()). Loading fails with MMR_E_CAPABILITY when requires is not a subset. Editor content that maps to no capability is rejected at export (contract C-34). mmr-capabilities@10 (2026-10-28) = every name of mmr-capabilities@9, unchanged, plus input.nav_intent@1 (added_in_10: run.nav_intent of defaults_table@10). Packages resolved with defaults_table@10 use this registry. mmr-capabilities@9 (2026-10-27) = every name of mmr-capabilities@8, unchanged, plus reference.foot_lock.position@1 (added_in_9: run.foot_lock of defaults_table@9). Packages resolved with defaults_table@9 use this registry. mmr-capabilities@8 (2026-10-27) = every name of mmr-capabilities@6, unchanged, plus simulation.output_offset.slip_budget_keep@1 and simulation.output_offset.planted_speed_cap@1 (added_in_8: the Root Yaw Rate output-shift keys of defaults_table@8). Packages resolved with defaults_table@8 use this registry; mmr-capabilities@7 is reserved for feat/mm-perception-walls-main. mmr-capabilities@6 (2026-10-26) = every name of mmr-capabilities@5, unchanged, plus reference.window.future_points@1 and reference.window.committed_clip@1 (added_in_6: run.reference_window of defaults_table@6). Packages resolved with defaults_table@6 use this registry. mmr-capabilities@5 (2026-10-24) = every name of mmr-capabilities@4, unchanged, plus transition.inertialization.time_aligned_source@1, transition.inertialization.joint_limits@1 and transition.switch.double_support_defer@1 (added_in_5: the optional transition keys of defaults_table@5). mmr-capabilities@4 (2026-10-23) = every name of mmr-capabilities@3, unchanged, plus input.speed_caps@1 (added_in_4: the optional speed limits of defaults_table@4). mmr-capabilities@3 (2026-10-21) = every name of mmr-capabilities@2, unchanged, plus the run.input bindings and input gates of defaults_table@3 (added_in_3). mmr-capabilities@2 = every name of mmr-capabilities@1, unchanged, plus the names defaults_table@2 needs for the B2 input semantics and the split pursuit steering. Capability names carry their own @version, so the registry only grows; capabilities-1.json is frozen (packages record the sha256 of the registry file they were resolved with). Packages resolved with defaults_table@3 use this registry; defaults_table@2 packages keep capabilities-2.json and defaults_table@1 packages capabilities-1.json.",
+  "capabilities": {
+    "semantics": [
+      "pose_search_semantics.3@1"
+    ],
+    "channel": [
+      "trajectory@1",
+      "pose@1",
+      "position@1",
+      "velocity@1",
+      "heading@1",
+      "phase@1",
+      "curve@1",
+      "joint@1",
+      "distance@1",
+      "group@1",
+      "root_yaw_rate@1",
+      "sampling_time@1",
+      "padding@1",
+      "pose.step_phase@1",
+      "trajectory.shared_time@1"
+    ],
+    "preprocessor": [
+      "normalize@1",
+      "normalize_deviation@1",
+      "none@1"
+    ],
+    "normalization": [
+      "statistics_groups@1",
+      "normalization_set@1",
+      "compare_mode.A@1",
+      "compare_mode.B@1"
+    ],
+    "notify": [
+      "block_transition@1",
+      "exclude_from_database@1",
+      "base_cost_bias@1",
+      "continuing_cost_bias@1",
+      "sampling_attribute@1",
+      "motion_unit@1"
+    ],
+    "chooser": [
+      "cond.tag@1",
+      "cond.speed_min@1",
+      "cond.speed_max@1",
+      "cond.yaw_rate_min@1",
+      "cond.yaw_rate_max@1",
+      "fallback.keep_playing@1",
+      "rule.candidate_speed_min@1"
+    ],
+    "interrupt": [
+      "DoNotInterrupt@1",
+      "InterruptOnDatabaseChange@1",
+      "InterruptOnDatabaseChangeAndInvalidateContinuingPose@1",
+      "ForceInterrupt@1",
+      "ForceInterruptAndInvalidateContinuingPose@1"
+    ],
+    "transition": [
+      "inertialization@1",
+      "switch_alignment.root@1",
+      "switch_alignment.planted_foot@1",
+      "pose_reselect_history@1",
+      "jump_min_remaining@1",
+      "turn_fit@1",
+      "unit_chain_settle@1",
+      "inertialization.planted_foot@1",
+      "inertialization.time_aligned_source@1",
+      "inertialization.joint_limits@1",
+      "switch.double_support_defer@1"
+    ],
+    "simulation": [
+      "simulation_bone@1",
+      "character_reference.pelvis@1",
+      "character_reference.stance@1",
+      "character_position.stance@1",
+      "position_clamp@1",
+      "position_reference.line@1",
+      "position_reference.played@1",
+      "position_reseed@1",
+      "output_yaw_steer@1",
+      "output_offset@1",
+      "output_offset.pursuit_steer@1",
+      "output_offset.segment_line@1",
+      "output_offset.hard_speed@1",
+      "output_offset.steer_bound@1",
+      "face_and_go_turn@1",
+      "face_and_go_moving_turn@1",
+      "face_and_go_moving_turn.robot_latch@1",
+      "face_and_go_moving_turn.release_hold@1",
+      "face_and_go_turn_start@1",
+      "face_and_go_turn_start.travel_goal@1",
+      "turn_rate_max@1",
+      "in_place@1",
+      "output_offset.slip_budget@1",
+      "output_offset.slip_budget_keep@1",
+      "output_offset.planted_speed_cap@1"
+    ],
+    "input": [
+      "gamepad.xbox@1",
+      "mode.root_yaw_rate@1",
+      "mode.heading@1",
+      "mode.face_and_go@1",
+      "mode.face_and_go.raw_bearing@1",
+      "turn_intent@1",
+      "input_tags@1",
+      "input_tags.face_and_go_intent@1",
+      "loss_policy@1",
+      "gamepad.stick_snap@1",
+      "speed_map.min_speed@1",
+      "translation_deadzone.hysteresis@1",
+      "keyboard.slow@1",
+      "turn_intent.r3_latch@1",
+      "pad_bindings@1",
+      "pad_resume@1",
+      "resume.requires_neutral@1",
+      "combo_prefix.on_release@1",
+      "buttons.armed_after_release@1",
+      "speed_caps@1",
+      "nav_intent@1"
+    ],
+    "reference": [
+      "resample.linear_slerp@1",
+      "preview.held_input_full_step@1",
+      "window.future_points@1",
+      "window.committed_clip@1",
+      "foot_lock.position@1"
+    ],
+    "tracker": [
+      "heft_t3_14cat@1"
+    ],
+    "feedback": [
+      "none@1",
+      "position.published_root@1",
+      "position.state_estimate@1"
+    ],
+    "motion": [
+      "time_reverse.materialized@1"
+    ]
+  },
+  "added_in_2": {
+    "simulation.output_offset.pursuit_steer@1": "output_offset_steer_deg_s > 0 (round 14 R7 pursuit steering; with output_offset_max_m > 0 it replaces output_yaw_steer, runtime.ts:354). Split from simulation.output_offset@1 (gap §7 Q11): translation and steering are separate behaviours",
+    "input.gamepad.stick_snap@1": "run.input.stick_snap_deg > 0 (round 18 I1)",
+    "input.speed_map.min_speed@1": "every defaults_table@2 package: minimum controllable speed map run.input.min_speed_* (round 19 I2); there is no off value",
+    "input.translation_deadzone.hysteresis@1": "run.input.translation_deadzone_exit differs from translation_deadzone (round 19 I3)",
+    "input.keyboard.slow@1": "run.input.keyboard_slow_key not '' (round 19 I4)",
+    "input.turn_intent.r3_latch@1": "run.input.r3_latch true (round 19 I5)"
+  },
+  "added_in_3": {
+    "input.pad_bindings@1": "every defaults_table@3 package: run.input.pad_stop / pad_mode / pad_idle / pad_target_turn declared (C-28f rev 2)",
+    "input.pad_resume@1": "run.input.pad_resume not '' (Menu/Start resumes the MM stop, C-28f rev 2)",
+    "input.resume.requires_neutral@1": "run.input.resume_requires_neutral true (C-28g)",
+    "input.combo_prefix.on_release@1": "run.input.combo_prefix_on_release true (C-62 rev 2)",
+    "input.buttons.armed_after_release@1": "run.input.buttons_armed_after_release true (C-28c rev 2)"
+  },
+  "added_in_4": {
+    "input.speed_caps@1": "defaults_table@4 run.input.lateral_speed_max_mps or face_and_go_speed_max_mps set (> 0): lateral / Face and Go command speed limits"
+  },
+  "added_in_5": {
+    "transition.inertialization.time_aligned_source@1": "defaults_table@5 run.transition.inertialization_source_lead = 2: the switch offset is formed against the outgoing pose advanced by its continuing step (no one-step hold at a switch)",
+    "transition.inertialization.joint_limits@1": "defaults_table@5 run.transition.inertialization_limit_band_rad > 0: limit-aware inertialization of joints whose blend would add excess beyond the clip",
+    "transition.switch.double_support_defer@1": "defaults_table@5 run.transition.double_support_defer_max_s > 0 (experimental): a cost-improvement switch to a support-incompatible target is deferred while both feet are in contact"
+  },
+  "added_in_6": {
+    "reference.window.future_points@1": "defaults_table@6 run.reference_window.future_points other than 6: the window has F + 1 points (F up to 50 = 1 s)",
+    "reference.window.committed_clip@1": "defaults_table@6 run.reference_window.generator 'committed_clip': the window's core steps along the committed clip (no search, no switch)"
+  },
+  "added_in_8": {
+    "simulation.output_offset.slip_budget_keep@1": "defaults_table@8 run.simulation_bone.output_offset_slip_budget_keep_on_relatch 1: a re-latched output line keeps the slip budget",
+    "simulation.output_offset.planted_speed_cap@1": "defaults_table@8 run.simulation_bone.output_offset_planted_speed_mps > 0: the lateral shift speed while a foot is planted"
+  },
+  "added_in_9": {
+    "reference.foot_lock.position@1": "defaults_table@9 run.foot_lock.mode 1: IK foot locking (position) of the published pose before the reference window, never fed back"
+  },
+  "added_in_10": {
+    "input.nav_intent@1": "defaults_table@10 run.nav_intent.enabled 1: NavIntent v1 local goal-pose control (docs/mm-nav-intent.md): fixed reference-world goals, the goal-conditioned closed-loop query rollout, arrival / pass / align / settle state machine and the mmr_nav_* ABI"
+  },
+  "not_available": {
+    "notify.sampling_event": "not implemented (N7); rejected at export",
+    "notify.branch_in": "not used by semantics 3 search; rejected at export",
+    "database.mirror": "no mirroring; mirror=true rejected",
+    "database.tags": "not read by the runtime; rejected until a use is defined",
+    "notify.params.bone": "validated but unused today; rejected",
+    "transition.turn_remaining_tolerance_deg / turn_overshoot_tolerance_deg / turn_keep_tolerance_deg": "stored but never read; rejected",
+    "feedback.*": "phase 1 binaries implement only none@1; a package that uses position feedback requires feedback.position.<source>@1 and fails to load (MMR_E_CAPABILITY) until the binary implements it (round 13e)",
+    "transition.inertialization_planted_foot.2": "experimental (translation and rotation, round 18 notes: not recommended); rejected at export (gap §7 Q3)",
+    "transition.inertialization_source_lead.1": "outgoing output extrapolated by its last step: evaluated and rejected (2026-10-24, joints held at a limit are extrapolated past it); workbench override only"
+  }
+}

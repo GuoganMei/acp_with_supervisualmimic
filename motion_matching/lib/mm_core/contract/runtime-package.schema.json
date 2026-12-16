@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mmr/runtime-package@1",
+  "title": "RuntimePackage package.json",
+  "description": "Identity, requirements and provenance of one immutable RuntimePackage (contract C-30..C-38). Behaviour lives in config/resolved.json (see $defs.resolved for its top level) and the compiled plan/index blobs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "package_id", "content_hash", "core", "requires", "robot", "timing", "dependencies", "files", "created"],
+  "properties": {
+    "format": {"const": "mm-runtime-package/1"},
+    "package_id": {"type": "string", "pattern": "^mmrp-[0-9a-f]{16}$"},
+    "content_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 of CHECKSUMS.sha256"},
+    "core": {
+      "type": "object", "additionalProperties": false, "required": ["abi", "semantics", "compiler_version"],
+      "properties": {
+        "abi": {"type": "integer", "const": 1},
+        "semantics": {"const": "mmr-semantics/1"},
+        "compiler_version": {"type": "string", "description": "mm-core semver+commit that produced plan/ and index/"}
+      }
+    },
+    "requires": {"type": "array", "items": {"type": "string", "pattern": "^[a-z_]+\\.[A-Za-z0-9_.]+@[0-9]+$"}, "uniqueItems": true},
+    "robot": {
+      "type": "object", "additionalProperties": false, "required": ["id", "urdf_sha256", "root_link", "joint_names", "coordinates", "units", "quaternion_order"],
+      "properties": {
+        "id": {"enum": ["g1", "t3", "t4"]},
+        "urdf_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "root_link": {"const": "pelvis"},
+        "joint_names": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+        "coordinates": {"const": "right-handed,z-up,x-forward,y-left"},
+        "units": {"const": "m,s,rad"},
+        "quaternion_order": {"const": "wxyz"}
+      }
+    },
+    "timing": {
+      "type": "object", "additionalProperties": false, "required": ["motion_fps", "core_step_hz", "reference_hz", "w_to_k"],
+      "properties": {
+        "motion_fps": {"const": 30},
+        "core_step_hz": {"const": 30},
+        "reference_hz": {"const": 50},
+        "w_to_k": {"const": "official floor(3w/5); preview to ceil(3(w+F)/5)"}
+      }
+    },
+    "tracker_profile": {"type": "string", "const": "heft_t3_14cat@1", "description": "LEGACY (mmrs-resolver/1 only, C-38 rev 1): the profile copied to tracker/profile.json. Since C-38 rev 2 a provenance hint only, never a binding; new packages carry no tracker identity"},
+    "dependencies": {
+      "type": "object", "additionalProperties": false, "required": ["motions", "assets", "defaults_table", "resolver_version", "workbench_commit"],
+      "properties": {
+        "motions": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["motion_revision_id", "content_sha256"], "properties": {"motion_revision_id": {"type": "string"}, "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}},
+        "assets": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["kind", "id", "revision"], "properties": {"kind": {"enum": ["library", "schema", "database", "normalization_set", "chooser", "run_config"]}, "id": {"type": "string"}, "revision": {"type": "integer", "minimum": 1}}}},
+        "defaults_table": {"enum": ["defaults_table@1", "defaults_table@2"], "description": "@2 for packages pinned from 2026-10-21 on (C-32); @1 only for re-pinned S3 packages"},
+        "resolver_version": {"enum": ["mmrs-resolver/1", "mmrs-resolver/2"], "description": "/2 declares tracker_interfaces (C-38 rev 2)"},
+        "tracker_interfaces": {"type": "array", "minItems": 1, "description": "mmrs-resolver/2: reference window interfaces the package supports (core/contract/tracker-interfaces/); each capability is also in requires", "items": {"type": "object", "additionalProperties": false, "required": ["id", "capability", "contract", "contract_sha256"], "properties": {"id": {"type": "string"}, "capability": {"type": "string"}, "contract": {"type": "string"}, "contract_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}},
+        "workbench_commit": {"type": "string"}
+      }
+    },
+    "files": {
+      "type": "object", "description": "Every file of the package except CHECKSUMS.sha256 with its sha256 and size; must match CHECKSUMS.",
+      "additionalProperties": {"type": "object", "additionalProperties": false, "required": ["sha256", "size"], "properties": {"sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "size": {"type": "integer", "minimum": 0}}}
+    },
+    "created": {"type": "object", "additionalProperties": false, "required": ["by", "at"], "properties": {"by": {"type": "string"}, "at": {"type": "string", "format": "date-time"}}}
+  },
+  "$defs": {
+    "resolved": {
+      "description": "Top level of config/resolved.json. Every key of the recorded defaults table (defaults_table-1.json or defaults_table-2.json) must be present (C-32); unknown keys are errors.",
+      "type": "object", "additionalProperties": false,
+      "required": ["format", "defaults_table", "timing", "robot", "databases", "schemas", "normalization_sets", "chooser", "run", "notifies"],
+      "properties": {
+        "format": {"const": "mm-resolved/1"},
+        "defaults_table": {"enum": ["defaults_table@1", "defaults_table@2"]},
+        "timing": {"$ref": "#/properties/timing"},
+        "robot": {"type": "object"},
+        "databases": {"type": "array", "description": "Ordered; order defines global candidate indices (C-36). Each: id@revision, schema id, settings (cost_bias, continuing_pose_cost_bias, same_clip_cost_bias, mirror=false), clips [{library id@revision, clip id, motion_revision_id, range [first,last], availability}]"},
+        "schemas": {"type": "array", "description": "Ordered channels with explicit type@version, weights, component_weights, sample times (seconds and compiled frames), preprocessing"},
+        "normalization_sets": {"type": "array", "description": "Explicit ids, members, compatibility groups; statistics live in index/stats.bin"},
+        "chooser": {"type": "object", "description": "rules[] in order: id, conditions with explicit bounds, databases, interrupt_mode (enum), and from defaults_table@2 on candidate_speed_min_mps; fallback='keep_playing'"},
+        "run": {"type": "object", "description": "Every key under the recorded defaults table .run, plus startup {clip ref, frame}"},
+        "notifies": {"type": "array", "description": "Per clip, per type@version with frame ranges and parameters; only types in the capability registry (capabilities-1.json / capabilities-2.json)"}
+      }
+    }
+  }
+}

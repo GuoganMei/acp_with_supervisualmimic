@@ -1,0 +1,509 @@
+{
+  "format": "mm-runtime-log/2",
+  "contract": "mmr-semantics/1 C-70..C-76 (R2: B2 runtime, mmr_trace_row version 2)",
+  "encoding": "Each .bin file is a sequence of fixed-size little-endian rows (row-major), no padding between fields; field order as listed. J = joint count, F = window future points, T = top-k (8), A = joystick axes, B = joystick buttons (all recorded in header.json).",
+  "files": {
+    "header.json": {
+      "fields": [
+        "format",
+        "session_id",
+        "package_id",
+        "content_hash",
+        "core_version",
+        "core_binary_sha256",
+        "wbc_commit",
+        "controller_yaml_sha256",
+        "input_device_profile",
+        "input_device_profile_sha256",
+        "robot",
+        "joint_names",
+        "J",
+        "F",
+        "T",
+        "A",
+        "B",
+        "w_to_k",
+        "monotonic_clock",
+        "capture",
+        "ring_rows",
+        "row_sizes",
+        "started_monotonic_ns",
+        "started_wall_utc",
+        "row_version",
+        "package_compiled",
+        "build_digest",
+        "source_package_id",
+        "clip_transforms",
+        "reserved_combos"
+      ],
+      "optional_fields": [
+        [
+          "input_device_reader_capabilities",
+          "list of strings",
+          "C-62 rev 3: the profile reader capabilities of the controller (input_device.axis.scale@1, input_device.axis.trigger@1); written with an input-device profile @3 or later"
+        ],
+        [
+          "flags_bits",
+          "object {bit: name}",
+          "the wbc_ticks.bin flags bits the writer sets, as written by the controller. Beyond the bits 0..6 of the wbc_ticks.bin field (unchanged from /1): bit7 joy_present (a JoyState was present at the tick) and bit8 mm_stopped (TARS_WBC 2a6b424 and later: mm-input stop state of the latest committed official step, from mmr_input_step control on committing ticks; events mm_stopped / mm_resumed). A reader uses a bit above 6 only when this object names it"
+        ],
+        [
+          "input_trigger_moved",
+          "object {l2: bool, r2: bool}",
+          "C-62 rev 3: the zero_until_moved latch of each trigger axis at session start (before the first wbc_ticks row); a replay of the profile mapping starts from it. Written with an input-device profile @3 or later"
+        ],
+        [
+          "tracker_profile",
+          "string",
+          "the tracker interface / profile the chain was checked against; written by controllers that check the tracker (t_motion_matching_joy_v2, TARS_WBC t_motion_matching_joy before 2026-10-26). Optional since 2026-10-26: the T3 controller does not read or check the tracker (decoupled experiments); a reader shows it only when present"
+        ],
+        [
+          "tracker_files_sha256",
+          "object {file: sha256}",
+          "sha256 of the tracker files the chain used; optional since 2026-10-26 for the same reason as tracker_profile (absent: the log carries no tracker identity; it is not inferred)"
+        ]
+      ],
+      "note": "started_wall_utc is display-only; nothing is aligned on wall time. /2: row_version = 2; package_compiled / build_digest / source_package_id from mmr_package_info (mmrp- packages, C-31a); clip_transforms = the time-reversed clips of the package (as the web recording header); reserved_combos = mmr_open_options.reserved_combos (the WBC joy_sources, C-62)."
+    },
+    "wbc_ticks.bin": {
+      "row_per": "control tick w (50 Hz)",
+      "fields": [
+        [
+          "w",
+          "u64"
+        ],
+        [
+          "monotonic_ns",
+          "i64"
+        ],
+        [
+          "state_stamp_ns",
+          "i64",
+          "ControllerInput.state timestamp; equals /wbc/control_info header.stamp for the same tick"
+        ],
+        [
+          "joy_stamp_ns",
+          "i64",
+          "JoyState.timestamp_ns, 0 when absent"
+        ],
+        [
+          "joy_age_ns",
+          "i64"
+        ],
+        [
+          "joy_axes",
+          "f32[A]"
+        ],
+        [
+          "joy_buttons",
+          "i32[B]"
+        ],
+        [
+          "k_before",
+          "u64"
+        ],
+        [
+          "k_after",
+          "u64",
+          "K_off(w) = floor(3w/5); an official step was committed this tick iff k_after > k_before"
+        ],
+        [
+          "lag_q",
+          "u8",
+          "tau_w - t_K_off in 1/150 s units, 0..4 (C-14 rev 2)"
+        ],
+        [
+          "preview_last",
+          "u64",
+          "last preview core tick of this window (mmr_schedule_for)"
+        ],
+        [
+          "u_num",
+          "u8",
+          "interpolation numerator for point 0 (u = u_num/5)"
+        ],
+        [
+          "point0_root_pos",
+          "f64[3]"
+        ],
+        [
+          "point0_root_quat_wxyz",
+          "f64[4]"
+        ],
+        [
+          "point0_joints",
+          "f64[J]"
+        ],
+        [
+          "window_sha256_prefix",
+          "u8[16]"
+        ],
+        [
+          "flags",
+          "u32",
+          "bit0 handed_over, bit1 preview_end_hold, bit2 preview_revision, bit3 error, bit4 overrun, bit5 input_lost, bit6 point0_identical_to_previous"
+        ],
+        [
+          "point0_identical_run",
+          "u32",
+          "consecutive ticks with bit-identical float-cast point 0 (t_heft hold, C-29)"
+        ],
+        [
+          "preview_revision_norm",
+          "f64"
+        ],
+        [
+          "step_us",
+          "u32"
+        ],
+        [
+          "reference_us",
+          "u32"
+        ],
+        [
+          "handover_us",
+          "u32"
+        ],
+        [
+          "total_us",
+          "u32"
+        ],
+        [
+          "state_q",
+          "f64[J]",
+          "measured joint positions in package joint order"
+        ],
+        [
+          "state_dq",
+          "f64[J]"
+        ],
+        [
+          "imu_quat_wxyz",
+          "f64[4]"
+        ],
+        [
+          "imu_gyro",
+          "f64[3]"
+        ]
+      ]
+    },
+    "core_ticks.bin": {
+      "row_per": "core step k (30 Hz), official steps only (never preview)",
+      "fields": [
+        [
+          "k",
+          "u64"
+        ],
+        [
+          "w_exec",
+          "u64",
+          "control tick that executed this step"
+        ],
+        [
+          "pad_state",
+          "f64[8]",
+          "canonical lx, ly, rx, ry, l2, r2, buttons_bitmask_as_f64, age_s"
+        ],
+        [
+          "control",
+          "f64[8]",
+          "cmd vx, vy, wz, mode code, heading, turn_active, turn_remaining, epoch"
+        ],
+        [
+          "rule_index",
+          "i32"
+        ],
+        [
+          "candidate_db_mask",
+          "u64"
+        ],
+        [
+          "searched",
+          "u8"
+        ],
+        [
+          "decision",
+          "u8",
+          "0 continue, 1 switch, 2 end_hold, 3 no_rule, 4 hold_min_interval, 5 excluded_forced"
+        ],
+        [
+          "topk_global_index",
+          "i64[T]"
+        ],
+        [
+          "topk_cost",
+          "f64[T]"
+        ],
+        [
+          "continuing_cost",
+          "f64"
+        ],
+        [
+          "committed_global_index",
+          "i64"
+        ],
+        [
+          "play_db",
+          "i32"
+        ],
+        [
+          "play_clip",
+          "i32"
+        ],
+        [
+          "play_frame",
+          "i32"
+        ],
+        [
+          "root_pos",
+          "f64[3]"
+        ],
+        [
+          "root_quat_wxyz",
+          "f64[4]"
+        ],
+        [
+          "joints",
+          "f64[J]"
+        ],
+        [
+          "reference_yaw",
+          "f64"
+        ],
+        [
+          "notify_bits",
+          "u32"
+        ],
+        [
+          "motion_unit_state",
+          "i32[2]"
+        ],
+        [
+          "state_hash",
+          "u64"
+        ]
+      ]
+    },
+    "closed_loop.bin": {
+      "version": 2,
+      "row_per": "core step k (30 Hz), official steps only, every session. Mirrors the web recording row.closedLoop (runtime.ts:452), the Simulation Bone and the mm-input link so a replay or the Debugger never substitutes the current run state.",
+      "fields": [
+        [
+          "k",
+          "u64"
+        ],
+        [
+          "cl_flags",
+          "u32",
+          "bit0 reseed event this step, bit1 reseed easing pending, bit2 reseed completed this step, bit3 planted-foot lock active (Face and Go), bit4 slip budget limited the shift, bit5 stance position (smoothed_root valid)"
+        ],
+        [
+          "steer_step_rad",
+          "f64",
+          "alignment yaw change of this step: output yaw steering + pursuit steering"
+        ],
+        [
+          "steered_rad",
+          "f64",
+          "accumulated steering"
+        ],
+        [
+          "offset_step_m",
+          "f64",
+          "lateral output shift of this step along the output line normal"
+        ],
+        [
+          "output_offset_m",
+          "f64",
+          "accumulated lateral output shift"
+        ],
+        [
+          "output_shift",
+          "f64[2]",
+          "world shift of this step (NaN: none)"
+        ],
+        [
+          "output_line",
+          "f64[3]",
+          "output line point x, y and direction (NaN: no line)"
+        ],
+        [
+          "line_event",
+          "i32",
+          "-1 none, 0 latched, 1 relatched, 2 ended (also written to events.jsonl kind line)"
+        ],
+        [
+          "line_event_reason",
+          "i32",
+          "-1 none, 0 straight command started, 1 command direction changed, 2 translation released, 3 target turn, 4 turning toward a new goal, 5 yaw input (curve), 6 translation held by the slip budget for 3 s"
+        ],
+        [
+          "line_event_line",
+          "f64[3]",
+          "the latched / ended line: point x, y, direction (NaN: no event)"
+        ],
+        [
+          "line_give_up_dir",
+          "f64",
+          "direction of the segment given up by the slip budget (NaN: none)"
+        ],
+        [
+          "reseed",
+          "f64[8]",
+          "reseed event: offset, held_s, before x, y, target x, y, keep; [7] completion offset (NaN: none)"
+        ],
+        [
+          "bone_offset_m",
+          "f64",
+          "Simulation Bone cross-track offset from the root anchor (NaN: no translation command)"
+        ],
+        [
+          "line_offset_m",
+          "f64",
+          "published root cross-track offset from the command line, never reseeded (NaN: no translation command)"
+        ],
+        [
+          "command_line",
+          "f64[2]",
+          "SimulationBone.line after the step"
+        ],
+        [
+          "foot_hold",
+          "f64[5]",
+          "planted-foot hold: step d, step yaw (NaN: no hold this step), held yaw, x, y"
+        ],
+        [
+          "smoothed_root",
+          "f64[2]",
+          "published rp (stance position; NaN: absent)"
+        ],
+        [
+          "unit_chain_at",
+          "i32",
+          "Motion Unit held-chain frame (-1: none)"
+        ],
+        [
+          "fag_moving",
+          "i32",
+          "Face and Go turn latch: -1 none, 0 started from standstill, 1 started while moving"
+        ],
+        [
+          "excluded",
+          "i64[11]",
+          "search exclusion counts by reason; slot 10 = below the rule candidate speed (-1: no search this step)"
+        ],
+        [
+          "input_link",
+          "u8",
+          "mm-input link of the step: 0 absent, 1 ok, 2 lost_disconnected, 3 lost_stale, 4 recovering, 5 awaiting_neutral; 255 control mode (C-28)"
+        ],
+        [
+          "input_loss_event",
+          "u8",
+          "1 on the step the link was lost (events.jsonl input_lost)"
+        ],
+        [
+          "input_recover_event",
+          "u8",
+          "1 on the step the link became usable again (events.jsonl input_restored)"
+        ],
+        [
+          "input_age_s",
+          "f64",
+          "pad age at the step (NaN in control mode)"
+        ]
+      ]
+    },
+    "windows.bin": {
+      "row_per": "control tick w",
+      "capture_full_fields": [
+        [
+          "w",
+          "u64"
+        ],
+        [
+          "root_pos",
+          "f64[F+1][3]"
+        ],
+        [
+          "root_quat_wxyz",
+          "f64[F+1][4]"
+        ],
+        [
+          "joints",
+          "f64[F+1][J]"
+        ]
+      ],
+      "capture_hash_fields": [
+        [
+          "w",
+          "u64"
+        ],
+        [
+          "window_sha256",
+          "u8[32]"
+        ]
+      ]
+    },
+    "events.jsonl": {
+      "fields": [
+        "monotonic_ns",
+        "w",
+        "kind",
+        "payload"
+      ],
+      "kinds": [
+        "package_loaded",
+        "package_fallback_previous",
+        "package_rejected",
+        "session_start",
+        "session_end",
+        "run_error",
+        "overrun",
+        "input_lost",
+        "input_restored",
+        "ring_full",
+        "io_error",
+        "hold_candidate",
+        "reseed",
+        "line",
+        "reseed_done",
+        "tracker_interface",
+        "tracker_verification",
+        "config_deprecated",
+        "mm_stopped",
+        "mm_resumed"
+      ],
+      "payloads_2": {
+        "line": "{event: latched|relatched|ended, reason, p:[x,y], dir} (closed_loop.bin line_event)",
+        "reseed_done": "{offset} (closed_loop.bin reseed[7])",
+        "input_lost": "written from closed_loop.bin input_loss_event (the core link state, not the adapter clock)",
+        "input_restored": "written from closed_loop.bin input_recover_event",
+        "tracker_interface": "{package_id, interface: \"heft-reference-window@1\", status: ok|incompatible, experiment (ok) | reasons: [{code, message}] (incompatible, every code; contract C-38c)}",
+        "tracker_verification": "{package_id, status: verified|unverified, record: mmvr-... | null, reason, ledger} (contract C-38d; never inferred)",
+        "mm_stopped": "{k, buttons: [canonical names held], connected} at the first committed step where mm-input is stopped (run.input.pad_stop); operator indication, the controller also logs a Cyber WARN (repeated every 5 s while stopped)",
+        "mm_resumed": "{k, stopped_s, stopped_ticks} at the first committed step where mm-input is no longer stopped",
+        "config_deprecated": "{key, mapping} (e.g. tracker_check require_profile|allow_missing_profile under yaml @1, mapped to interface)"
+      }
+    },
+    "footer.json": {
+      "fields": [
+        "status",
+        "rows",
+        "sha256",
+        "dropped_rows",
+        "io_errors",
+        "first_drop_w",
+        "last_drop_w",
+        "ended_monotonic_ns"
+      ],
+      "status": [
+        "complete",
+        "incomplete_dropped",
+        "incomplete_io_error"
+      ],
+      "missing_footer": "incomplete_crash"
+    }
+  },
+  "compatibility": "Every /1 file keeps its /1 row layout except closed_loop.bin, which becomes closed_loop.bin@2 (written for every session). A /1 reader reads header.json, wbc_ticks.bin, core_ticks.bin, windows.bin, events.jsonl and footer.json of a /2 session unchanged (new header keys and event kinds are additive); it must skip closed_loop.bin when header.format is /2. Source of every core value: mmr_trace_row version 2 (core/include/mmr/mmr.h); a writer built against the /1 header passes struct_size = MMR_TRACE_ROW_V1_SIZE and writes /1."
+}

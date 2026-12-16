@@ -7,6 +7,7 @@ import io
 import json
 import os
 import re
+import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from collections import deque
@@ -15,6 +16,10 @@ from pathlib import Path
 
 import h5py
 import numpy as np
+
+# Standalone generators run without an installed PartyMimic or Torch.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from partymimic.mm_format import MM_VERSIONS, decode_future, encode_future
 
 VERSION = 1
 FPS = 50.0
@@ -174,9 +179,15 @@ def verify_clip(directory: Path, clip: dict, names: list[str], arrays: bool = Fa
             pos, quat, joints = validate_arrays(data["body_pos_w"][:, 0], data["body_quat_w"][:, 0], data["joint_pos"])
             if len(pos) != clip["frames"]:
                 raise ValueError(f"Output frame count mismatch: {path}")
+            if clip.get("motion_format") == "motion_matching":
+                if (data["motion_format"].item() != "motion_matching"
+                        or data["mm_version"].item() != clip["mm_version"]):
+                    raise ValueError(f"Invalid motion matching metadata: {path}")
+                decode_future(data, pos)
 
 
-def write_clip(output: Path, category: str, names: list[str], item) -> tuple[dict, np.ndarray, np.ndarray]:
+def write_clip(output: Path, category: str, names: list[str], item, *, mm_future=None,
+               mm_precision="mixed") -> tuple[dict, np.ndarray, np.ndarray]:
     motion, pos, quat, joints = item
     pos, quat, joints = validate_arrays(pos, quat, joints)
     label = re.sub(r"[^a-zA-Z0-9_-]", "_", motion.split("%")[-1])[:80]
@@ -184,7 +195,15 @@ def write_clip(output: Path, category: str, names: list[str], item) -> tuple[dic
     relative = f"clips/{category}__{label}__{key}.npz"
     target = output / relative
     buffer = io.BytesIO()
-    np.savez(buffer, fps=np.array([FPS], dtype=np.float32), joint_pos=joints,
+    extra = {}
+    if mm_future is not None:
+        if mm_future.shape != (len(pos), 11, 34):
+            raise ValueError("Expected mm_future[T,11,34]")
+        future = np.asarray(mm_future, dtype=np.float32).copy()
+        flat = future.reshape(-1, 34)
+        flat[:, 3:7] = validate_arrays(flat[:, :3], flat[:, 3:7], flat[:, 7:])[1]
+        extra = encode_future(future, pos, mm_precision)
+    np.savez(buffer, **extra, fps=np.array([FPS], dtype=np.float32), joint_pos=joints,
              body_pos_w=pos[:, None], body_quat_w=quat[:, None], joint_names=np.asarray(names))
     payload = buffer.getvalue()
     fd, temporary = tempfile.mkstemp(dir=target.parent, prefix=".converting-", suffix=".npz")
@@ -196,6 +215,8 @@ def write_clip(output: Path, category: str, names: list[str], item) -> tuple[dic
         Path(temporary).unlink(missing_ok=True)
     clip = {"file": relative, "source_motion": motion, "frames": len(pos),
             "bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest()}
+    if mm_future is not None:
+        clip.update(motion_format="motion_matching", mm_version=extra["mm_version"], mm_precision=mm_precision)
     verify_clip(output, clip, names, arrays=True)
     return clip, joints.min(0), joints.max(0)
 

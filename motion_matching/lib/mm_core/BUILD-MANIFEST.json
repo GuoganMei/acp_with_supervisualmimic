@@ -1,0 +1,574 @@
+{
+ "binaries": {
+  "bin/aarch64-linux-gnu/mm_pkg": {
+   "gnu_build_id": "98d6dc04d761a0665b7ed642a1aa3f9aa2bd4cf4",
+   "sha256": "86c47b17da1b9e20306742766a6fbabdc913a18af39b0c52f98d9e308c8e879b",
+   "size": 3004160
+  },
+  "bin/aarch64-linux-gnu/mmr_batch_bench": {
+   "gnu_build_id": "558b1eed9f2b092e0ac76b7c5005f0641858e66a",
+   "sha256": "1a1a5d2f6b086e7a0ff6e681af1c18596a7b83ca2239b12f047134365e8e67aa",
+   "size": 2942712
+  },
+  "bin/aarch64-linux-gnu/mmr_compile_pkg": {
+   "gnu_build_id": "846516ed2e04c3f544ef2a9af99eff57f8e8dddd",
+   "sha256": "df9c82fd1d6c9b378b0aca8c0f388dd686accb257457d11658b70713f1c1e526",
+   "size": 2893560
+  },
+  "bin/aarch64-linux-gnu/mmr_nav_replay": {
+   "gnu_build_id": "d59272310b187b8f22ed2433dbff9b3c8924093f",
+   "sha256": "62e58cd204d6bf113336ae75bc18e7a18565213c8d74ce6ae07e883fa6e8415c",
+   "size": 2914040
+  },
+  "bin/x86_64-linux-gnu/mm_pkg": {
+   "gnu_build_id": "5f17291845da35e2fe26e0396f860b771fc62ca2",
+   "sha256": "cb86c56c911ae40883d5feb24934a2536107fb89f7135d5dc2c71ac097522f3c",
+   "size": 3809776
+  },
+  "bin/x86_64-linux-gnu/mmr_batch_bench": {
+   "gnu_build_id": "926c98772b9bca47fb0b43c735bdbbf70276307d",
+   "sha256": "50d8b4c6695334cfc1131a3b253e0a5faac3cd5ee3b1e82bad600969fc4acfcb",
+   "size": 3719632
+  },
+  "bin/x86_64-linux-gnu/mmr_compile_pkg": {
+   "gnu_build_id": "60d5171a74a9a91ccb5cd79ff42ee0a6584f5ed9",
+   "sha256": "46c316bff379c35d31d0c1a042ebc9bcdde4f6be559767485758f22fc1d36819",
+   "size": 3674576
+  },
+  "bin/x86_64-linux-gnu/mmr_nav_replay": {
+   "gnu_build_id": "e86e990383161c1b527ebd0758e0ae7a05a58c79",
+   "sha256": "228659cde797ccf96f20c7385f7f285ff54febb952bc2edcede6a290d9364063",
+   "size": 3682768
+  },
+  "lib/aarch64-linux-gnu/libmmr_batch.a": {
+   "sha256": "ed11b69659f74a4d32caf0db2fcc6f66d06559211db4825f3567bdebfbe8db60",
+   "size": 33998
+  },
+  "lib/aarch64-linux-gnu/libmmr_batch.so": {
+   "sha256": "f7621f48b5547a477c7b29d022c3e708ed2907afb07dada5fc31f0ac8afaaff5",
+   "size": 1238072
+  },
+  "lib/aarch64-linux-gnu/libmmr_core.a": {
+   "sha256": "46fc49f2893cf259cddd53382d114908cb958bd392e193d1cf4d38de0fcaa972",
+   "size": 2182508
+  },
+  "lib/x86_64-linux-gnu/libmmr_batch.a": {
+   "sha256": "44a8692128e3712c4195a33fbfa376fae20ed19feda4983a009d4fc087513167",
+   "size": 34910
+  },
+  "lib/x86_64-linux-gnu/libmmr_batch.so": {
+   "sha256": "b8495f59c8201da4327ee977539c1b5194dbc651cf98d6a0ed402c365df16eb5",
+   "size": 1524600
+  },
+  "lib/x86_64-linux-gnu/libmmr_core.a": {
+   "sha256": "3ecbeddc05f45d921dbe6b7626c810eed8feae2df71ba01f59ed4520b23586bb",
+   "size": 2505642
+  }
+ },
+ "boundary": {
+  "checks": [
+   "allow-list",
+   "no C/C++ source or header except include/mmr/mmr.h",
+   "no *.map / source-map reference / build cache",
+   "no .debug_* sections",
+   "no STT_FILE symbols",
+   "archive members = mmr_core.o",
+   "global definitions = mmr_* + weak std::",
+   "no localized definition in a COMDAT group another object may define (comdat_symbols.py check); shared and dynamic drivers link a COMDAT peer first",
+   "no absolute build path / core source file name in strings",
+   "MANIFEST.sha256"
+  ],
+  "remains_visible": [
+   "local symbol names (function and class names of the core, kept for symbolized backtraces)",
+   "RTTI type names (_ZTS*) of classes with virtual functions or thrown exceptions",
+   "error message texts (JSON paths, contract names)",
+   "the machine code itself (reverse engineering is not prevented)"
+  ],
+  "source_file_names_checked": 103,
+  "strings": {
+   "bin/aarch64-linux-gnu/mm_pkg": {
+    "build_paths": 0,
+    "source_file_names": []
+   },
+   "bin/aarch64-linux-gnu/mmr_batch_bench": {
+    "build_paths": 0,
+    "source_file_names": []
+   },
+   "bin/aarch64-linux-gnu/mmr_compile_pkg": {
+    "build_paths": 0,
+    "source_file_names": []
+   },
+   "bin/aarch64-linux-gnu/mmr_nav_replay": {
+    "build_paths": 0,
+    "source_file_names": []
+   },
+   "bin/x86_64-linux-gnu/mm_pkg": {
+    "build_paths": 0,
+    "source_file_names": []
+   },
+   "bin/x86_64-linux-gnu/mmr_batch_bench": {
+    "build_paths": 0,
+    "source_file_names": []
+   },
+   "bin/x86_64-linux-gnu/mmr_compile_pkg": {
+    "build_paths": 0,
+    "source_file_names": []
+   },
+   "bin/x86_64-linux-gnu/mmr_nav_replay": {
+    "build_paths": 0,
+    "source_file_names": []
+   },
+   "lib/aarch64-linux-gnu/libmmr_batch.a": {
+    "build_paths": 0,
+    "source_file_names": []
+   },
+   "lib/aarch64-linux-gnu/libmmr_batch.so": {
+    "build_paths": 0,
+    "source_file_names": []
+   },
+   "lib/aarch64-linux-gnu/libmmr_core.a": {
+    "build_paths": 0,
+    "source_file_names": []
+   },
+   "lib/x86_64-linux-gnu/libmmr_batch.a": {
+    "build_paths": 0,
+    "source_file_names": []
+   },
+   "lib/x86_64-linux-gnu/libmmr_batch.so": {
+    "build_paths": 0,
+    "source_file_names": []
+   },
+   "lib/x86_64-linux-gnu/libmmr_core.a": {
+    "build_paths": 0,
+    "source_file_names": []
+   }
+  },
+  "symbols": {
+   "aarch64-cross": {
+    "global_abi": 43,
+    "global_weak_std": 193,
+    "local_symbols": 898,
+    "local_symbols_naming_mmr": 743,
+    "typeinfo_names": 10
+   },
+   "native-x86_64": {
+    "global_abi": 43,
+    "global_weak_std": 192,
+    "local_symbols": 1610,
+    "local_symbols_naming_mmr": 907,
+    "typeinfo_names": 10
+   }
+  }
+ },
+ "capabilities": {
+  "abi": 1,
+  "count": 105,
+  "file": "CAPABILITIES.json",
+  "semantics": [
+   "mmr-semantics/1"
+  ]
+ },
+ "debug": {
+  "index": "INDEX.json",
+  "internal_path": "storage/mm-runtime/release-debug/0.1.0+46cd0ab1e383/"
+ },
+ "determinism": "contract C-37: flags owned by core/CMakeLists.txt (checked in the compile commands); -g and -ffile-prefix-map do not change code generation",
+ "device_usage": [
+  "mm_pkg selftest <package dir> --expect selftest-expect.json",
+  "mm_pkg tracker-check <package dir> --experiment <t_heft experiment dir>; mm_pkg verification <package dir> --experiment <dir> --records <mm_root>/verifications",
+  "mm_pkg install <package dir|tar> --root <mm_root>; mm_pkg activate <package_id> --root <mm_root>"
+ ],
+ "format": "mm-core-sdk/1",
+ "integration_baseline": {
+  "checked": [
+   "archive compiled by gcc 9 (.comment)",
+   "every undefined symbol of mmr_core.o defined by the baseline runtime (libc, libm, libpthread, libdl, librt, libgcc_s, libstdc++, libgcc.a, libgcc_eh.a)",
+   "symbol versions required by the dynamically linked drivers <= max_symbol_versions"
+  ],
+  "max_symbol_versions": [
+   "GLIBC_2.31",
+   "GLIBCXX_3.4.28",
+   "CXXABI_1.3.12",
+   "GCC_9.0"
+  ],
+  "system": "Ubuntu 20.04: glibc 2.31, gcc 9, libstdc++.so.6.0.28"
+ },
+ "layout": {
+  "BUILD": "Bazel",
+  "bin/<triple>/{mm_pkg,mmr_compile_pkg}": "static stripped executables",
+  "bin/<triple>/{mmr_nav_replay,mmr_batch_bench}": "NavIntent device replay of web recordings, batch benchmark (static)",
+  "contract/": "public contract data (core/contract)",
+  "include/mmr/mmr.h": "public C ABI",
+  "include/mmr/mmr_batch.h": "batch interface for RL (public ABI only)",
+  "lib/<triple>/libmmr_batch.a": "batch interface (link with libmmr_core.a, -lpthread)",
+  "lib/<triple>/libmmr_batch.so": "whole core + batch, only mmr_* exported (Python ctypes)",
+  "lib/<triple>/libmmr_core.a": "static library",
+  "release/check_manifest.sh": "manifest check"
+ },
+ "link_requirements": {
+  "compiler": "gcc >= 9 (built with g++-9 / aarch64-linux-gnu-g++-9 on Ubuntu 20.04), C++17, libstdc++ >= 6.0.28 with _GLIBCXX_USE_CXX11_ABI=1, glibc >= 2.31",
+  "libraries": [
+   "-lpthread",
+   "-lm"
+  ],
+  "note": "libmmr_core.a holds one PIC relocatable object (mmr_core.o); only the mmr_* C ABI of include/mmr/mmr.h is global (plus weak libstdc++ template instantiations); link it into executables or shared objects (lib_ts_wbc_component.so)",
+  "position_independent": true
+ },
+ "nav_replay": {
+  "aarch64-cross": {
+   "core": "0.1.0+46cd0ab1e383",
+   "events": 5,
+   "final_core_hash": "f0c3643eabd73008",
+   "first_actual": "0000000000000000",
+   "first_expected": "0000000000000000",
+   "first_mismatch_k": -1,
+   "format": "mm-nav-replay-report/1",
+   "mismatches": 0,
+   "nav_last_result": {
+    "id": 5,
+    "reason": 0,
+    "state": 4
+   },
+   "package": "mmrs-f2b469b1b94aef03",
+   "steps": 782,
+   "tick_us": {
+    "max": 33992.9,
+    "p50": 9979.4,
+    "p95": 24625.8,
+    "p99": 27319.4
+   },
+   "ticks": 1303,
+   "windows_sha256": "cac83ab17d62ff534195343fcda4e838a7225884cdc2740be7ec44727e836c79"
+  },
+  "native-x86_64": {
+   "core": "0.1.0+46cd0ab1e383",
+   "events": 5,
+   "final_core_hash": "f0c3643eabd73008",
+   "first_actual": "0000000000000000",
+   "first_expected": "0000000000000000",
+   "first_mismatch_k": -1,
+   "format": "mm-nav-replay-report/1",
+   "mismatches": 0,
+   "nav_last_result": {
+    "id": 5,
+    "reason": 0,
+    "state": 4
+   },
+   "package": "mmrs-f2b469b1b94aef03",
+   "steps": 782,
+   "tick_us": {
+    "max": 617.3,
+    "p50": 159.1,
+    "p95": 406.8,
+    "p99": 442.2
+   },
+   "ticks": 1303,
+   "windows_sha256": "cac83ab17d62ff534195343fcda4e838a7225884cdc2740be7ec44727e836c79"
+  }
+ },
+ "not_verified": [
+  "NVIDIA Orin real hardware (scripts/mm-core-sdk-linktest.sh links and replays the driver with the compiler of a host)",
+  "the TARS_WBC Bazel CI toolchain itself"
+ ],
+ "packages": [
+  {
+   "compile_identical_on": [
+    "aarch64-cross",
+    "native-x86_64"
+   ],
+   "compiled_by_this_sdk": "mmrp-a10e08dbaa875e5a",
+   "package": "mmrs-f2b469b1b94aef03",
+   "replay": {
+    "replay_id": "51cfbdb08e89bb68",
+    "runs": [
+     "mmrp-a10e08dbaa875e5a aarch64-cross driver_dynamic",
+     "mmrp-a10e08dbaa875e5a aarch64-cross driver_shared",
+     "mmrp-a10e08dbaa875e5a aarch64-cross driver_static",
+     "mmrp-a10e08dbaa875e5a aarch64-cross mm_pkg selftest",
+     "mmrp-a10e08dbaa875e5a native-x86_64 driver_dynamic",
+     "mmrp-a10e08dbaa875e5a native-x86_64 driver_shared",
+     "mmrp-a10e08dbaa875e5a native-x86_64 driver_static",
+     "mmrp-a10e08dbaa875e5a native-x86_64 mm_pkg selftest",
+     "mmrs-f2b469b1b94aef03 aarch64-cross driver_dynamic",
+     "mmrs-f2b469b1b94aef03 aarch64-cross driver_shared",
+     "mmrs-f2b469b1b94aef03 aarch64-cross driver_static",
+     "mmrs-f2b469b1b94aef03 aarch64-cross mm_pkg selftest",
+     "mmrs-f2b469b1b94aef03 native-x86_64 driver_dynamic",
+     "mmrs-f2b469b1b94aef03 native-x86_64 driver_shared",
+     "mmrs-f2b469b1b94aef03 native-x86_64 driver_static",
+     "mmrs-f2b469b1b94aef03 native-x86_64 mm_pkg selftest"
+    ],
+    "ticks": 1500
+   },
+   "tracker_interface": null
+  },
+  {
+   "compile_identical_on": null,
+   "compiled_by_this_sdk": null,
+   "package": "mmrp-aaff583c4d511823",
+   "replay": {
+    "replay_id": "03eb6ed63d21b07a",
+    "runs": [
+     "mmrp-aaff583c4d511823 aarch64-cross driver_dynamic",
+     "mmrp-aaff583c4d511823 aarch64-cross driver_shared",
+     "mmrp-aaff583c4d511823 aarch64-cross driver_static",
+     "mmrp-aaff583c4d511823 aarch64-cross mm_pkg selftest",
+     "mmrp-aaff583c4d511823 native-x86_64 driver_dynamic",
+     "mmrp-aaff583c4d511823 native-x86_64 driver_shared",
+     "mmrp-aaff583c4d511823 native-x86_64 driver_static",
+     "mmrp-aaff583c4d511823 native-x86_64 mm_pkg selftest"
+    ],
+    "ticks": 1500
+   },
+   "tracker_interface": null
+  }
+ ],
+ "preview": false,
+ "source": "git archive 46cd0ab1e3837697d75e6178520797b278c97997 core",
+ "toolchains": {
+  "aarch64-linux-gnu": {
+   "comdat": {
+    "localized_in_shared_comdat": [],
+    "shared_comdat_definitions": 191,
+    "violations": 0
+   },
+   "compile_flags": {
+    "mm_pkg (tools/mm_pkg.cpp)": "-g -O3 -DNDEBUG -ffp-contract=off -fno-fast-math -fno-associative-math -fno-reciprocal-math -fno-unsafe-math-optimizations -fno-finite-math-only -frounding-math -std=c++17",
+    "mmr_core (src/abi.cpp)": "-DMMR_CORE_SEMVER=\\\"0.1.0\\\" -g -O3 -DNDEBUG -fPIC -fvisibility=hidden -ffp-contract=off -fno-fast-math -fno-associative-math -fno-reciprocal-math -fno-unsafe-math-optimizations -fno-finite-math-only -frounding-math -Wall -Wextra -Wpedantic -std=c++17"
+   },
+   "compiler": "aarch64-linux-gnu-g++-9 (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+   "compiler_command": "aarch64-linux-gnu-g++-9",
+   "emulator": "qemu-aarch64 version 4.2.1 (Debian 1:4.2-3ubuntu6.30)",
+   "exe_link_flags": "-static -Wl,--build-id=sha1",
+   "image": "mm-core-env:sdk-focal-aarch64-cross",
+   "image_id": "sha256:3b955853431ef0bcd25531b4aecbb81ab23f70910901220a136324c76140ae95",
+   "image_id_in_versions_lock": true,
+   "integration_baseline_gate": {
+    "compiler": [
+     "GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0"
+    ],
+    "failures": [],
+    "highest": [
+     "CXXABI_1.3.9",
+     "GCC_3.0",
+     "GLIBCXX_3.4.26",
+     "GLIBC_2.17"
+    ],
+    "max_versions": [
+     "GLIBC_2.31",
+     "GLIBCXX_3.4.28",
+     "CXXABI_1.3.12",
+     "GCC_9.0"
+    ],
+    "needed_versions": [
+     "CXXABI_1.3",
+     "CXXABI_1.3.9",
+     "GCC_3.0",
+     "GLIBCXX_3.4",
+     "GLIBCXX_3.4.11",
+     "GLIBCXX_3.4.14",
+     "GLIBCXX_3.4.20",
+     "GLIBCXX_3.4.21",
+     "GLIBCXX_3.4.26",
+     "GLIBC_2.17"
+    ],
+    "runtime": [
+     "libc.so.6 libc-2.31.so",
+     "libm.so.6 libm-2.31.so",
+     "libpthread.so.0 libpthread-2.31.so",
+     "libdl.so.2 libdl-2.31.so",
+     "librt.so.1 librt-2.31.so",
+     "libgcc_s.so.1 libgcc_s.so.1",
+     "libstdc++.so.6 libstdc++.so.6.0.28",
+     "ld-linux-aarch64.so.1 ld-2.31.so"
+    ],
+    "target": "aarch64-cross",
+    "undefined_symbols": 129,
+    "unresolved": []
+   },
+   "linker": "GNU ld (GNU Binutils for Ubuntu) 2.34",
+   "prefix_maps": [
+    "-ffile-prefix-map=<source>/core=mm-core",
+    "-ffile-prefix-map=<build>=mm-core-build"
+   ],
+   "static_check": {
+    "mm_pkg": {
+     "dynamic_section": false,
+     "file": "ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=98d6dc04d761a0665b7ed642a1aa3f9aa2bd4cf4, for GNU/Linux 3.7.0, stripped",
+     "machine": "AArch64",
+     "program_interpreter": false,
+     "type": "EXEC (Executable file)"
+    },
+    "mmr_batch_bench": {
+     "dynamic_section": false,
+     "file": "ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=558b1eed9f2b092e0ac76b7c5005f0641858e66a, for GNU/Linux 3.7.0, stripped",
+     "machine": "AArch64",
+     "program_interpreter": false,
+     "type": "EXEC (Executable file)"
+    },
+    "mmr_compile_pkg": {
+     "dynamic_section": false,
+     "file": "ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=846516ed2e04c3f544ef2a9af99eff57f8e8dddd, for GNU/Linux 3.7.0, stripped",
+     "machine": "AArch64",
+     "program_interpreter": false,
+     "type": "EXEC (Executable file)"
+    },
+    "mmr_nav_replay": {
+     "dynamic_section": false,
+     "file": "ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=d59272310b187b8f22ed2433dbff9b3c8924093f, for GNU/Linux 3.7.0, stripped",
+     "machine": "AArch64",
+     "program_interpreter": false,
+     "type": "EXEC (Executable file)"
+    }
+   },
+   "tests": "mm-core 0.1.0+46cd0ab1e383 abi 1: 172 tests, 0 failed",
+   "versions_lock": [
+    "binutils-aarch64-linux-gnu=2.34-6ubuntu1.11",
+    "g++-9-aarch64-linux-gnu=9.4.0-1ubuntu1~20.04.2cross2",
+    "gcc-9-aarch64-linux-gnu=9.4.0-1ubuntu1~20.04.2cross2",
+    "libc6-dev-arm64-cross=2.31-0ubuntu9.9cross1",
+    "libstdc++-9-dev-arm64-cross=9.4.0-1ubuntu1~20.04.2cross2",
+    "libstdc++6-arm64-cross=10.5.0-1ubuntu1~20.04cross1",
+    "ninja-build=1.10.0-1build1",
+    "python3=3.8.2-0ubuntu2",
+    "qemu-user-static=1:4.2-3ubuntu6.30",
+    "cmake(pypi)=3.22.6",
+    "aarch64-linux-gnu-g++-9 (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+    "qemu-aarch64 version 4.2.1 (Debian 1:4.2-3ubuntu6.30)"
+   ]
+  },
+  "x86_64-linux-gnu": {
+   "comdat": {
+    "localized_in_shared_comdat": [],
+    "shared_comdat_definitions": 190,
+    "violations": 0
+   },
+   "compile_flags": {
+    "mm_pkg (tools/mm_pkg.cpp)": "-g -O3 -DNDEBUG -ffp-contract=off -fno-fast-math -fno-associative-math -fno-reciprocal-math -fno-unsafe-math-optimizations -fno-finite-math-only -frounding-math -std=c++17",
+    "mmr_core (src/abi.cpp)": "-DMMR_CORE_SEMVER=\\\"0.1.0\\\" -g -O3 -DNDEBUG -fPIC -fvisibility=hidden -ffp-contract=off -fno-fast-math -fno-associative-math -fno-reciprocal-math -fno-unsafe-math-optimizations -fno-finite-math-only -frounding-math -Wall -Wextra -Wpedantic -std=c++17"
+   },
+   "compiler": "g++-9 (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+   "compiler_command": "g++-9",
+   "emulator": null,
+   "exe_link_flags": "-static -Wl,--build-id=sha1",
+   "image": "mm-core-env:sdk-focal-x86_64",
+   "image_id": "sha256:61db6e878358747e1e1a70eaec8ae7d629df9fae49e60a7e1e4915d40759003a",
+   "image_id_in_versions_lock": true,
+   "integration_baseline_gate": {
+    "compiler": [
+     "GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0"
+    ],
+    "failures": [],
+    "highest": [
+     "CXXABI_1.3.9",
+     "GCC_3.0",
+     "GLIBCXX_3.4.26",
+     "GLIBC_2.14"
+    ],
+    "max_versions": [
+     "GLIBC_2.31",
+     "GLIBCXX_3.4.28",
+     "CXXABI_1.3.12",
+     "GCC_9.0"
+    ],
+    "needed_versions": [
+     "CXXABI_1.3",
+     "CXXABI_1.3.9",
+     "GCC_3.0",
+     "GLIBCXX_3.4",
+     "GLIBCXX_3.4.11",
+     "GLIBCXX_3.4.14",
+     "GLIBCXX_3.4.20",
+     "GLIBCXX_3.4.21",
+     "GLIBCXX_3.4.26",
+     "GLIBC_2.14",
+     "GLIBC_2.2.5",
+     "GLIBC_2.3.4",
+     "GLIBC_2.4"
+    ],
+    "runtime": [
+     "libc.so.6 libc-2.31.so",
+     "libm.so.6 libm-2.31.so",
+     "libpthread.so.0 libpthread-2.31.so",
+     "libdl.so.2 libdl-2.31.so",
+     "librt.so.1 librt-2.31.so",
+     "libgcc_s.so.1 libgcc_s.so.1",
+     "libstdc++.so.6 libstdc++.so.6.0.28",
+     "ld-linux-x86-64.so.2 ld-2.31.so"
+    ],
+    "target": "native-x86_64",
+    "undefined_symbols": 129,
+    "unresolved": []
+   },
+   "linker": "GNU ld (GNU Binutils for Ubuntu) 2.34",
+   "prefix_maps": [
+    "-ffile-prefix-map=<source>/core=mm-core",
+    "-ffile-prefix-map=<build>=mm-core-build"
+   ],
+   "static_check": {
+    "mm_pkg": {
+     "dynamic_section": false,
+     "file": "ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=5f17291845da35e2fe26e0396f860b771fc62ca2, for GNU/Linux 3.2.0, stripped",
+     "machine": "Advanced Micro Devices X86-64",
+     "program_interpreter": false,
+     "type": "EXEC (Executable file)"
+    },
+    "mmr_batch_bench": {
+     "dynamic_section": false,
+     "file": "ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=926c98772b9bca47fb0b43c735bdbbf70276307d, for GNU/Linux 3.2.0, stripped",
+     "machine": "Advanced Micro Devices X86-64",
+     "program_interpreter": false,
+     "type": "EXEC (Executable file)"
+    },
+    "mmr_compile_pkg": {
+     "dynamic_section": false,
+     "file": "ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=60d5171a74a9a91ccb5cd79ff42ee0a6584f5ed9, for GNU/Linux 3.2.0, stripped",
+     "machine": "Advanced Micro Devices X86-64",
+     "program_interpreter": false,
+     "type": "EXEC (Executable file)"
+    },
+    "mmr_nav_replay": {
+     "dynamic_section": false,
+     "file": "ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=e86e990383161c1b527ebd0758e0ae7a05a58c79, for GNU/Linux 3.2.0, stripped",
+     "machine": "Advanced Micro Devices X86-64",
+     "program_interpreter": false,
+     "type": "EXEC (Executable file)"
+    }
+   },
+   "tests": "mm-core 0.1.0+46cd0ab1e383 abi 1: 172 tests, 0 failed",
+   "versions_lock": [
+    "binutils=2.34-6ubuntu1.11",
+    "g++-9=9.4.0-1ubuntu1~20.04.2",
+    "gcc-9=9.4.0-1ubuntu1~20.04.2",
+    "libc6=2.31-0ubuntu9.18",
+    "libc6-dev=2.31-0ubuntu9.18",
+    "libstdc++6=10.5.0-1ubuntu1~20.04",
+    "ninja-build=1.10.0-1build1",
+    "python3=3.8.2-0ubuntu2",
+    "cmake(pypi)=3.22.6",
+    "g++-9 (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0"
+   ]
+  }
+ },
+ "tracker_experiment": null,
+ "tree": {
+  "core/contract": "eaa93056187c377f65c1b48131fa87d075a82297",
+  "core/include": "b5d0045bde6f882dd3e2063dbb4f2178b17129c0",
+  "core/src": "5e6a9a84e22e3ee7a11882ff34806de8cdc26645",
+  "core/tools": "1c0a9fe8c0d9b8b16f44c4fb091e9515017a57b7"
+ },
+ "tree_is_source": true,
+ "verification": {
+  "aarch64_representative_package": null,
+  "complete_acceptance": true,
+  "note": "every check ran",
+  "scope": "full",
+  "skipped": []
+ },
+ "verified": [
+  "x86-64: native (mm-core-env:sdk-focal-x86_64)",
+  "aarch64: user-mode emulation qemu-aarch64-static (mm-core-env:sdk-focal-aarch64-cross)"
+ ],
+ "version": "0.1.0+46cd0ab1e383",
+ "workbench_commit": "46cd0ab1e3837697d75e6178520797b278c97997"
+}

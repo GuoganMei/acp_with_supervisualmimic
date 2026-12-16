@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mmr/mm-tracker-descriptor/1",
+  "title": "Tracker-side facts of one tracker configuration, as an interface check reads them",
+  "description": "Written by mmr_tracker_describe(<interface>, <experiment dir>) (contract C-38 rev 2) or by an adapter that reads its tracker itself. The interface check (mmr_tracker_check) compares it with the package and the interface contract (core/contract/tracker-interfaces/). files_sha256 records the tracker identity for verification records and logs; it is never compared by the interface check.",
+  "type": "object",
+  "required": ["schema", "interface", "experiment", "robot", "joint_names", "anchor_body", "reference_steps", "control_dt", "future_sampling", "quaternion_order", "observation_items", "files_sha256"],
+  "properties": {
+    "schema": {"const": "mm-tracker-descriptor/1"},
+    "interface": {"type": "string", "description": "Interface id, e.g. heft-reference-window@1"},
+    "reader": {"type": "string", "description": "Who produced the descriptor (mm-core version)"},
+    "experiment": {"type": "string", "description": "Tracker experiment directory name"},
+    "robot": {"type": ["string", "null"], "description": "Tracker robot (interface robot_identification); null = unidentified (incompatible)"},
+    "robot_source": {"type": "string"},
+    "joint_names": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "Policy joint names (metadata.json joint_names)"},
+    "anchor_body": {"type": "string", "description": "metadata.json anchor_body_name"},
+    "reference_steps": {"type": "array", "items": {"type": "integer"}, "minItems": 1, "description": "Consumed steps in control ticks (metadata.json student_future_steps); positive = future points of the window, negative = tracker history"},
+    "control_dt": {"type": "number", "description": "t_heft.yaml control_dt (s), default 0.02"},
+    "control_dt_source": {"type": "string"},
+    "future_sampling": {"enum": ["first_point", "sampler_match"], "description": "t_heft.yaml teleop_future_from_first_point true / false (default true)"},
+    "future_sampling_source": {"type": "string"},
+    "quaternion_order": {"type": "string", "description": "Quaternion order the tracker side expects in the window (the t_heft adapter: wxyz, converted to Pose xyzw)"},
+    "quaternion_order_source": {"type": "string"},
+    "observation_items": {"type": "array", "items": {"type": "string"}, "description": "metadata.json observation_items.policy[].name"},
+    "files_sha256": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^([0-9a-f]{64}|missing)$"}, "description": "Identity files (heft: policy.onnx, policy.onnx.data, metadata.json, t_heft.yaml) -> sha256 or 'missing'"}
+  }
+}

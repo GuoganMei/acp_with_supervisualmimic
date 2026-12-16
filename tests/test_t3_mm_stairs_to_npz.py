@@ -99,6 +99,22 @@ class MMStairsConversionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Terrain checksum"):
             converter.verify_output(self.out, MODEL)
 
+    def test_mm_mode_keeps_reordered_forecasts_only_for_mm(self):
+        index = converter.convert(self.mm, self.stairs, self.package, self.out, MODEL, "motion_matching")
+        for row in index["clips"]:
+            with np.load(self.out / row["file"]) as data:
+                if row["source_dataset"] == "mm_landing_turn10":
+                    self.assertEqual(data["mm_version"].item(), 2)
+                    self.assertEqual(data["mm_future"].dtype, np.float16)
+                    future = data["mm_future"].astype(np.float32)
+                    future[..., :3] += data["body_pos_w"]
+                    self.assertEqual(future.shape, (6, 11, 34))
+                    np.testing.assert_allclose(future[:, :, 0], 100., atol=.032)
+                    np.testing.assert_allclose(future[0, 10, 7:], np.arange(27)*.01, atol=1.3e-4)
+                    np.testing.assert_allclose(data["body_pos_w"][:, 0, 0], np.arange(6)*.01)
+                else:
+                    self.assertNotIn("mm_future", data.files)
+
     def test_slerp_handles_sign_and_rotates_at_correct_rate(self):
         pos = np.zeros((2, 3))
         q = np.array([[1., 0, 0, 0], [-np.sqrt(.5), 0, 0, -np.sqrt(.5)]])

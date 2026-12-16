@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mmr/mm-verification-record/1",
+  "title": "Closed-loop verification record of one RuntimePackage with one tracker configuration on one core",
+  "description": "Contract C-38 rev 2. Packages are immutable, so verification lives in a separate ledger: one file per record, named mmvr-<sha256(file bytes)[0:16]>.json (content addressed: a record that does not hash to its name is corrupted and ignored with an error, never counted). Ledger directories: workbench storage/mm-runtime/verifications/, device <mm_root>/verifications/, delivery bundle verifications/. A record matches (verified) when package.content_hash, tracker.interface, tracker.files_sha256 (every identity file) and core.version equal the checked package, tracker and running core, kind is closed_loop_sim or device and result.status is pass. Written by scripts/mm_verification_record.py from a closed-loop / device run; never written by inference. Readable by the Debugger (evidence path and sha256).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "package", "tracker", "core", "kind", "result", "evidence", "date", "tools"],
+  "properties": {
+    "schema": {"const": "mm-verification-record/1"},
+    "package": {"type": "object", "required": ["package_id", "content_hash"], "properties": {"package_id": {"type": "string"}, "content_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "source_package_id": {"type": "string"}}},
+    "tracker": {"type": "object", "required": ["interface", "experiment", "files_sha256"], "properties": {"interface": {"type": "string"}, "experiment": {"type": "string"}, "files_sha256": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "pattern": "^([0-9a-f]{64}|missing)$"}}, "descriptor": {"type": "object", "description": "the mm-tracker-descriptor/1 of the run (optional, for reproduction)"}}},
+    "core": {"type": "object", "required": ["version", "abi"], "properties": {"version": {"type": "string"}, "abi": {"type": "integer"}}},
+    "kind": {"enum": ["closed_loop_sim", "device"]},
+    "result": {"type": "object", "required": ["status", "summary"], "properties": {"status": {"enum": ["pass", "fail"]}, "summary": {"type": "object", "description": "metrics and thresholds (C-91): falls, tracking errors, foot slip, hold releases, ..."}, "criteria": {"type": "string"}}},
+    "evidence": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string", "description": "result directory or file (e.g. storage/artifacts/mm-runtime/closed-loop/<stamp>/)"}, "file": {"type": "string", "description": "the file whose sha256 is recorded (e.g. results.json)"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "video": {"type": "string"}}},
+    "date": {"type": "string", "description": "UTC ISO 8601 of the run"},
+    "tools": {"type": "object", "description": "versions of everything that ran: harness, simulator, TARS_WBC commit, inference backend, workbench commit"},
+    "note": {"type": "string"}
+  }
+}

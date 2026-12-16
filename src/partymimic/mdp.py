@@ -27,14 +27,14 @@ def obs_err_dim(interface: str = "joint", obs_err: str = "none") -> int:
 
 
 def obs_dim(J: int, interface: str = "joint", obs_err: str = "none") -> int:
-    return J + J + 3 + 3 + J + 6 + obs_err_dim(interface, obs_err)
+    return J + J + 3 + 3 + J + 6 + (2 if obs_err == "xy" else 0) + obs_err_dim(interface, obs_err)
 
 
 def obs_scale(J: int, interface: str = "joint", obs_err: str = "none") -> torch.Tensor:
     # normalization of the obs before the policy (qd and angular velocity are large)
     return torch.cat(
         (torch.ones(J), torch.full((J,), 0.1), torch.full((3,), 0.25), torch.ones(3), torch.ones(J), torch.ones(6),
-         torch.ones(obs_err_dim(interface, obs_err)))  # fmt: skip
+         torch.ones(2 if obs_err == "xy" else obs_err_dim(interface, obs_err)))  # fmt: skip
     )
 
 
@@ -117,6 +117,11 @@ class MDP:
         self.feet: list[int] = []
 
     # ---------------- observation ----------------
+    def root_xy_error(self, p, R, f):
+        """Current reference minus actual pelvis position in the robot yaw frame, in meters."""
+        delta = self.motion.root_p[f] - p
+        return mv3(yaw_mat(R).transpose(-1, -2), delta)[..., :2]
+
     def obs(self, S, a_prev, xi, f) -> torch.Tensor:
         """Noise-free proprioceptive observation (+ reference-relative root orientation)."""
         p, R, v, w, q, qd = S
@@ -125,7 +130,9 @@ class MDP:
         g_b = -R[..., 2, :]  # R^T (0,0,-1)
         rel = mat_to_6d(mm3(Rt, self.motion.root_R[f]))
         o = (q - self.default_q - dq0, qd, mv3(Rt, w), g_b, a_prev, rel)
-        if self.interface == "sparse5" or self.obs_err == "kp":
+        if self.obs_err == "xy":
+            o += (self.root_xy_error(p, R, f),)
+        elif self.interface == "sparse5" or self.obs_err == "kp":
             o += (self.kp_err(R, q - dq0, f),)
         return torch.cat(o, -1)
 

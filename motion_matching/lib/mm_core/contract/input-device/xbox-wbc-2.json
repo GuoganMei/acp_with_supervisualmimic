@@ -1,0 +1,72 @@
+{
+  "profile": "input-device/xbox-wbc@2",
+  "rule": "Maps TARS_WBC JoyState indices to the canonical pad state consumed by mm-input. No dead zones, filters or speeds here (those live in the package run.input, contract C-62). @2 (contract C-62 rev 2, 2026-10-21): START is no longer reserved in every state; see shared_with_mm.",
+  "source": "TARS_WBC src/common/joy_handler.cpp:62-74 (XBox map) at 1e1c636; START / BACK use: src/common/controller_scheduler.cpp run() and step() at fcba6e8",
+  "axes": {
+    "lx": {
+      "index": 0,
+      "scale": 1.0
+    },
+    "ly": {
+      "index": 1,
+      "scale": 1.0,
+      "note": "sign to be verified on hardware (existing yaml warns stick signs are unverified); canonical ly is up-positive"
+    },
+    "l2": {
+      "index": 2,
+      "scale": 1.0,
+      "range": "to be verified: [-1,1] or [0,1] trigger encoding"
+    },
+    "rx": {
+      "index": 3,
+      "scale": 1.0
+    },
+    "ry": {
+      "index": 4,
+      "scale": 1.0
+    }
+  },
+  "buttons": {
+    "a": 0,
+    "b": 1,
+    "x": 2,
+    "y": 3,
+    "lb": 4,
+    "rb": 5,
+    "back": 6,
+    "start": 7,
+    "guide": 8,
+    "ls": 9,
+    "rs": 10
+  },
+  "reserved_for_wbc": [
+    "back",
+    "guide",
+    "lb+rb+x",
+    "every combo listed in config/default_t.yaml joy_sources"
+  ],
+  "shared_with_mm": {
+    "start": "WBC consumes the START rising edge only while disabled (re-enable after BACK or a protection stop) and in kWarmUp (manual kWarmUp -> kRun when t_auto_traj_switch is false); in kRun it has no WBC action. The MM controller (t_motion_matching_joy_v2) and its mm-input are stepped only in kRun with the mm_v2 chain active, so START reaches mm-input only there, where it is run.input.pad_resume (defaults_table@3). A START already held when the chain enters kRun is ignored until released (run.input.buttons_armed_after_release). MM never overrides WBC disable / protection: those reset the MM controller."
+  },
+  "web_device_equivalent": {
+    "note": "PLAY ?mmPadProfile=xbox-wbc passes these combos to the WASM core (mmr_open_options.reserved_combos) so the browser gamepad behaves as the robot pad (C-62 rev 2). The device itself reads its live joy_sources.",
+    "source": "TARS_WBC config/default_t.yaml joy_sources at fcba6e8",
+    "combos": [
+      "back",
+      "guide",
+      "lb+rb+x",
+      "rb+y",
+      "rb+a",
+      "rb+b",
+      "rb+x",
+      "lb+y",
+      "lb+a",
+      "lb+x",
+      "lb+rb+b",
+      "b",
+      "x+b",
+      "x+y"
+    ]
+  },
+  "status": "provisional until verified on the robot pad (axis signs and trigger range)"
+}

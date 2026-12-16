@@ -31,7 +31,8 @@ SPARSE5_FRAME = 9 + 6 + 4 * 9
 # the head orientation error (3) of the robot against reference frame f, both relative to their own pelvis heading frame
 SPARSE5_ERR = 4 * 3 + 4 * 3 + 3
 # --obs_err (joint interface only): "kp" adds sparse5's keypoint-error block for the decoder
-OBS_ERRS = ("none", "kp")
+# "xy" appends heading-frame root displacement to every history step.
+OBS_ERRS = ("none", "kp", "xy")
 
 
 def sparse5_bodies(tracked: tuple[str, ...]) -> list[int]:

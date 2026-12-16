@@ -91,7 +91,9 @@ def obs_noise(cfg: SensingCfg, J: int, interface: str = "joint", obs_err: str = 
         torch.zeros(J),
         torch.full((6,), cfg.noise_ref_ori),
     ]
-    if interface == "sparse5" or obs_err == "kp":  # mdp.MDP.kp_err: 4 positions, 4 + 1 orientations
+    if obs_err == "xy":
+        parts.append(torch.zeros(2))
+    elif interface == "sparse5" or obs_err == "kp":  # mdp.MDP.kp_err: 4 positions, 4 + 1 orientations
         parts += [torch.full((12,), cfg.noise_kp_pos), torch.full((15,), cfg.noise_kp_ori)]
     return torch.cat(parts)
 
@@ -125,7 +127,8 @@ class ObsPipeline:
         self.J, self.obs_dim, self.device = J, mdp.obs_dim, device
         # delay group of every observation dim: q, qd, angular velocity, attitude (gravity + ref ori); -1 = exact
         group = [0] * J + [1] * J + [2] * 3 + [3] * 3 + [-1] * J + [3] * 6
-        group += [0] * (self.obs_dim - len(group))  # sparse5 keypoint errors: forward kinematics of the joint encoders
+        # XY uses the current root pose; keypoint errors follow the joint encoders.
+        group += [-1 if mdp.obs_err == "xy" else 0] * (self.obs_dim - len(group))
         self.group = torch.tensor([max(g, 0) for g in group], device=device)
         self.delayed = torch.tensor([g >= 0 for g in group], device=device)
         jf = self.cfg.joint_vel_filter
@@ -231,7 +234,9 @@ class ObsPipeline:
         g_b = -R_att[..., 2, :]
         rel = mat_to_6d(R_att.transpose(-1, -2) @ self.mdp.motion.root_R[f])
         o = (q - self.mdp.default_q - dq0, qd_obs, ang_vel, g_b, a_prev, rel)
-        if self.mdp.interface == "sparse5" or self.mdp.obs_err == "kp":
+        if self.mdp.obs_err == "xy":
+            o += (self.mdp.root_xy_error(p, R, f),)
+        elif self.mdp.interface == "sparse5" or self.mdp.obs_err == "kp":
             o += (self.mdp.kp_err(R_att, q - dq0, f),)
         return torch.cat(o, -1)
 

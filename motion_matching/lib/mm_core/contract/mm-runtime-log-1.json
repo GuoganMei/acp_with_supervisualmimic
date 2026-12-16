@@ -1,0 +1,84 @@
+{
+  "format": "mm-runtime-log/1",
+  "contract": "mmr-semantics/1 C-70..C-76",
+  "encoding": "Each .bin file is a sequence of fixed-size little-endian rows (row-major), no padding between fields; field order as listed. J = joint count, F = window future points, T = top-k (8), A = joystick axes, B = joystick buttons (all recorded in header.json).",
+  "files": {
+    "header.json": {
+      "fields": ["format", "session_id", "package_id", "content_hash", "core_version", "core_binary_sha256", "wbc_commit", "controller_yaml_sha256", "input_device_profile", "input_device_profile_sha256", "tracker_profile", "tracker_files_sha256", "robot", "joint_names", "J", "F", "T", "A", "B", "w_to_k", "monotonic_clock", "capture", "ring_rows", "row_sizes", "started_monotonic_ns", "started_wall_utc"],
+      "note": "started_wall_utc is display-only; nothing is aligned on wall time."
+    },
+    "wbc_ticks.bin": {
+      "row_per": "control tick w (50 Hz)",
+      "fields": [
+        ["w", "u64"],
+        ["monotonic_ns", "i64"],
+        ["state_stamp_ns", "i64", "ControllerInput.state timestamp; equals /wbc/control_info header.stamp for the same tick"],
+        ["joy_stamp_ns", "i64", "JoyState.timestamp_ns, 0 when absent"],
+        ["joy_age_ns", "i64"],
+        ["joy_axes", "f32[A]"],
+        ["joy_buttons", "i32[B]"],
+        ["k_before", "u64"],
+        ["k_after", "u64", "K_off(w) = floor(3w/5); an official step was committed this tick iff k_after > k_before"],
+        ["lag_q", "u8", "tau_w - t_K_off in 1/150 s units, 0..4 (C-14 rev 2)"],
+        ["preview_last", "u64", "last preview core tick of this window (mmr_schedule_for)"],
+        ["u_num", "u8", "interpolation numerator for point 0 (u = u_num/5)"],
+        ["point0_root_pos", "f64[3]"],
+        ["point0_root_quat_wxyz", "f64[4]"],
+        ["point0_joints", "f64[J]"],
+        ["window_sha256_prefix", "u8[16]"],
+        ["flags", "u32", "bit0 handed_over, bit1 preview_end_hold, bit2 preview_revision, bit3 error, bit4 overrun, bit5 input_lost, bit6 point0_identical_to_previous"],
+        ["point0_identical_run", "u32", "consecutive ticks with bit-identical float-cast point 0 (t_heft hold, C-29)"],
+        ["preview_revision_norm", "f64"],
+        ["step_us", "u32"],
+        ["reference_us", "u32"],
+        ["handover_us", "u32"],
+        ["total_us", "u32"],
+        ["state_q", "f64[J]", "measured joint positions in package joint order"],
+        ["state_dq", "f64[J]"],
+        ["imu_quat_wxyz", "f64[4]"],
+        ["imu_gyro", "f64[3]"]
+      ]
+    },
+    "core_ticks.bin": {
+      "row_per": "core step k (30 Hz), official steps only (never preview)",
+      "fields": [
+        ["k", "u64"],
+        ["w_exec", "u64", "control tick that executed this step"],
+        ["pad_state", "f64[8]", "canonical lx, ly, rx, ry, l2, r2, buttons_bitmask_as_f64, age_s"],
+        ["control", "f64[8]", "cmd vx, vy, wz, mode code, heading, turn_active, turn_remaining, epoch"],
+        ["rule_index", "i32"],
+        ["candidate_db_mask", "u64"],
+        ["searched", "u8"],
+        ["decision", "u8", "0 continue, 1 switch, 2 end_hold, 3 no_rule, 4 hold_min_interval, 5 excluded_forced"],
+        ["topk_global_index", "i64[T]"],
+        ["topk_cost", "f64[T]"],
+        ["continuing_cost", "f64"],
+        ["committed_global_index", "i64"],
+        ["play_db", "i32"],
+        ["play_clip", "i32"],
+        ["play_frame", "i32"],
+        ["root_pos", "f64[3]"],
+        ["root_quat_wxyz", "f64[4]"],
+        ["joints", "f64[J]"],
+        ["reference_yaw", "f64"],
+        ["notify_bits", "u32"],
+        ["motion_unit_state", "i32[2]"],
+        ["state_hash", "u64"]
+      ]
+    },
+    "closed_loop.bin": {
+      "row_per": "core step k (30 Hz), official steps only; written only when the package requires simulation.position_clamp@1, simulation.position_reseed@1 or simulation.output_yaw_steer@1 (round 13e). Mirrors the web recording's simulation and closedLoop fields so a replay never substitutes the current run state.",
+      "fields": [["k", "u64"], ["bone_pos", "f64[2]"], ["bone_yaw", "f64"], ["bone_rate", "f64"], ["actual_pos", "f64[2]", "the actual position used: the published root or the state estimate, per position_feedback_source (header.json records the source)"],
+        ["bone_offset_m", "f64", "signed cross-track offset of the bone from the actual position (left of travel positive), NaN without a translation command"],
+        ["line_offset_m", "f64", "signed cross-track offset of the actual position from the command line; never reseeded"], ["line_pos", "f64[2]"],
+        ["steer_step_rad", "f64"], ["steered_rad", "f64", "accumulated output yaw steering"], ["reseed_pending", "u8"], ["reseed_fired", "u8", "1 on the step a reseed fires; the event (offset, held, before, target, keep, reason) is also written to events.jsonl kind reseed"]]
+    },
+    "windows.bin": {
+      "row_per": "control tick w",
+      "capture_full_fields": [["w", "u64"], ["root_pos", "f64[F+1][3]"], ["root_quat_wxyz", "f64[F+1][4]"], ["joints", "f64[F+1][J]"]],
+      "capture_hash_fields": [["w", "u64"], ["window_sha256", "u8[32]"]]
+    },
+    "events.jsonl": {"fields": ["monotonic_ns", "w", "kind", "payload"], "kinds": ["package_loaded", "package_fallback_previous", "package_rejected", "session_start", "session_end", "run_error", "overrun", "input_lost", "input_restored", "ring_full", "io_error", "hold_candidate", "reseed"]},
+    "footer.json": {"fields": ["status", "rows", "sha256", "dropped_rows", "io_errors", "first_drop_w", "last_drop_w", "ended_monotonic_ns"], "status": ["complete", "incomplete_dropped", "incomplete_io_error"], "missing_footer": "incomplete_crash"}
+  }
+}

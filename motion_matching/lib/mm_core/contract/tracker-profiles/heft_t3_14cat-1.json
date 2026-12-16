@@ -1,0 +1,43 @@
+{
+  "profile": "heft_t3_14cat@1",
+  "contract": "mmr-semantics/1 C-18..C-23, C-38, C-63",
+  "tracker": {
+    "repository": "TARS_WBC",
+    "commit": "1e1c636a563221b83d9ff0083b7e8ba87a6c3431",
+    "controller": "t_heft",
+    "experiment": "0914190934_train_t3_a100_8gpu_stage123_seed0914_14cat",
+    "files_sha256": {
+      "policy.onnx": "555555cae9c630c8c5516fbe4cb5f69083fc928cafb2b9af3d91b7825572a518",
+      "policy.onnx.data": "7662c2c4dcb10a3c2278a6e0bb3757621ecb87076a7613e34dc205bf8e24bbf8",
+      "metadata.json": "5f9d57ffff647f619bd72ffcf523311ba9f9b036c9885ed5f7a475de13d77577",
+      "t_heft.yaml": "89fbdf788f6e468384a8386b03136aa6a342aa2f1205d2d486a3b628c54cf60f"
+    },
+    "inference": {"backend": "tensorrt", "precision": "fp32", "engine_cache": "<exp>/policy_policy.trt (built per GPU, never copied across GPUs)"}
+  },
+  "control_hz": 50,
+  "reference_hz": 50,
+  "window": {
+    "future_points": 6,
+    "point_spacing_s": 0.02,
+    "history_points_sent": 0,
+    "consumed_steps": [0, 1, 2, 3, 4, 6, -1, -2, -4, -8],
+    "history_source": "t_heft command window of consumed point 0 (t_heft.cpp:427-431, command_window.cpp:55)",
+    "future_sampling": "t = front().tfs + step*0.02 with teleop_future_from_first_point=true (t_heft.cpp:403-409,438)"
+  },
+  "fields": {
+    "joint_positions": "required, by name",
+    "pelvis_pose": "required, multi_dof_joint_trajectory joint 'pelvis', Pose xyzw",
+    "joint_velocities": "not consumed (no obs slot); omitted",
+    "frame_trajectory": "not used on this path; omitted"
+  },
+  "frames": {
+    "position": "core world frame, z-up; root z is absolute pelvis height (t_heft target_root_z_obs)",
+    "yaw_alignment": "performed by t_heft: world_to_init locked once per activation/source switch (t_heft.cpp:580-595)"
+  },
+  "known_tracker_behaviour": {
+    "hold_detection": "6 consecutive identical point-0 values (hold_stable_frames=5) then re-ramp 100 steps on release; on the v2 path (contract C-29); observed, not avoided",
+    "reference_ramp_steps": 100
+  },
+  "joint_names_policy_order": ["left_hip_pitch_joint", "right_hip_pitch_joint", "waist_yaw_joint", "left_hip_roll_joint", "right_hip_roll_joint", "left_hip_yaw_joint", "right_hip_yaw_joint", "left_knee_joint", "right_knee_joint", "left_ankle_pitch_joint", "right_ankle_pitch_joint", "left_shoulder_pitch_joint", "right_shoulder_pitch_joint", "left_ankle_roll_joint", "right_ankle_roll_joint", "left_shoulder_roll_joint", "right_shoulder_roll_joint", "left_shoulder_yaw_joint", "right_shoulder_yaw_joint", "left_elbow_joint", "right_elbow_joint", "left_wrist_yaw_joint", "right_wrist_yaw_joint", "left_wrist_pitch_joint", "right_wrist_pitch_joint", "left_wrist_roll_joint", "right_wrist_roll_joint"],
+  "required_joint_set": "the package must provide exactly these 27 names (any order); mapping is by name"
+}

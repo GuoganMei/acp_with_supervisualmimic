@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mmr/mm-core-installed/1",
+  "title": "The mm-core that runs RuntimePackages on a device (<mm_root>/core.json)",
+  "description": "Written atomically by t_motion_matching_joy_v2 at every init from the mm-core linked into ts_wbc (lib/mm_core). mm_pkg install / activate / rollback / selftest --root check package.json requires against capabilities (contract C-34): a package needing a capability this core lacks is refused naming it ('rebuild TARS_WBC with a newer lib/mm_core'); a package needing none does not require a WBC rebuild.",
+  "type": "object",
+  "required": ["schema", "core_version", "abi", "semantics", "capabilities", "tracker_interfaces", "writer", "written_at"],
+  "properties": {
+    "schema": {"const": "mm-core-installed/1"},
+    "core_version": {"type": "string"},
+    "abi": {"type": "integer"},
+    "semantics": {"type": "array", "items": {"type": "string"}},
+    "capabilities": {"type": "array", "items": {"type": "string"}, "description": "mmr_capabilities()"},
+    "tracker_interfaces": {"type": "array", "items": {"type": "string"}, "description": "mmr_tracker_interfaces()"},
+    "writer": {"type": "string", "description": "t_motion_matching_joy_v2"},
+    "binary": {"type": "string"}, "binary_sha256": {"type": "string"}, "wbc_commit": {"type": "string"}, "experiment": {"type": "string"},
+    "written_at": {"type": "string", "description": "UTC ISO 8601"}
+  }
+}

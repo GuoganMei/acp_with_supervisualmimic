@@ -24,3 +24,5 @@ results/
 /tmp/dlc/
 # local evaluation data, model copies, caches and reports
 /tmp/eval/
+
+motion_matching/lib/*

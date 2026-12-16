@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mmr/mm-tracker-check/1",
+  "title": "Tracker interface check and verification status of one package against one tracker configuration",
+  "description": "Written by mmr_tracker_check (contract C-38 rev 2); printed by `mm_pkg tracker-check` / `mm_pkg verification` (plus a top-level result) and logged by t_motion_matching_joy_v2 (header tracker_check). interface and verification are separate answers: an interface-compatible tracker without a matching record is UNVERIFIED, never verified.",
+  "type": "object",
+  "required": ["schema", "interface"],
+  "properties": {
+    "schema": {"const": "mm-tracker-check/1"},
+    "core": {"type": "object", "properties": {"version": {"type": "string"}, "abi": {"type": "integer"}}},
+    "package": {
+      "type": "object",
+      "properties": {
+        "package_id": {"type": "string"}, "content_hash": {"type": "string"}, "robot": {"type": ["string", "null"]},
+        "declared_interfaces": {"type": "array", "items": {"type": "string"}},
+        "declaration": {"enum": ["dependencies", "legacy_profile", "implied"], "description": "dependencies: manifest/dependencies.json tracker_interfaces (mmrs-resolver/2); legacy_profile / implied: older packages, treated as heft-reference-window@1"},
+        "legacy_tracker_profile": {"type": ["object", "null"], "description": "tracker/profile.json heft_t3_14cat@1 of older packages: which of its recorded tracker files equal the checked tracker's (provenance hint, never a binding)"}
+      }
+    },
+    "tracker": {"$ref": "tracker-descriptor-1.schema.json"},
+    "interface": {
+      "type": "object",
+      "required": ["id", "status", "reasons"],
+      "properties": {
+        "id": {"type": "string"},
+        "status": {"enum": ["compatible", "incompatible"]},
+        "reasons": {"type": "array", "items": {"type": "object", "required": ["code", "field", "message"], "properties": {"code": {"type": "string", "description": "check codes of the interface contract (checks[].code), tracker_unreadable (mm_pkg: describe failed)"}, "field": {"type": "string"}, "message": {"type": "string"}}}}
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["status", "record", "reason"],
+      "properties": {
+        "status": {"enum": ["verified", "unverified", "not_checked"]},
+        "record": {"type": ["string", "null"], "description": "mmvr- id of the matching record"},
+        "reason": {"type": "string"},
+        "record_summary": {"type": "object", "description": "kind, date, result, evidence of the matching record"},
+        "considered": {"type": "integer", "description": "well-formed records read"},
+        "near": {"type": "array", "items": {"type": "object", "properties": {"record": {"type": "string"}, "differs": {"type": "string"}}}, "description": "records of this package that do not match, and why"},
+        "errors": {"type": "array", "items": {"type": "object", "properties": {"file": {"type": "string"}, "error": {"type": "string"}}}, "description": "files ignored: unreadable, corrupted (name is not the content hash), malformed, unknown schema"}
+      }
+    },
+    "result": {"enum": ["compatible", "incompatible", "verified", "unverified"], "description": "mm_pkg only"}
+  }
+}

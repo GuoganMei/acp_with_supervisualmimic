@@ -1,0 +1,29 @@
+{
+  "registry": "mmr-capabilities@1",
+  "rule": "A package lists the capabilities it needs in package.json 'requires'. A core binary lists what it implements (mmr_capabilities()). Loading fails with MMR_E_CAPABILITY when requires is not a subset. Editor content that maps to no capability is rejected at export (contract C-34).",
+  "capabilities": {
+    "semantics": ["pose_search_semantics.3@1"],
+    "channel": ["trajectory@1", "pose@1", "position@1", "velocity@1", "heading@1", "phase@1", "curve@1", "joint@1", "distance@1", "group@1", "root_yaw_rate@1", "sampling_time@1", "padding@1", "pose.step_phase@1", "trajectory.shared_time@1"],
+    "preprocessor": ["normalize@1", "normalize_deviation@1", "none@1"],
+    "normalization": ["statistics_groups@1", "normalization_set@1", "compare_mode.A@1", "compare_mode.B@1"],
+    "notify": ["block_transition@1", "exclude_from_database@1", "base_cost_bias@1", "continuing_cost_bias@1", "sampling_attribute@1", "motion_unit@1"],
+    "chooser": ["cond.tag@1", "cond.speed_min@1", "cond.speed_max@1", "cond.yaw_rate_min@1", "cond.yaw_rate_max@1", "fallback.keep_playing@1", "rule.candidate_speed_min@1"],
+    "interrupt": ["DoNotInterrupt@1", "InterruptOnDatabaseChange@1", "InterruptOnDatabaseChangeAndInvalidateContinuingPose@1", "ForceInterrupt@1", "ForceInterruptAndInvalidateContinuingPose@1"],
+    "transition": ["inertialization@1", "switch_alignment.root@1", "switch_alignment.planted_foot@1", "pose_reselect_history@1", "jump_min_remaining@1", "turn_fit@1", "unit_chain_settle@1", "inertialization.planted_foot@1"],
+    "simulation": ["simulation_bone@1", "character_reference.pelvis@1", "character_reference.stance@1", "character_position.stance@1", "position_clamp@1", "position_reference.line@1", "position_reference.played@1", "position_reseed@1", "output_yaw_steer@1", "output_offset@1", "output_offset.segment_line@1", "output_offset.hard_speed@1", "output_offset.steer_bound@1", "face_and_go_turn@1", "face_and_go_moving_turn@1", "face_and_go_moving_turn.robot_latch@1", "face_and_go_moving_turn.release_hold@1", "face_and_go_turn_start@1", "face_and_go_turn_start.travel_goal@1", "turn_rate_max@1", "in_place@1", "output_offset.slip_budget@1"],
+    "input": ["gamepad.xbox@1", "mode.root_yaw_rate@1", "mode.heading@1", "mode.face_and_go@1", "mode.face_and_go.raw_bearing@1", "turn_intent@1", "input_tags@1", "input_tags.face_and_go_intent@1", "loss_policy@1"],
+    "reference": ["resample.linear_slerp@1", "preview.held_input_full_step@1"],
+    "tracker": ["heft_t3_14cat@1"],
+    "feedback": ["none@1", "position.published_root@1", "position.state_estimate@1"],
+    "motion": ["time_reverse.materialized@1"]
+  },
+  "not_available": {
+    "notify.sampling_event": "not implemented (N7); rejected at export",
+    "notify.branch_in": "not used by semantics 3 search; rejected at export",
+    "database.mirror": "no mirroring; mirror=true rejected",
+    "database.tags": "not read by the runtime; rejected until a use is defined",
+    "notify.params.bone": "validated but unused today; rejected",
+    "transition.turn_remaining_tolerance_deg / turn_overshoot_tolerance_deg / turn_keep_tolerance_deg": "stored but never read; rejected",
+    "feedback.*": "phase 1 binaries implement only none@1; a package that uses position feedback requires feedback.position.<source>@1 and fails to load (MMR_E_CAPABILITY) until the binary implements it (round 13e)"
+  }
+}

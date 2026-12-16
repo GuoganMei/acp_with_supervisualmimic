@@ -1,0 +1,1813 @@
+{
+  "table": "defaults_table@8",
+  "rule": "defaults_table@8 (2026-10-27) = defaults_table@6 unchanged, plus two run.simulation_bone keys of the Root Yaw Rate output lateral correction, both off (0) by default: output_offset_slip_budget_keep_on_relatch (a re-latched line keeps the slip budget; capability simulation.output_offset.slip_budget_keep@1) and output_offset_planted_speed_mps (the shift speed while a foot is planted; capability simulation.output_offset.planted_speed_cap@1). A Run Configuration that does not set them, or stores 0, keeps resolving with its earlier table byte for byte; packages of @1..@6 are unchanged. defaults_table@7 is reserved for the environment table of feat/mm-perception-walls-main (on top of @6); merging the branches makes one table that has both. Rule of defaults_table@6 follows. defaults_table@6 (2026-10-26) = defaults_table@5 unchanged, plus run.reference_window: future_points (the window length F: F + 1 points at j * 0.02 s, 6 = 120 ms as every earlier table, up to 50 = 1 s; capability reference.window.future_points@1 when not 6) and generator ('preview' = the held-input full preview of every earlier table; 'committed_clip' = the window's core steps along the committed clip of the official state: one frame per core step held at its last playable frame, the inertialization offset decayed to each step's age and the output correction of the published pose held, no search and no switch; capability reference.window.committed_clip@1). A Run Configuration that sets neither keeps resolving with its earlier table byte for byte; packages of @1..@5 are unchanged and keep F = 6 and the preview. A package with F other than 6 declares the tracker interface heft-reference-window@2 (core/contract/tracker-interfaces/heft-reference-window-2.json). feat/mm-perception-walls-main renumbers its environment table to defaults_table@7 on top of this one. Rule of defaults_table@5 follows. defaults_table@5 (2026-10-24) = defaults_table@4 unchanged, plus five run.transition keys from the Reference Quality repair round. Two are bug fixes and are ON by default: inertialization_source_lead 2 (the switch step no longer repeats the previous output) and inertialization_limit_band_rad 0.05 / inertialization_limit_margin_rad 0.005 (the blend no longer pushes a joint past its model limit); a Run Configuration may store 0 to get the history semantics. The double-support deferral is experimental and off (0) on device session 76499082075 (docs/mm-reference-quality-repair.md): inertialization_source_lead (capability transition.inertialization.time_aligned_source@1), inertialization_limit_band_rad with its parameter inertialization_limit_margin_rad (transition.inertialization.joint_limits@1) and the experimental double_support_defer_max_s with its parameter double_support_defer_mismatch_m (transition.switch.double_support_defer@1). Each capability is required when its switch key is not off (so a package resolved with @5 defaults requires the two fix capabilities). Packages of @1..@4 are unchanged; a core that does not list a capability refuses a package that turns it on. Note: feat/mm-perception-walls defines its own defaults_table@4..@6 (environment keys) with different content; merging the branches needs one side renumbered. Rule of defaults_table@4 follows. defaults_table@4 (2026-10-23) = defaults_table@3 unchanged, plus two optional run.input speed limits that default to off (0): run.input.lateral_speed_max_mps and run.input.face_and_go_speed_max_mps (capability input.speed_caps@1, required only when a limit is set). A @3 package is unchanged; a core that does not list input.speed_caps@1 refuses a package that sets a limit. Rule of defaults_table@3 follows. defaults_table@3 (2026-10-21, contract §10 'C-28f rev 2 / C-28g / C-62 rev 2 / C-28c rev 2') = every key and value of defaults_table@2 except run.input.reserved_buttons (Menu/Start moves from the reserved list to run.input.pad_resume: WBC consumes START only outside its RUN state, where mm-input is not stepped, input-device profile xbox-wbc@2), plus 8 run.input keys: the pad bindings of the discrete MM actions and three input gates (resume needs neutral input, combo prefixes act on release, buttons held when the pad becomes usable act only after a release). 's2' is what a defaults_table@1 / @2 package implies for a key it does not have; such packages keep their semantics and are never reinterpreted. Rules of defaults_table@2 follow. Applied once by the resolver (backend/workbench/runtime_package.py). resolved.json must contain every key below even when equal to the default; the loader has no defaults and rejects missing or unknown keys (contract C-32). Every key of defaults_table@1 is kept with the same value; the new keys are the B2 web semantics frozen at commit ea362c0 (docs/mm-runtime-gap-b2.md): 'value' is the value that reproduces the B2 TypeScript when the Run Configuration does not store the key, 'source' cites `git show ea362c0:<file>`, 'range' bounds a number (or lists the accepted values), 'capability' names the capabilities-2.json entry the key belongs to and 'requires' says when a package must declare it: 'always'; 'not_off' (the value differs from 'off', or from the key named by 'off_key'); 'enum' (the capability of the value, '{value}' substituted, nothing for 'off'; with 'gate' only while that key is > 0); 'parameter' (read only by the feature named in 'capability', which another key switches on). 's3' is what a defaults_table@1 package implies for a key @1 does not have (S3 semantics). Packages pinned from defaults_table@2 on carry every key explicitly; defaults_table@1 packages keep S3 semantics, including the implicit S3 input constants ('s3'), and are never reinterpreted.",
+  "run": {
+    "pose_search_semantics": {
+      "value": 3,
+      "unit": "enum",
+      "range": [
+        3
+      ],
+      "source": "same as defaults_table@1: backend/workbench/mm_search.py:202 (Run Configurations accept only 3)",
+      "capability": "semantics.pose_search_semantics.{value}@1",
+      "requires": {
+        "when": "enum"
+      }
+    },
+    "compare_mode": {
+      "value": "A",
+      "unit": "enum",
+      "range": [
+        "A",
+        "B"
+      ],
+      "source": "same as defaults_table@1: frontend/src/play/assets.ts:45 (asset mode). Library-mode B and ?mmAssets B are not carried over: a package always states its mode",
+      "capability": "normalization.compare_mode.{value}@1",
+      "requires": {
+        "when": "enum"
+      }
+    },
+    "transition": {
+      "search_interval_s": {
+        "value": 0.1,
+        "unit": "s",
+        "range": [
+          0,
+          1000000
+        ],
+        "source": "same as defaults_table@1: mm_assets.py TRANSITION_V3_DEFAULTS",
+        "capability": "transition.inertialization@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "min_transition_interval_s": {
+        "value": 0.25,
+        "unit": "s",
+        "range": [
+          0,
+          1000000
+        ],
+        "source": "same as defaults_table@1: same",
+        "capability": "transition.inertialization@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "cost_improvement_ratio": {
+        "value": 0.97,
+        "unit": "",
+        "range": [
+          0,
+          1
+        ],
+        "source": "same as defaults_table@1: same",
+        "capability": "transition.inertialization@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "inertialization_half_life_s": {
+        "value": 0.1,
+        "unit": "s",
+        "range": [
+          0,
+          1000000
+        ],
+        "source": "same as defaults_table@1: same",
+        "capability": "transition.inertialization@1",
+        "requires": {
+          "when": "always"
+        }
+      },
+      "pose_jump_threshold_s": {
+        "value": [
+          -0.7,
+          0.6333333333333333
+        ],
+        "unit": "s",
+        "range": [
+          -10,
+          10
+        ],
+        "source": "same as defaults_table@1: jump_interval(20) = [-(21)/30, 19/30]",
+        "capability": "transition.inertialization@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "pose_reselect_history_s": {
+        "value": 0,
+        "unit": "s",
+        "range": [
+          0,
+          60
+        ],
+        "source": "same as defaults_table@1: same",
+        "capability": "transition.pose_reselect_history@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "switch_alignment": {
+        "value": "root",
+        "unit": "enum",
+        "range": [
+          "root",
+          "planted_foot"
+        ],
+        "source": "same as defaults_table@1: same",
+        "capability": "transition.switch_alignment.{value}@1",
+        "requires": {
+          "when": "enum"
+        }
+      },
+      "jump_min_remaining_s": {
+        "value": 0,
+        "unit": "s",
+        "range": [
+          0,
+          10
+        ],
+        "source": "same as defaults_table@1: runtime.ts:202 `||0` (absent = 0)",
+        "capability": "transition.jump_min_remaining@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "turn_fit_margin_deg": {
+        "value": null,
+        "unit": "deg",
+        "range": [
+          0,
+          180
+        ],
+        "source": "same as defaults_table@1: runtime.ts:202 `!=null` gate; null = gate off",
+        "capability": "transition.turn_fit@1",
+        "requires": {
+          "when": "not_off",
+          "off": null
+        }
+      },
+      "turn_fit_max_mismatch_deg": {
+        "value": null,
+        "unit": "deg",
+        "range": [
+          0,
+          180
+        ],
+        "source": "same as defaults_table@1: same",
+        "capability": "transition.turn_fit@1",
+        "requires": {
+          "when": "not_off",
+          "off": null
+        }
+      },
+      "unit_chain_settle_s": {
+        "value": 0,
+        "unit": "s",
+        "range": [
+          0,
+          2
+        ],
+        "source": "frontend/src/play/runtime.ts:131 @ea362c0: `Math.round((transition.unit_chain_settle_s||0)*30)`, settle <= 0 = no chain point (round 15, R11)",
+        "capability": "transition.unit_chain_settle@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "inertialization_planted_foot": {
+        "value": 0,
+        "unit": "enum",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/runtime.ts:318 @ea362c0: `(transition.inertialization_planted_foot||0)>=1 && userMode===\"face_and_go\"` (round 18, R20); value 2 (runtime.ts:333, translation and rotation) is experimental and rejected (gap §7 Q3)",
+        "capability": "transition.inertialization.planted_foot@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "inertialization_source_lead": {
+        "value": 2,
+        "unit": "enum",
+        "range": [
+          0,
+          2
+        ],
+        "source": "new in defaults_table@5 (2026-10-24, core/src/runtime/runtime.cpp Runtime::transition): ON by default (bug fix; 0 restores the history semantics). 0 = off (history): the offset of a switch at step k is formed against published_{k-1} although the incoming frame is already the one for t_k, so the switch step repeats the previous output (a one-step hold, then a catch-up). 2 = the outgoing pose advanced by the step its continuing playback would have made (aligned clip frame + decayed offset at the next frame minus at the current one; output corrections not re-run; 0 at an end hold). Value 1 (outgoing output extrapolated by its last step) was evaluated and rejected: it extrapolates joints the clip holds at a limit",
+        "capability": "transition.inertialization.time_aligned_source@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "inertialization_limit_band_rad": {
+        "value": 0.05,
+        "unit": "rad",
+        "range": [
+          0,
+          0.5
+        ],
+        "source": "new in defaults_table@5 (2026-10-24, core/src/runtime/runtime.cpp Runtime::transition): ON by default (bug fix; 0 restores the history semantics). 0 = off. A joint with a model position limit (package kinematics) whose ordinary blend would add excess beyond the clip's own within the next second is blended in a limit-aware coordinate: identity in the interior, stretched to infinity at limit + inertialization_limit_margin_rad within this band of each limit",
+        "capability": "transition.inertialization.joint_limits@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "inertialization_limit_margin_rad": {
+        "value": 0.005,
+        "unit": "rad",
+        "range": [
+          0,
+          0.1
+        ],
+        "source": "new in defaults_table@5 (2026-10-24, core/src/runtime/runtime.cpp Runtime::transition): ON by default (bug fix; 0 restores the history semantics). the asymptote of the limit-aware coordinate beyond the limit; must be > 0 when inertialization_limit_band_rad > 0 (loader rule)",
+        "capability": "transition.inertialization.joint_limits@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "double_support_defer_max_s": {
+        "value": 0,
+        "unit": "s",
+        "range": [
+          0,
+          1
+        ],
+        "source": "new in defaults_table@5 (2026-10-24, core/src/runtime/runtime.cpp Runtime::transition): off by default (experimental). 0 = off (experimental). An ordinary cost-improvement switch decided while both feet are in contact, to a target whose left-right foot vector (reference-yaw frame) differs from the current one by more than double_support_defer_mismatch_m, is held (decision held) until one foot is free or this time has passed. Never holds an end of clip, an excluded segment or an interruption",
+        "capability": "transition.switch.double_support_defer@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "double_support_defer_mismatch_m": {
+        "value": 0,
+        "unit": "m",
+        "range": [
+          0,
+          1
+        ],
+        "source": "new in defaults_table@5 (2026-10-24, core/src/runtime/runtime.cpp Runtime::transition): the foot-vector mismatch that defers a switch; must be > 0 when double_support_defer_max_s > 0 (loader rule)",
+        "capability": "transition.switch.double_support_defer@1",
+        "requires": {
+          "when": "parameter"
+        }
+      }
+    },
+    "simulation_bone": {
+      "command_half_life_s": {
+        "value": 0.08,
+        "unit": "s",
+        "range": [
+          0,
+          1000000
+        ],
+        "source": "same as defaults_table@1: mm_assets.py SIMULATION_DEFAULTS",
+        "capability": "simulation.simulation_bone@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "turn_half_life_s": {
+        "value": 0.08,
+        "unit": "s",
+        "range": [
+          0,
+          1000000
+        ],
+        "source": "same as defaults_table@1: same",
+        "capability": "simulation.simulation_bone@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "turn_spring_half_life_s": {
+        "value": 0.25,
+        "unit": "s",
+        "range": [
+          0,
+          1000000
+        ],
+        "source": "same as defaults_table@1: same",
+        "capability": "simulation.simulation_bone@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "heading_error_clamp_deg": {
+        "value": 30,
+        "unit": "deg",
+        "range": [
+          0,
+          180
+        ],
+        "source": "same as defaults_table@1: same",
+        "capability": "simulation.simulation_bone@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "heading_leak_half_life_s": {
+        "value": 0,
+        "unit": "s",
+        "range": [
+          0,
+          1000000
+        ],
+        "source": "same as defaults_table@1: same",
+        "capability": "simulation.simulation_bone@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "trajectory_fps": {
+        "value": 50,
+        "unit": "Hz",
+        "range": [
+          1,
+          1000000
+        ],
+        "source": "same as defaults_table@1: same",
+        "capability": "simulation.simulation_bone@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "prediction_frames": {
+        "value": [
+          17,
+          33,
+          50
+        ],
+        "unit": "frames at trajectory_fps",
+        "range": [
+          1,
+          1000000
+        ],
+        "source": "same as defaults_table@1: same",
+        "capability": "simulation.simulation_bone@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "character_reference": {
+        "value": "pelvis",
+        "unit": "enum",
+        "range": [
+          "pelvis",
+          "stance"
+        ],
+        "source": "same as defaults_table@1: features.ts:75 / mm_assets.py:165 for Run Configurations (Database-alone 'stance' and new-library 'stance' are entry-dependent defaults and are not carried over)",
+        "capability": "simulation.character_reference.{value}@1",
+        "requires": {
+          "when": "enum"
+        }
+      },
+      "character_position": {
+        "value": "pelvis",
+        "unit": "enum",
+        "range": [
+          "pelvis",
+          "stance"
+        ],
+        "source": "frontend/src/play/features.ts:102 @ea362c0: `character_reference==='stance' && simulation_bone.character_position==='stance' ? 'stance' : 'pelvis'` (round 13f, R4); stance needs character_reference stance (mm_assets.validate_play)",
+        "capability": "simulation.character_position.{value}@1",
+        "requires": {
+          "when": "enum",
+          "off": "pelvis"
+        }
+      },
+      "turn_rate_max_deg_s": {
+        "value": 0,
+        "unit": "deg/s",
+        "range": [
+          0,
+          3600
+        ],
+        "source": "same as defaults_table@1: simulation.ts:49 `||0` (0 = off)",
+        "capability": "simulation.turn_rate_max@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "position_clamp_m": {
+        "value": 0,
+        "unit": "m",
+        "range": [
+          0,
+          2
+        ],
+        "source": "same as defaults_table@1: simulation.ts:35 `||0` (0 = off)",
+        "capability": "simulation.position_clamp@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "position_deadband_m": {
+        "value": 0,
+        "unit": "m",
+        "range": [
+          0,
+          2
+        ],
+        "source": "same as defaults_table@1: simulation.ts:61 `||0`",
+        "capability": "simulation.position_clamp@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "position_reference": {
+        "value": "line",
+        "unit": "enum",
+        "range": [
+          "line",
+          "played"
+        ],
+        "source": "same as defaults_table@1: simulation.ts advance/predict (round 13c): 'line' keeps the intended line in the world, 'played' lets it follow the robot past the clamp",
+        "capability": "simulation.position_reference.{value}@1",
+        "requires": {
+          "when": "enum",
+          "gate": "simulation_bone/position_clamp_m"
+        }
+      },
+      "position_feedback_source": {
+        "value": "published_root",
+        "unit": "enum",
+        "range": [
+          "published_root",
+          "state_estimate"
+        ],
+        "source": "same as defaults_table@1: simulation.ts CLOSED_LOOP_FIELDS (round 13e): what 'actual position' is; the web runtime only has the published reference root, a device may use 'state_estimate' (needs feedback.position.state_estimate@1)",
+        "capability": "feedback.position.{value}@1",
+        "requires": {
+          "when": "enum",
+          "gate": "simulation_bone/position_clamp_m"
+        }
+      },
+      "position_reseed_m": {
+        "value": 0,
+        "unit": "m",
+        "range": [
+          0,
+          5
+        ],
+        "source": "same as defaults_table@1: simulation.ts CLOSED_LOOP_FIELDS (round 13e, 0 = off): bounded cross-track reseed threshold",
+        "capability": "simulation.position_reseed@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "position_reseed_hold_s": {
+        "value": 0.5,
+        "unit": "s",
+        "range": [
+          0,
+          5
+        ],
+        "source": "same as defaults_table@1: same: offset held at or above the threshold this long (release band 80 %)",
+        "capability": "simulation.position_reseed@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0.5
+        }
+      },
+      "position_reseed_interval_s": {
+        "value": 2,
+        "unit": "s",
+        "range": [
+          0,
+          30
+        ],
+        "source": "same as defaults_table@1: same: minimum time between reseeds",
+        "capability": "simulation.position_reseed@1",
+        "requires": {
+          "when": "not_off",
+          "off": 2
+        }
+      },
+      "position_reseed_keep_m": {
+        "value": 0,
+        "unit": "m",
+        "range": [
+          0,
+          2
+        ],
+        "source": "same as defaults_table@1: same: cross-track offset kept after a reseed (same side)",
+        "capability": "simulation.position_reseed@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "position_reseed_blend_s": {
+        "value": 0.3,
+        "unit": "s",
+        "range": [
+          0,
+          2
+        ],
+        "source": "same as defaults_table@1: same: easing half-life of the reseed (0 = at once)",
+        "capability": "simulation.position_reseed@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0.3
+        }
+      },
+      "output_yaw_steer_deg_s": {
+        "value": 0,
+        "unit": "deg/s",
+        "range": [
+          0,
+          30
+        ],
+        "source": "same as defaults_table@1: runtime.ts output yaw steering (round 13d, 0 = off)",
+        "capability": "simulation.output_yaw_steer@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "output_yaw_steer_max_deg": {
+        "value": 25,
+        "unit": "deg",
+        "range": [
+          0,
+          90
+        ],
+        "source": "same as defaults_table@1: runtime.ts `?? 25`",
+        "capability": "simulation.output_yaw_steer@1",
+        "requires": {
+          "when": "not_off",
+          "off": 25
+        }
+      },
+      "output_yaw_steer_max_bone_rate": {
+        "value": 0.15,
+        "unit": "rad/s",
+        "range": [
+          0,
+          10
+        ],
+        "source": "same as defaults_table@1: runtime.ts `?? .15` (rad/s)",
+        "capability": "simulation.output_yaw_steer@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0.15
+        }
+      },
+      "output_offset_max_m": {
+        "value": 0,
+        "unit": "m",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/runtime.ts:368 @ea362c0: `maxErr=sb.output_offset_max_m||0`; 0 = R6, R7, R9, R10, R12, R21 all off (else branch)",
+        "capability": "simulation.output_offset@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "output_offset_halflife_s": {
+        "value": 1,
+        "unit": "s",
+        "range": [
+          0,
+          10
+        ],
+        "source": "frontend/src/play/runtime.ts:414 @ea362c0: `sb.output_offset_halflife_s??1`; 0 = pull at once",
+        "capability": "simulation.output_offset@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "output_offset_speed_ratio": {
+        "value": 0.1,
+        "unit": "",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/runtime.ts:415 @ea362c0: `(sb.output_offset_speed_ratio??.1)*speed*dt` (published pelvis speed)",
+        "capability": "simulation.output_offset@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "output_offset_window_s": {
+        "value": 0,
+        "unit": "s",
+        "range": [
+          0,
+          3
+        ],
+        "source": "frontend/src/play/runtime.ts:413 @ea362c0: `Math.max(1,Math.round((sb.output_offset_window_s??0)/dt))` causal mean window",
+        "capability": "simulation.output_offset@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "output_offset_steer_deg_s": {
+        "value": 0,
+        "unit": "deg/s",
+        "range": [
+          0,
+          30
+        ],
+        "source": "frontend/src/play/runtime.ts:400 @ea362c0: `(sb.output_offset_steer_deg_s||0)*PI/180`; > 0 with output_offset_max_m > 0 also disables output_yaw_steer (runtime.ts:354)",
+        "capability": "simulation.output_offset.pursuit_steer@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "output_offset_steer_max_deg": {
+        "value": 6,
+        "unit": "deg",
+        "range": [
+          0,
+          30
+        ],
+        "source": "frontend/src/play/runtime.ts:402 @ea362c0: `(sb.output_offset_steer_max_deg??6)*PI/180`",
+        "capability": "simulation.output_offset.pursuit_steer@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "output_offset_lookahead_s": {
+        "value": 1.5,
+        "unit": "s",
+        "range": [
+          0.2,
+          5
+        ],
+        "source": "frontend/src/play/runtime.ts:402 @ea362c0: `Math.max(.3, v*(sb.output_offset_lookahead_s??1.5))`",
+        "capability": "simulation.output_offset.pursuit_steer@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "output_offset_steer_bound": {
+        "value": 0,
+        "unit": "enum",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/runtime.ts:410 @ea362c0: `(sb.output_offset_steer_bound||0)>=1` rate-limited deviation bound (round 16, R12)",
+        "capability": "simulation.output_offset.steer_bound@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "output_offset_hard_speed_mps": {
+        "value": 0,
+        "unit": "m/s",
+        "range": [
+          0,
+          2
+        ],
+        "source": "frontend/src/play/runtime.ts:419 @ea362c0: `(sb.output_offset_hard_speed_mps||0)*dt`, 0 = unlimited (round 15, R10)",
+        "capability": "simulation.output_offset.hard_speed@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "output_offset_slip_budget_mps": {
+        "value": 0,
+        "unit": "m/s",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/runtime.ts:388 @ea362c0: `budget=fagNow?0:sb.output_offset_slip_budget_mps||0`, 0 = no budget (round 18, R21)",
+        "capability": "simulation.output_offset.slip_budget@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "output_offset_slip_budget_m": {
+        "value": 0,
+        "unit": "m",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/runtime.ts:420 @ea362c0: `Math.max(sb.output_offset_slip_budget_m||0, budget*dt)` budget at a segment start (round 18, R21)",
+        "capability": "simulation.output_offset.slip_budget@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "output_offset_line_reset": {
+        "value": 0,
+        "unit": "enum",
+        "range": [
+          0,
+          1,
+          2
+        ],
+        "source": "frontend/src/play/runtime.ts:378 @ea362c0: `segment=(sb.output_offset_line_reset||0)>=1`; >= 2 (runtime.ts:379) also no line while turning toward a Face and Go goal (rounds 15/16, R9)",
+        "capability": "simulation.output_offset.segment_line@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "face_and_go_turn_deg": {
+        "value": 90,
+        "unit": "deg",
+        "range": [
+          5,
+          90
+        ],
+        "source": "frontend/src/play/simulation.ts:55 @ea362c0: `turnDeg!=null&&turnDeg<90` (absent and 90 = cos rule) (round 14, R8)",
+        "capability": "simulation.face_and_go_turn@1",
+        "requires": {
+          "when": "not_off",
+          "off": 90
+        }
+      },
+      "face_and_go_moving_turn_min_speed": {
+        "value": 0,
+        "unit": "",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/simulation.ts:31 @ea362c0: `(c.face_and_go_moving_turn_min_speed||0)>0 ? {...} : null` (round 16, R13)",
+        "capability": "simulation.face_and_go_moving_turn@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "face_and_go_moving_turn_rate_deg_s": {
+        "value": 90,
+        "unit": "deg/s",
+        "range": [
+          10,
+          360
+        ],
+        "source": "frontend/src/play/simulation.ts:31 @ea362c0: `rate_deg_s: c.face_and_go_moving_turn_rate_deg_s??90`; read only when the moving turn is on (also caps the turn-law facing rate, simulation.ts:46, gap §7 Q7)",
+        "capability": "simulation.face_and_go_moving_turn@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "face_and_go_moving_turn_latch": {
+        "value": 0,
+        "unit": "enum",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/runtime.ts:195 @ea362c0: `(sb0.face_and_go_moving_turn_latch||0)>=1 && playedSpeed()>lim`; runtime.ts:112 turn completion by the published facing (round 17, R14)",
+        "capability": "simulation.face_and_go_moving_turn.robot_latch@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "face_and_go_moving_turn_release_hold_s": {
+        "value": 0,
+        "unit": "s",
+        "range": [
+          0,
+          0.5
+        ],
+        "source": "frontend/src/play/runtime.ts:183 @ea362c0: `hold=sb0.face_and_go_moving_turn_release_hold_s||0` (round 17, R15)",
+        "capability": "simulation.face_and_go_moving_turn.release_hold@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "face_and_go_speed_floor": {
+        "value": null,
+        "unit": "",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/simulation.ts:42 @ea362c0: `typeof c.face_and_go_speed_floor==='number' ? {floor,...} : null`: null = off (rounds 16-17 rules); 0 is a valid floor and turns the law on (gap §7 Q1) (round 18, R16)",
+        "capability": "simulation.face_and_go_turn_start@1",
+        "requires": {
+          "when": "not_off",
+          "off": null
+        }
+      },
+      "face_and_go_travel_goal": {
+        "value": 0,
+        "unit": "enum",
+        "range": [
+          0,
+          1,
+          2
+        ],
+        "source": "frontend/src/play/simulation.ts:42 @ea362c0: `travelGoal:(c.face_and_go_travel_goal||0)>=1, travelMode:c.face_and_go_travel_goal||0`; 1 = turns from standstill, 2 = every turn (simulation.ts:47); read only with face_and_go_speed_floor set (round 18, R17)",
+        "capability": "simulation.face_and_go_turn_start.travel_goal@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "face_and_go_raw_bearing": {
+        "value": 0,
+        "unit": "enum",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/runtime.ts:180 @ea362c0: `(simulation_bone.face_and_go_raw_bearing||0)>=1 && typeof input.bearing===\"number\"`: goal = unfiltered direction (round 18, R18)",
+        "capability": "input.mode.face_and_go.raw_bearing@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "face_and_go_tag_intent": {
+        "value": 0,
+        "unit": "enum",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/runtime.ts:238 @ea362c0: `(sb.face_and_go_tag_intent||0)>=1 && face`: input tags read [intent speed, 0, cmd yaw rate]; intent_speed only with raw_bearing >= 1, else face.speed (gap §7 Q5) (round 18, R19)",
+        "capability": "input.input_tags.face_and_go_intent@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "output_offset_slip_budget_keep_on_relatch": {
+        "value": 0,
+        "unit": "",
+        "range": [
+          0,
+          1
+        ],
+        "source": "new in defaults_table@8 (2026-10-27, core/src/runtime/runtime.cpp output lateral correction, Root Yaw Rate slip budget): 0 = off: a re-latched output line (the command direction changed) refills the slip budget to output_offset_slip_budget_m (every earlier table). 1 = a re-latch keeps the remaining budget and its record; only a new line (no line before: a start, or moving again after a release) refills it, and the budget refills at output_offset_slip_budget_mps. Only with a slip budget (Root Yaw Rate)",
+        "capability": "simulation.output_offset.slip_budget_keep@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      },
+      "output_offset_planted_speed_mps": {
+        "value": 0,
+        "unit": "m/s",
+        "range": [
+          0,
+          0.3
+        ],
+        "source": "new in defaults_table@8 (2026-10-27, core/src/runtime/runtime.cpp output lateral correction, Root Yaw Rate slip budget): 0 = off (the shift speed is bounded by output_offset_hard_speed_mps only). > 0: while a foot is planted in the published pose (contact curve of the playing clip > 0.5) the lateral shift of a step is at most this speed times the step; only with a slip budget (Root Yaw Rate; Face and Go has none). Recommended value: output_offset_slip_budget_mps",
+        "capability": "simulation.output_offset.planted_speed_cap@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      }
+    },
+    "in_place": {
+      "speed_max": {
+        "value": 0.15,
+        "unit": "m/s",
+        "range": [
+          0,
+          10
+        ],
+        "source": "same as defaults_table@1: runtime.ts:152 `?? .15` (TS literal, now explicit)",
+        "capability": "simulation.in_place@1",
+        "requires": {
+          "when": "always"
+        }
+      },
+      "yaw_rate_max_deg_s": {
+        "value": 0,
+        "unit": "deg/s",
+        "range": [
+          0,
+          3600
+        ],
+        "source": "same as defaults_table@1: runtime.ts:151 `||0` (0 = off)",
+        "capability": "simulation.in_place@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "yaw_rate_min_deg_s": {
+        "value": 0,
+        "unit": "deg/s",
+        "range": [
+          0,
+          3600
+        ],
+        "source": "same as defaults_table@1: same",
+        "capability": "simulation.in_place@1",
+        "requires": {
+          "when": "parameter"
+        }
+      }
+    },
+    "input_tags": {
+      "value": [
+        {
+          "tag": "idle",
+          "speed_max": 0.15,
+          "abs_yaw_rate_max": 0.3
+        },
+        {
+          "tag": "sideway",
+          "speed_min": 0.15,
+          "lateral_dominant": true
+        },
+        {
+          "tag": "turn",
+          "speed_max": 0.15,
+          "abs_yaw_rate_min": 0.3
+        }
+      ],
+      "unit": "rules",
+      "range": null,
+      "source": "same as defaults_table@1: mm_assets.py INPUT_TAG_DEFAULTS",
+      "capability": "input.input_tags@1",
+      "requires": {
+        "when": "always"
+      }
+    },
+    "idle_style": {
+      "value": "lively",
+      "unit": "enum",
+      "range": [
+        "lively",
+        "still"
+      ],
+      "source": "same as defaults_table@1: search.ts:59 state default",
+      "capability": "input.input_tags@1",
+      "requires": {
+        "when": "parameter"
+      }
+    },
+    "input": {
+      "deadzone": {
+        "value": 0.05,
+        "unit": "stick fraction",
+        "range": [
+          0,
+          1
+        ],
+        "source": "same as defaults_table@1: frontend/src/play/input.ts DEADZONE",
+        "capability": "input.gamepad.xbox@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "translation_deadzone": {
+        "value": 0.12,
+        "unit": "stick fraction",
+        "range": [
+          0,
+          1
+        ],
+        "source": "same as defaults_table@1: input.ts TRANSLATION_DEADZONE",
+        "capability": "input.gamepad.xbox@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "fine_turn_min": {
+        "value": 0.12,
+        "unit": "stick fraction",
+        "range": [
+          0,
+          1
+        ],
+        "source": "same as defaults_table@1: input.ts FINE_TURN_MIN",
+        "capability": "input.gamepad.xbox@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "smooth": {
+        "value": 0.3,
+        "unit": "",
+        "range": [
+          0,
+          1
+        ],
+        "source": "same as defaults_table@1: input.ts SMOOTH",
+        "capability": "input.gamepad.xbox@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "smooth_reference_dt_s": {
+        "value": 0.02,
+        "unit": "s",
+        "range": [
+          0,
+          1
+        ],
+        "source": "same as defaults_table@1: input.ts SAMPLE_DT; evaluated per core tick (dt=1/30), contract C-15",
+        "capability": "input.gamepad.xbox@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "angular_speed": {
+        "value": 0.5,
+        "unit": "rad/s",
+        "range": [
+          0,
+          10
+        ],
+        "source": "same as defaults_table@1: input.ts ANG_SPEED",
+        "capability": "input.gamepad.xbox@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "linear_speed_min": {
+        "value": 0.5,
+        "unit": "m/s",
+        "range": [
+          0,
+          10
+        ],
+        "source": "same as defaults_table@1: input.ts LIN_MIN",
+        "capability": "input.gamepad.xbox@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "linear_speed_max": {
+        "value": 1.5,
+        "unit": "m/s",
+        "range": [
+          0,
+          10
+        ],
+        "source": "same as defaults_table@1: input.ts LIN_MAX",
+        "capability": "input.gamepad.xbox@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "lateral_speed_max_mps": {
+        "value": 0,
+        "unit": "m/s",
+        "range": [
+          0,
+          10
+        ],
+        "source": "new in defaults_table@4 (2026-10-23): 0 = off. Root Yaw Rate / target turn: when the lateral component |vy| of the mapped stick command exceeds the limit, the planar command (vx, vy) is scaled down to it (direction kept). Not applied in Face and Go (face_and_go_speed_max_mps)",
+        "capability": "input.speed_caps@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        },
+        "s3": "none"
+      },
+      "face_and_go_speed_max_mps": {
+        "value": 0,
+        "unit": "m/s",
+        "range": [
+          0,
+          10
+        ],
+        "source": "new in defaults_table@4 (2026-10-23): 0 = off. Face and Go user mode: the planar command speed |(vx, vy)| is scaled down to the limit (direction kept)",
+        "capability": "input.speed_caps@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        },
+        "s3": "none"
+      },
+      "turn_intent": {
+        "value": {
+          "engage": 0.5,
+          "rearm": 0.3,
+          "reaim_deg": 20,
+          "done_deg": 5,
+          "max_deg": 179,
+          "settle_max_s": 1,
+          "lead_frames": 10
+        },
+        "unit": "object",
+        "range": null,
+        "source": "same as defaults_table@1: input.ts TurnIntent statics",
+        "capability": "input.turn_intent@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "face_and_go": {
+        "value": {
+          "gain": 4,
+          "max_wz": 2,
+          "deadzone": 0.04,
+          "speed_eps": 0.001
+        },
+        "unit": "object",
+        "range": null,
+        "source": "same as defaults_table@1: simulation.ts FACE",
+        "capability": "input.mode.face_and_go@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "loss_timeout_s": {
+        "value": 0.2,
+        "unit": "s",
+        "range": [
+          0,
+          10
+        ],
+        "source": "same as defaults_table@1: NEW in mmr-semantics/1 (no current equivalent; browser treats disconnect as stop). Proposed: 10 control ticks. Fixes WBC read_joy replaying stale frames after kLost (audit §2.2).",
+        "capability": "input.loss_policy@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "loss_action": {
+        "value": "zero_command",
+        "unit": "enum",
+        "range": [
+          "zero_command"
+        ],
+        "source": "same as defaults_table@1: NEW in mmr-semantics/1 (contract C-28b)",
+        "capability": "input.loss_policy@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "loss_recover_requires_neutral": {
+        "value": true,
+        "unit": "bool",
+        "range": null,
+        "source": "same as defaults_table@1: NEW in mmr-semantics/1 (contract C-28c): after a loss the stick must return inside the dead zone before commands resume",
+        "capability": "input.loss_policy@1",
+        "requires": {
+          "when": "parameter"
+        }
+      },
+      "reserved_buttons": {
+        "value": [
+          "back",
+          "guide"
+        ],
+        "unit": "button names",
+        "range": null,
+        "source": "defaults_table@3: WBC state machine keys that WBC consumes in every state (BACK disables, GUIDE); START is no longer reserved here: TARS_WBC controller_scheduler.cpp run() uses the START rising edge only while disabled (re-enable) and in kWarmUp (manual kWarmUp->kRun), and the MM controller (mm-input) is stepped only in kRun, so START is the MM resume key (run.input.pad_resume). Combos in WBC joy_sources and LB+RB+X are reserved by input-device profile xbox-wbc@2 (mmr_open_options.reserved_combos)",
+        "capability": "input.gamepad.xbox@1",
+        "requires": {
+          "when": "parameter"
+        },
+        "s2": [
+          "start",
+          "back",
+          "guide"
+        ]
+      },
+      "translation_deadzone_exit": {
+        "value": 0.09,
+        "unit": "stick fraction",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/input.ts:22 @ea362c0: `TRANSLATION_EXIT = 0.09`; input.ts:79 `m > (prev.translating ? TRANSLATION_EXIT : TRANSLATION_DEADZONE)`; must not exceed translation_deadzone (round 19, I3)",
+        "capability": "input.translation_deadzone.hysteresis@1",
+        "requires": {
+          "when": "not_off",
+          "off_key": "input/translation_deadzone"
+        },
+        "s3": "= translation_deadzone (no hysteresis)"
+      },
+      "min_speed_forward_mps": {
+        "value": 0.3,
+        "unit": "m/s",
+        "range": [
+          0,
+          10
+        ],
+        "source": "frontend/src/play/input.ts:21 @ea362c0: `MIN_SPEED_FORWARD = 0.3`; mappedSpeed (input.ts:24-28) v = vmin + (max(vmin, linSpeed) - vmin)(|stick| - dz)/(1 - dz) beyond translation_deadzone; must not exceed linear_speed_min (round 19, I2)",
+        "capability": "input.speed_map.min_speed@1",
+        "requires": {
+          "when": "always"
+        },
+        "s3": "none: S3 maps |stick| x linSpeed with a norm clamp (no minimum speed)"
+      },
+      "min_speed_other_mps": {
+        "value": 0.2,
+        "unit": "m/s",
+        "range": [
+          0,
+          10
+        ],
+        "source": "frontend/src/play/input.ts:21 @ea362c0: `MIN_SPEED_OTHER = 0.2` outside the forward cone (and for a zero direction, input.ts:31) (round 19, I2)",
+        "capability": "input.speed_map.min_speed@1",
+        "requires": {
+          "when": "always"
+        },
+        "s3": "none (S3 linear map)"
+      },
+      "min_speed_cone_deg": {
+        "value": 30,
+        "unit": "deg",
+        "range": [
+          0,
+          90
+        ],
+        "source": "frontend/src/play/input.ts:21 @ea362c0: `MIN_SPEED_CONE_DEG = 30`; minimumSpeed (input.ts:29-34) blends other -> forward linearly in cos across the cone (round 19, I2)",
+        "capability": "input.speed_map.min_speed@1",
+        "requires": {
+          "when": "parameter"
+        },
+        "s3": "none (S3 linear map)"
+      },
+      "min_speed_face_and_go_mps": {
+        "value": 0.3,
+        "unit": "m/s",
+        "range": [
+          0,
+          10
+        ],
+        "source": "frontend/src/play/input.ts:30 @ea362c0: `if (faceAndGo) return MIN_SPEED_FORWARD` (Face and Go user mode always walks forward after its turn; 0.3) (round 19, I2)",
+        "capability": "input.speed_map.min_speed@1",
+        "requires": {
+          "when": "parameter"
+        },
+        "s3": "none (S3 linear map)"
+      },
+      "keyboard_slow_key": {
+        "value": "z",
+        "unit": "key",
+        "range": [
+          "",
+          "z"
+        ],
+        "source": "frontend/src/play/input.ts:339 @ea362c0: `slow: !pad && this.keys.has('z')` (keydown list input.ts:258): held with W/A/S/D the command is exactly the direction's minimum speed; '' = no slow key; not a movement key for keyboard priority (C-28e) (round 19, I4)",
+        "capability": "input.keyboard.slow@1",
+        "requires": {
+          "when": "not_off",
+          "off": ""
+        },
+        "s3": "'' (no slow key)"
+      },
+      "stick_snap_deg": {
+        "value": 10,
+        "unit": "deg",
+        "range": [
+          0,
+          45
+        ],
+        "source": "frontend/src/play/input.ts:41 @ea362c0: `STICK_SNAP_DEG = 10`; snapCardinal (input.ts:42-48) on both raw sticks before the filter (input.ts:335), deflection kept, 0 = off (round 18, I1)",
+        "capability": "input.gamepad.stick_snap@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        },
+        "s3": 0
+      },
+      "r3_latch": {
+        "value": true,
+        "unit": "bool",
+        "range": null,
+        "source": "frontend/src/play/input.ts:349 @ea362c0: `else if (r3Button && mag >= TurnIntent.ENGAGE) this.r3Latch = true`; held while the right stick >= turn_intent.rearm; cleared by translation, emergency stop, mode switch, no gamepad (input.ts:348); fed to TurnIntent as hold (input.ts:351) (round 19, I5)",
+        "capability": "input.turn_intent.r3_latch@1",
+        "requires": {
+          "when": "not_off",
+          "off": false
+        },
+        "s3": false
+      },
+      "r3_latch_neutral_s": {
+        "value": 0.1,
+        "unit": "s",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/input.ts:228 @ea362c0: `static R3_NEUTRAL_S = 0.1`; input.ts:350 the latch ends after the right stick stays below turn_intent.rearm this long (round 19, I5)",
+        "capability": "input.turn_intent.r3_latch@1",
+        "requires": {
+          "when": "parameter"
+        },
+        "s3": "none (no latch)"
+      },
+      "bearing_deadzone": {
+        "value": 0.05,
+        "unit": "stick fraction",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/input.ts:364 @ea362c0: `Math.hypot(rawStick.lx, rawStick.ly) > DEADZONE ? atan2(...) : null` (DEADZONE 0.05, not translation_deadzone): Control.bearing / intent_speed, read only by face_and_go_raw_bearing and face_and_go_tag_intent (round 18, I6)",
+        "capability": "input.mode.face_and_go.raw_bearing@1",
+        "requires": {
+          "when": "parameter"
+        },
+        "s3": "none (S3 Control has no bearing)"
+      },
+      "pad_stop": {
+        "value": "a",
+        "unit": "enum",
+        "range": [
+          "a",
+          "b",
+          "x",
+          "y",
+          "lb",
+          "rb",
+          "back",
+          "start",
+          "guide",
+          "ls",
+          "rs",
+          "up",
+          "down",
+          "left",
+          "right"
+        ],
+        "source": "input.ts KEYMAP.padStop 0 (A): emergency stop of MM (MM keeps running, command 0); acts on its press even when it is a prefix of a reserved combo (safety); contract C-28f rev 2 (docs/mm-runtime-contract.md §2.6)",
+        "capability": "input.pad_bindings@1",
+        "requires": {
+          "when": "always"
+        },
+        "s2": "a (frozen)"
+      },
+      "pad_resume": {
+        "value": "start",
+        "unit": "enum",
+        "range": [
+          "",
+          "a",
+          "b",
+          "x",
+          "y",
+          "lb",
+          "rb",
+          "back",
+          "start",
+          "guide",
+          "ls",
+          "rs",
+          "up",
+          "down",
+          "left",
+          "right"
+        ],
+        "source": "input.ts KEYMAP.padResume 9 (Menu/Start) restored as the MM resume key; '' = no pad resume (defaults_table@1/@2 behaviour); must not be a reserved button or complete a reserved combo (checked at package open with the input-device profile and joy_sources); contract C-28f rev 2 (docs/mm-runtime-contract.md §2.6)",
+        "capability": "input.pad_resume@1",
+        "requires": {
+          "when": "not_off",
+          "off": ""
+        },
+        "s2": "'' (no pad resume)"
+      },
+      "pad_mode": {
+        "value": "y",
+        "unit": "enum",
+        "range": [
+          "a",
+          "b",
+          "x",
+          "y",
+          "lb",
+          "rb",
+          "back",
+          "start",
+          "guide",
+          "ls",
+          "rs",
+          "up",
+          "down",
+          "left",
+          "right"
+        ],
+        "source": "input.ts KEYMAP.padMode 3 (Y): Root Yaw Rate <-> Face and Go; contract C-28f rev 2 (docs/mm-runtime-contract.md §2.6)",
+        "capability": "input.pad_bindings@1",
+        "requires": {
+          "when": "always"
+        },
+        "s2": "y (frozen)"
+      },
+      "pad_idle": {
+        "value": "x",
+        "unit": "enum",
+        "range": [
+          "a",
+          "b",
+          "x",
+          "y",
+          "lb",
+          "rb",
+          "back",
+          "start",
+          "guide",
+          "ls",
+          "rs",
+          "up",
+          "down",
+          "left",
+          "right"
+        ],
+        "source": "input.ts KEYMAP.padIdle 2 (X): idle style Lively <-> Still; contract C-28f rev 2 (docs/mm-runtime-contract.md §2.6)",
+        "capability": "input.pad_bindings@1",
+        "requires": {
+          "when": "always"
+        },
+        "s2": "x (frozen)"
+      },
+      "pad_target_turn": {
+        "value": "rs",
+        "unit": "enum",
+        "range": [
+          "a",
+          "b",
+          "x",
+          "y",
+          "lb",
+          "rb",
+          "back",
+          "start",
+          "guide",
+          "ls",
+          "rs",
+          "up",
+          "down",
+          "left",
+          "right"
+        ],
+        "source": "input.ts standard mapping button 11 (R3): target turn with the right stick; contract C-28f rev 2 (docs/mm-runtime-contract.md §2.6)",
+        "capability": "input.pad_bindings@1",
+        "requires": {
+          "when": "always"
+        },
+        "s2": "rs (frozen)"
+      },
+      "resume_requires_neutral": {
+        "value": true,
+        "unit": "bool",
+        "range": null,
+        "source": "contract C-28g: a resume (pad_resume, keyboard Enter, the resume event) releases the MM stop at the first core step with both sticks inside run.input.deadzone and no movement key (W A S D Q E R) held; until then the Control stays stopped (resume_pending). Same neutral rule as C-28c recovery; no ramp. false = immediate resume (frozen input.ts)",
+        "capability": "input.resume.requires_neutral@1",
+        "requires": {
+          "when": "not_off",
+          "off": false
+        },
+        "s2": false
+      },
+      "combo_prefix_on_release": {
+        "value": true,
+        "unit": "bool",
+        "range": null,
+        "source": "contract C-62 rev 2: a toggle binding (pad_resume, pad_mode, pad_idle) that is part of a reserved combo of two or more buttons (input-device profile, joy_sources, lb+rb+x) acts on its release, and only when no reserved combo formed while it was held, so selecting or leaving a WBC chain (e.g. X+Y with X or Y first) never toggles MM state; pad_stop always acts on its press. false = every binding acts on its press (frozen input.ts)",
+        "capability": "input.combo_prefix.on_release@1",
+        "requires": {
+          "when": "not_off",
+          "off": false
+        },
+        "s2": false
+      },
+      "buttons_armed_after_release": {
+        "value": true,
+        "unit": "bool",
+        "range": null,
+        "source": "contract C-28c rev 2: a toggle binding already held when the pad becomes usable (first sample after a runtime reset, recovery after a loss) acts only after it has been released once, so a button held across a chain switch, WBC RUN entry (START) or reconnect does not act; pad_stop is exempt. false = a held button acts at once (frozen input.ts / C-28b test)",
+        "capability": "input.buttons.armed_after_release@1",
+        "requires": {
+          "when": "not_off",
+          "off": false
+        },
+        "s2": false
+      }
+    },
+    "reference_window": {
+      "future_points": {
+        "value": 6,
+        "unit": "points",
+        "range": [
+          6,
+          50
+        ],
+        "source": "new in defaults_table@6 (2026-10-26, core/src/abi.cpp window_future_points, core/src/runtime/data.cpp): the reference window has F + 1 points at j * double(0.02f), j = 0..F (C-18); 6 (120 ms) is the window of every earlier table, 50 the longest (1 s). An integer; F other than 6 declares heft-reference-window@2",
+        "capability": "reference.window.future_points@1",
+        "requires": {
+          "when": "not_off",
+          "off": 6
+        },
+        "s5": "6"
+      },
+      "generator": {
+        "value": "preview",
+        "unit": "enum",
+        "range": [
+          "preview",
+          "committed_clip"
+        ],
+        "source": "new in defaults_table@6 (2026-10-26, core/src/runtime/driver.cpp Driver::reference, runtime.cpp Runtime::committed_clip_states): 'preview' = the held-input full preview (C-20, reference.preview.held_input_full_step@1) of every earlier table; 'committed_clip' = the window's core steps K_off+1 .. ceil(3(w+F)/5) along the committed clip of the official state (frame + n held at the last playable frame, the inertialization offset decayed to the step's age, the output correction of the published pose against the uncorrected current frame held: rigid xy + yaw, z, joints, reference yaw); reads only, no search, no switch, no preview cache",
+        "capability": "reference.window.committed_clip@1",
+        "requires": {
+          "when": "not_off",
+          "off": "preview"
+        },
+        "s5": "'preview'"
+      }
+    },
+    "startup": {
+      "value": "required, no default: {clip: <library id, revision, clip id>, frame: <int>}",
+      "source": "replaces 'first clip with a valid frame' (runtime.ts:26-27)"
+    }
+  },
+  "database": {
+    "cost_bias": {
+      "value": 0,
+      "source": "mm_search.py DATABASE_SETTINGS"
+    },
+    "continuing_pose_cost_bias": {
+      "value": 0,
+      "source": "same"
+    },
+    "same_clip_cost_bias": {
+      "value": 0,
+      "source": "same"
+    },
+    "mirror": {
+      "value": false,
+      "source": "search.ts:78 hard-coded; only false accepted"
+    }
+  },
+  "chooser": {
+    "interrupt_mode": {
+      "value": "DoNotInterrupt",
+      "source": "mm_search.py:191 setdefault"
+    },
+    "fallback": {
+      "value": "keep_playing",
+      "source": "mm_search.py:199"
+    },
+    "rule": {
+      "candidate_speed_min_mps": {
+        "value": 0,
+        "unit": "m/s",
+        "range": [
+          0,
+          1
+        ],
+        "source": "frontend/src/play/runtime.ts:274 @ea362c0: `speedMin=(rule.candidate_speed_min_mps)||0`; > 0: candidates below that own root speed excluded (search.ts:177, reason 10) and a continuing pose below it is interrupted (runtime.ts:277); assets.ts:43 carries it into the bundle (round 19, R22). Per Chooser rule in resolved.json chooser.rules[]",
+        "capability": "chooser.rule.candidate_speed_min@1",
+        "requires": {
+          "when": "not_off",
+          "off": 0
+        }
+      }
+    }
+  },
+  "schema": {
+    "sample_rate": {
+      "value": 30,
+      "source": "search_schema.py default_schema; must equal package motion_fps"
+    },
+    "coordinates": {
+      "value": "right-handed,z-up,x-forward,y-left",
+      "source": "same"
+    },
+    "data_preprocessor": {
+      "value": "normalize",
+      "source": "same"
+    },
+    "channel_common": {
+      "value": {
+        "enabled": true,
+        "weight": 1.0,
+        "normalization_group": ""
+      },
+      "source": "search_schema.py channel()"
+    },
+    "origin": {
+      "value": {
+        "origin": "root",
+        "origin_bone": "pelvis",
+        "origin_offset_s": 0.0
+      },
+      "source": "same"
+    },
+    "sample_attribute_id": {
+      "value": 0,
+      "source": "same"
+    },
+    "character_space_velocities": {
+      "value": false,
+      "source": "same"
+    },
+    "normalize_velocity": {
+      "value": false,
+      "source": "same"
+    },
+    "padding_size": {
+      "value": 4,
+      "source": "same"
+    },
+    "axis": {
+      "value": "x",
+      "source": "same (heading)"
+    },
+    "component_weights": {
+      "value": "all 1 (length = number of output dimensions; heading = 2)",
+      "source": "features.ts:127 `cw?.[j]??1`; heading length corrected to 2"
+    }
+  },
+  "semantic_constants": {
+    "motion_fps": 30,
+    "core_step_hz": 30,
+    "top_k": 8,
+    "history_entries": 302,
+    "query_window_frames": 601,
+    "frame_quantization": "floor(s*30 + 0.5) (equals JS Math.round for all values used)",
+    "search_interval_quantization_eps": 1e-10,
+    "ue_min_feature_mean_deviation_m": 0.001,
+    "input_tag_upper_bound": "open (<)",
+    "chooser_upper_bound": "closed (<=)",
+    "reference_upsampling": "contract §2.4",
+    "w_to_k": "K_off(w) = floor(3w/5) official; window bracket floor/ceil of 3(w+j)/5; states after K_off only in preview (contract C-12 rev 2)",
+    "trajectory_sample_times": "a trajectory channel may list several samples at the same offset_s when their features differ (round 19, R23: one feature weighted on its own); each sample is its own feature block in channel order. No new Schema key; a package with shared times requires channel.trajectory.shared_time@1 (backend search_schema.py; features.ts samples loop unchanged)",
+    "startup_yaw": "world yaw 0 at startup (runtime.ts opts.startYaw is a diagnostic option, gap §7 Q19; no package key)",
+    "face_and_go_turn_done": "bone within 5 deg and published facing within 10 deg; with face_and_go_moving_turn_latch 1 also within 20 deg and |rate| < 10 deg/s over the last 9 steps (runtime.ts:110-113)",
+    "played_speed_window": "6 steps (0.2 s) of published root speed (runtime.ts:115), R14 / R15",
+    "candidate_speed_table": "own root speed over +-7 frames clamped to the clip, pelvis (runtime.ts:117-120), R22",
+    "unit_chain_point": "standing after the unit: reference yaw rate < 10 deg/s, no contact change (threshold 0.5), root speed < 0.05 m/s (runtime.ts:130-137), R11",
+    "pursuit_steer": "anchor trail 16 steps, acts after 0.05 m of travel, look-ahead distance at least 0.3 m (runtime.ts:398-411), R7",
+    "output_line": "re-latch over 1 deg (line_reset >= 1) or 5 deg (0); turning = |user yaw| or bone rate >= 0.02 rad/s; translation intent 1e-3 (runtime.ts:378-393), R6 / R9",
+    "slip_budget_give_up": "90 % of the steps of the last 3 s held by the budget (runtime.ts:382-390), R21; budget 0 in Face and Go",
+    "planted_foot_blend": "blend remaining > 0.05; only in the Face and Go user mode (runtime.ts:318, gap §7 Q4); contact_l / contact_r > 0.5 on two steps; a clip without contact curves never locks",
+    "stance_position_window": "lateral +-15 frames (REFERENCE_HALF_WINDOW), along-track +-7 frames (STEP_HALF_WINDOW), symmetric shrink at the ends (features.ts:89-101), R4",
+    "position_reseed": "release band 80 %, done below 0.001 m (simulation.ts:151-160), R1",
+    "face_and_go_config_place": "the face_and_go_* keys stay in run.simulation_bone (where the Run Configuration stores them, resolved 1:1); run.input.face_and_go keeps the L1 gain law constants (gap §7 Q9)"
+  },
+  "coverage": [
+    {
+      "item": "in_place_speed_max ?? .15",
+      "class": "field",
+      "to": "run.in_place.speed_max"
+    },
+    {
+      "item": "character_reference entry-dependent default",
+      "class": "field",
+      "to": "run.simulation_bone.character_reference"
+    },
+    {
+      "item": "compare mode A/B entry-dependent",
+      "class": "field",
+      "to": "run.compare_mode"
+    },
+    {
+      "item": "chooser fallback not exported",
+      "class": "field",
+      "to": "chooser.fallback"
+    },
+    {
+      "item": "unknown interrupt mode silently DoNotInterrupt",
+      "class": "rejected"
+    },
+    {
+      "item": "unknown chooser condition key silently ignored",
+      "class": "rejected"
+    },
+    {
+      "item": "unknown notify type silently ignored",
+      "class": "rejected"
+    },
+    {
+      "item": "sampling_event / branch_in",
+      "class": "rejected"
+    },
+    {
+      "item": "params.bone, turn_*_tolerance_deg, Database tags",
+      "class": "rejected"
+    },
+    {
+      "item": "heading component_weights length 3 vs 2 used",
+      "class": "field",
+      "to": "length 2 enforced"
+    },
+    {
+      "item": "input tag '<' vs chooser '<='",
+      "class": "semantic_constant"
+    },
+    {
+      "item": "top-k, history, query window, UE floor, frame quantization",
+      "class": "semantic_constant"
+    },
+    {
+      "item": "pose_search_semantics TS ??2 vs backend 3",
+      "class": "field",
+      "to": "only 3"
+    },
+    {
+      "item": "mirror hard-coded false",
+      "class": "field",
+      "to": "database.mirror=false only"
+    },
+    {
+      "item": "initial clip = first valid clip",
+      "class": "field",
+      "to": "run.startup"
+    },
+    {
+      "item": "Simulation Bone defaults duplicated in TS and Python",
+      "class": "field",
+      "to": "run.simulation_bone (resolver only)"
+    },
+    {
+      "item": "input smoothing on render dt",
+      "class": "field",
+      "to": "run.input.* evaluated per core tick (baseline v2)"
+    },
+    {
+      "item": "Schema sample_rate / coordinates stored but ignored",
+      "class": "field",
+      "to": "must equal package constants"
+    },
+    {
+      "item": "normalization_weighting / dev_cross_schema_compare / run.dev / explicit_normalization / settings.loop (TS-only keys)",
+      "class": "rejected"
+    },
+    {
+      "item": "latest-revision resolution in bundle()",
+      "class": "field",
+      "to": "every reference pinned id@revision in resolved.json"
+    },
+    {
+      "item": "Normalization Set chosen by rowid",
+      "class": "field",
+      "to": "explicit normalization set ids"
+    },
+    {
+      "item": "kinematics not hashed",
+      "class": "field",
+      "to": "robot/kinematics.json + urdf sha256"
+    },
+    {
+      "item": "Float32 control in recordings",
+      "class": "field",
+      "to": "f64 controls in cases and logs"
+    },
+    {
+      "item": "round 13e-19 web fields outside defaults_table@1 (simulation_bone character_position, output_offset_*, face_and_go_*; transition unit_chain_settle_s, inertialization_planted_foot)",
+      "class": "field",
+      "to": "run.simulation_bone / run.transition (defaults_table@2)"
+    },
+    {
+      "item": "Chooser rule candidate_speed_min_mps",
+      "class": "field",
+      "to": "chooser.rules[].candidate_speed_min_mps (default 0 = off)"
+    },
+    {
+      "item": "face_and_go_speed_floor absent vs 0 (typeof number)",
+      "class": "field",
+      "to": "null = off; 0 is a floor"
+    },
+    {
+      "item": "inertialization_planted_foot 2 (experimental)",
+      "class": "rejected"
+    },
+    {
+      "item": "input.ts literals: STICK_SNAP_DEG, MIN_SPEED_*, TRANSLATION_EXIT, keyboard Z, R3_NEUTRAL_S, bearing DEADZONE",
+      "class": "field",
+      "to": "run.input.* (defaults_table@2)"
+    },
+    {
+      "item": "trajectory samples sharing a time",
+      "class": "semantic_constant",
+      "to": "trajectory_sample_times + capability channel.trajectory.shared_time@1"
+    },
+    {
+      "item": "fagTurnDone, playedSpeed, speedTable, chainPoint, pursuit, line, budget, planted-foot and stance thresholds",
+      "class": "semantic_constant"
+    },
+    {
+      "item": "runtime.ts opts.startYaw",
+      "class": "semantic_constant",
+      "to": "startup_yaw 0"
+    }
+  ]
+}

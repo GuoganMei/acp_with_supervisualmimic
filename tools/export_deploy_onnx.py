@@ -31,23 +31,16 @@ import torch.nn as nn
 import partymimic.networks as networks
 from partymimic.kinematics import Kinematics
 from partymimic.mdp import MDP, obs_dim, obs_err_dim
-from partymimic.motion import CONTROL_DT, MotionLib, load_npz
+from partymimic.motion import MotionLib, joint_window_goal, load_npz
 from partymimic.networks import Policy, policy_kwargs
 from partymimic.robot import get_robot
-from partymimic.rotations import mat_to_6d, mat_to_quat, mm3, mv3, quat_to_mat, quat_to_rotvec, so3_log, yaw_mat
+from partymimic.rotations import mat_to_6d, mat_to_quat, mm3, mv3, quat_to_mat, so3_log, yaw_mat
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from deploy_yaml import build_blink, build_blink_robot, build_sparse5  # noqa: E402
 
 SPEC = None  # the checkpoint's robot (load)
 P = 93  # proprio entries per step before the 6D relative orientation: 3 J + 6
-
-
-def _qmul(a, b):
-    aw, ax, ay, az = a.unbind(-1)
-    bw, bx, by, bz = b.unbind(-1)
-    return torch.stack((aw * bw - ax * bx - ay * by - az * bz, aw * bx + ax * bw + ay * bz - az * by,
-                        aw * by - ax * bz + ay * bw + az * bx, aw * bz + ax * by - ay * bx + az * bw), -1)
 
 
 class DeployBlink(nn.Module):
@@ -60,7 +53,6 @@ class DeployBlink(nn.Module):
         super().__init__()
         self.pi, self.H, self.K, self.J = pi, hist, K, J
         self.err, self.kin, self.kp = err, kin, kp
-        self.register_buffer("conj", torch.tensor([1.0, -1.0, -1.0, -1.0]))
         if err != "none":
             self.register_buffer("q0", torch.tensor(q0, dtype=torch.float32))
 
@@ -83,20 +75,7 @@ class DeployBlink(nn.Module):
         return torch.cat(o, -1).unsqueeze(0)
 
     def goal(self, ref_joint_pos, ref_root):
-        K = self.K
-        jp = ref_joint_pos.view(K + 2, self.J)
-        rr = ref_root.view(K + 2, 7)
-        p, q = rr[:, :3], rr[:, 3:]
-        R = quat_to_mat(q)
-        Rf = R[1 : K + 1]
-        Rft = Rf.transpose(-1, -2)
-        v = (p[2:] - p[:-2]) / (2 * CONTROL_DT)
-        w = quat_to_rotvec(_qmul(q[2:], q[:-2] * self.conj)) / (2 * CONTROL_DT)
-        Ht = yaw_mat(R[0]).transpose(-1, -2).unsqueeze(0)
-        dp = mv3(Ht, p[1 : K + 1] - p[0:1])
-        rot = mat_to_6d(mm3(Ht, Rf))
-        qd = (jp[2:] - jp[:-2]) / (2 * CONTROL_DT)
-        return torch.cat((dp, rot, mv3(Rft, v), mv3(Rft, w), jp[1 : K + 1], qd * 0.1), -1).reshape(1, -1)
+        return joint_window_goal(ref_joint_pos.reshape(1, self.K + 2, self.J), ref_root.reshape(1, self.K + 2, 7))
 
     def forward(self, proprio, root_quat_hist, ref_joint_pos, ref_root):
         return self.pi(self.obs(proprio, root_quat_hist, ref_joint_pos, ref_root),
@@ -167,6 +146,10 @@ def load(ckpt: str) -> tuple[Policy, dict]:
 
 def kp_window(motion: MotionLib, f: int, W: int) -> torch.Tensor:
     """Raw ref_kp of frame f: keypoint poses of frames f..f+W clamped to the clip like sim2real's slicing."""
+    if motion.motion_format == "motion_matching":
+        poses = motion.mm_window(torch.tensor([f]), W)[0, :-1]
+        p, r = motion.kin.pose(quat_to_mat(poses[:, 3:7]), poses[:, 7:], motion.kp)
+        return torch.cat((p + poses[:, None, :3], mat_to_quat(r)), -1).reshape(-1)
     end = int(motion.clip_end[motion.clip_id[f]])
     idx = torch.clamp(torch.arange(f, f + W + 1), max=end)
     return torch.cat((motion.kp_p[idx], mat_to_quat(motion.kp_R[idx])), -1).reshape(-1)
@@ -210,6 +193,9 @@ def export_sparse5(pi: Policy, args: dict, motion: MotionLib, kin: Kinematics, o
 
 def window(motion: MotionLib, f: int, K: int):
     """Raw ref_joint_pos / ref_root of frame f, frames clamped to the clip like sim2real's slicing."""
+    if motion.motion_format == "motion_matching":
+        poses = motion.mm_window(torch.tensor([f]), K)[0]
+        return poses[:, 7:].reshape(-1), poses[:, :7].reshape(-1)
     end = int(motion.clip_end[motion.clip_id[f]])
     idx = torch.clamp(torch.arange(f, f + K + 2), max=end)
     from partymimic.rotations import mat_to_quat
@@ -246,6 +232,8 @@ def main() -> None:
     J, K, H = len(SPEC.joint_names), args["goal_frames"], args["hist"]
     sparse5 = args.get("interface", "joint") == "sparse5"
     err = args.get("obs_err", "none")
+    if err == "xy":
+        raise ValueError("XY feedback needs global root positions, which this deployment input lacks")
 
     kin = Kinematics(SPEC, "cpu")
     # a few clips of the training library are enough for the checks
@@ -257,7 +245,7 @@ def main() -> None:
         files, loader = sorted(md.glob("*.npz"))[:8], load_npz
     if not files:
         raise SystemExit(f"no motions in {md} for the export checks; set MOTION_DIR")
-    motion = MotionLib([str(f) for f in files], kin, "cpu", loader)
+    motion = MotionLib([str(f) for f in files], kin, "cpu", loader, args.get("motion_format", "ordinary"), allow_ordinary_only=True)
     if sparse5:
         motion.set_interface("sparse5", SPEC.tracked_bodies)
         export_sparse5(pi, args, motion, kin, Path(a.out))

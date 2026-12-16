@@ -24,6 +24,12 @@
 
 默认使用 [MM + 楼梯混合数据](t3_mm_stairs.md) 和独立 SOMA 平地池。修改 `SOMA_ENVS` 可调整平地配比，设为 0 时只使用 MM 和楼梯。若明确要求旧版纯 SOMA 训练，在副本中将 `MOTION_DIR` 和对应校验值切到 SOMA，整个采样配置段改为 `NUM_ENVS=4096; sampling=()`，删除启动段的分组统计行，并按需求设置迭代数。纯 SOMA 不开地形。
 
+### 逐帧更新 MM 预测
+
+默认 `ordinary` 从最终轨迹取未来目标。要使用每个控制帧独立发出的预测，在任务副本的 training 数组添加 `--motion_format motion_matching`，并使用包含 `mm_future` 的数据，`--goal_frames` 取 1 到 10。奖励、重置和终止仍使用实际轨迹。普通楼梯和 SOMA 可以混用，详见 [MM 生成与播放](../motion_matching/README.md)。
+
+如果混合库已包含筛选后的 `soma__` 片段，设置该库的 `MOTION_DIR` 和 `MOTION_INDEX_SHA256`，保留 `--soma_envs "$SOMA_ENVS"` 并移除 `--soma_dir "$SOMA_DIR"`，避免再次加载全量 SOMA。此时所有片段都要在 terrain.json 中有记录。
+
 ## 给 agent 的任务示例
 
 之后可以直接在本地对 agent 说：

@@ -11,8 +11,9 @@ import torch
 
 from . import terrain
 from .kinematics import Kinematics
+from .mm_format import MM_POINTS, decode_future
 from .robot import MotionArrays, RobotSpec
-from .rotations import mat_to_6d, mm3, mv3, quat_slerp, quat_to_mat, so3_log, yaw_mat
+from .rotations import mat_to_6d, mm3, mv3, quat_slerp, quat_to_mat, quat_to_rotvec, so3_log, yaw_mat
 
 CONTROL_DT = 0.02
 BIN_FRAMES = 50  # 1 s bins for return-based reset sampling
@@ -45,8 +46,67 @@ def sparse5_bodies(tracked: tuple[str, ...]) -> list[int]:
     return [tracked.index(n) for n in names]
 
 
+def _index_windows(path, current, joint_names):
+    """Store xyz separately: two FP16 displacements to one target can decode to slightly different xyz."""
+    with np.load(path, allow_pickle=False) as data:
+        fmt = data["motion_format"].item() if "motion_format" in data else "ordinary"
+        if fmt == "ordinary" and "mm_future" not in data and "mm_version" not in data:
+            # Ordinary clips (e.g. stairs) in a mixed library retain their held-pose tail.
+            idx = np.arange(len(current), dtype=np.int32)[:, None] + np.arange(1, MM_POINTS, dtype=np.int32)
+            idx = idx.clip(max=len(current) - 1)
+            return current[idx, :3], current[:, 3:], idx, False
+        if (fmt != "motion_matching" or "mm_version" not in data or "mm_future" not in data
+                or data["fps"].item() != 50 or "joint_names" not in data
+                or data["joint_names"].tolist() != list(joint_names)):
+            raise ValueError(f"{path}: expected motion_matching at 50 Hz in robot joint order")
+        if (not np.isfinite(current).all()
+                or np.any(np.abs(np.linalg.norm(current[:, 3:7], axis=-1) - 1) > 1e-3)):
+            raise ValueError(f"{path}: invalid current pose")
+        try:
+            future = decode_future(data, current[:, :3])
+        except ValueError as exc:
+            raise ValueError(f"{path}: {exc}") from exc
+    # Losslessly share identical rotations and joint poses across issue frames.
+    rows = np.ascontiguousarray(future[..., 3:]).reshape(-1, future.shape[-1] - 3)
+    keys = rows.view(np.dtype((np.void, rows.strides[0]))).ravel()
+    _, first, inverse = np.unique(keys, return_index=True, return_inverse=True)
+    indices = inverse.reshape(len(current), MM_POINTS - 1).astype(np.int32)
+    return future[..., :3].copy(), rows[first], indices, True
+
+
+def joint_window_goal(jp, rr):
+    """Build a joint goal from one independently issued window per batch row, including both velocity endpoints."""
+    p, q = rr[..., :3], rr[..., 3:]
+    R = quat_to_mat(q)
+    Rf = R[:, 1:-1]
+    Rft = Rf.transpose(-1, -2)
+    v = (p[:, 2:] - p[:, :-2]) / (2 * CONTROL_DT)
+    prev = q[:, :-2]
+    conj = torch.cat((prev[..., :1], -prev[..., 1:]), -1)
+    w = quat_to_rotvec(_qmul(q[:, 2:], conj)) / (2 * CONTROL_DT)
+    Ht = yaw_mat(R[:, :1]).transpose(-1, -2)
+    dp = mv3(Ht, p[:, 1:-1] - p[:, :1])
+    rot = mat_to_6d(mm3(Ht, Rf))
+    qd = (jp[:, 2:] - jp[:, :-2]) / (2 * CONTROL_DT)
+    return torch.cat((dp, rot, mv3(Rft, v), mv3(Rft, w), jp[:, 1:-1], qd * 0.1), -1).flatten(1)
+
+
+def _qmul(a, b):
+    aw, ax, ay, az = a.unbind(-1)
+    bw, bx, by, bz = b.unbind(-1)
+    return torch.stack((aw * bw - ax * bx - ay * by - az * bz, aw * bx + ax * bw + ay * bz - az * by,
+                        aw * by - ax * bz + ay * bw + az * bx, aw * bz + ax * by - ay * bx + az * bw), -1)
+
+
 class MotionLib:
-    def __init__(self, files: list[str], kin: Kinematics, device: str, load_motion: Callable[[str], MotionArrays]):
+    motion_format = "ordinary"
+
+    def __init__(self, files: list[str], kin: Kinematics, device: str, load_motion: Callable[[str], MotionArrays],
+                 motion_format: str = "ordinary", *, allow_ordinary_only: bool = False):
+        if motion_format not in ("ordinary", "motion_matching"):
+            raise ValueError(f"Unknown motion format: {motion_format}")
+        self.motion_format = motion_format
+        self.mm_clips = 0
         self.device = device
         self.names = [os.path.splitext(os.path.basename(f))[0] for f in files]
         ps, qs, js = [], [], []
@@ -90,11 +150,31 @@ class MotionLib:
         cat = lambda xs: torch.cat(xs).to(device)  # noqa: E731
         self.root_p, self.root_R, self.root_v, self.root_w = cat(root_p), cat(root_R), cat(root_v), cat(root_w)
         self.q, self.qd = cat(jq), cat(jqd)
-        del ps, qs, js, root_p, root_R, root_v, root_w, jq, jqd
+        del root_p, root_R, root_v, root_w, jq, jqd
+        if motion_format == "motion_matching":
+            positions, poses, indices, offset = [], [], [], 0
+            for path, p, quat, j in zip(files, ps, qs, js):
+                current = torch.cat((p, quat, j), -1).numpy()
+                xyz, table, idx, is_mm = _index_windows(path, current, kin.joint_names)
+                if offset + len(table) > np.iinfo(np.int32).max:
+                    raise ValueError("Too many unique poses for the MM index")
+                positions.append(torch.from_numpy(xyz))
+                poses.append(torch.from_numpy(table))
+                indices.append(torch.from_numpy(idx + offset))
+                offset += len(table)
+                self.mm_clips += int(is_mm)
+            if not self.mm_clips and not allow_ordinary_only:
+                raise ValueError("motion_matching requires clips with mm_future. Replay the recorded inputs first.")
+            self.mm_quat, self.mm_xyz = cat(qs), cat(positions)
+            self.mm_poses, self.mm_index = cat(poses), cat(indices)
+            del positions, poses, indices
+            print(f"motion_matching: {self.mm_clips} MM + {len(files)-self.mm_clips} ordinary clips, "
+                  f"{offset} unique future rotation/joint rows across clips", flush=True)
+        del ps, qs, js
         self.kin = kin
         lazy = os.environ.get("PM_LAZY_FK")
         # tracked-body states take 1.3 KB per frame (G1): large libraries recompute them from the root and joints
-        self.lazy_fk = self.num_frames > LAZY_FK_FRAMES if lazy is None else lazy == "1"
+        self.lazy_fk = (motion_format == "motion_matching" or self.num_frames > LAZY_FK_FRAMES) if lazy is None else lazy == "1"
         if self.lazy_fk:
             self.body_p, self.body_R, self.body_v, self.body_w = (_LazyBodies(self, k) for k in range(4))
         else:
@@ -152,11 +232,11 @@ class MotionLib:
         return torch.cdist(x, c).argmin(1)
 
     @staticmethod
-    def from_dir(path: str, robot: RobotSpec, kin: Kinematics, device: str) -> MotionLib:
+    def from_dir(path: str, robot: RobotSpec, kin: Kinematics, device: str, motion_format: str = "ordinary") -> MotionLib:
         files = sorted(glob.glob(os.path.join(path, robot.motion_glob)))
         if not files:  # humanoid_s0 motion library: npz clips of world body states, pelvis first
-            return MotionLib(sorted(glob.glob(os.path.join(path, "*.npz"))), kin, device, load_npz)
-        return MotionLib(files, kin, device, robot.load_motion)
+            return MotionLib(sorted(glob.glob(os.path.join(path, "*.npz"))), kin, device, load_npz, motion_format)
+        return MotionLib(files, kin, device, robot.load_motion, motion_format)
 
     def set_ref_contact(self, feet: list[int], margin: float = 0.015, vmax: float = 0.5, q: float = 0.05) -> None:
         """Speed-branch reference foot contact (num_frames, len(feet)): height below the clip's own floor (the
@@ -207,7 +287,12 @@ class MotionLib:
             else:
                 self.kp_p, self.kp_R = self.body_p[:, self.kp].contiguous(), self.body_R[:, self.kp].contiguous()
 
+    def _check_horizon(self, K: int) -> None:
+        if self.motion_format == "motion_matching" and not 1 <= K <= MM_POINTS - 2:
+            raise ValueError(f"motion_matching requires 1..{MM_POINTS - 2} goal frames")
+
     def goal_dim(self, K: int) -> int:
+        self._check_horizon(K)
         if self.interface == "sparse5":
             return K * SPARSE5_FRAME
         return K * (3 + 6 + 3 + 3 + 2 * self.q.shape[-1])
@@ -218,7 +303,32 @@ class MotionLib:
         fut = f.unsqueeze(-1) + torch.arange(1, K + 1, device=f.device)
         return torch.minimum(fut, end.unsqueeze(-1))
 
+    def mm_window(self, f: torch.Tensor, K: int) -> torch.Tensor:
+        """(B,K+2,7+J), indexed by issue frame, including the actual current pose."""
+        self._check_horizon(K)
+        current = torch.cat((self.root_p[f], self.mm_quat[f], self.q[f]), -1)
+        future = torch.cat((self.mm_xyz[f, :K + 1], self.mm_poses[self.mm_index[f, :K + 1]]), -1)
+        return torch.cat((current[:, None], future), 1)
+
+    def future_joints(self, f: torch.Tensor, K: int) -> torch.Tensor:
+        if self.motion_format == "motion_matching":
+            return self.mm_window(f, K)[:, 1:-1, 7:]
+        return self.q[self.future_frames(f, K)]
+
     def goal(self, f: torch.Tensor, K: int) -> torch.Tensor:
+        if self.motion_format == "ordinary":
+            return self._ordinary_goal(f, K)
+        window = self.mm_window(f, K)
+        if self.interface == "joint":
+            return joint_window_goal(window[..., 7:], window[..., :7])
+        # Sparse keypoints must also come from the prediction issued at f.
+        R = quat_to_mat(window[..., 3:7])
+        Ht = yaw_mat(R[:, :1]).transpose(-1, -2)
+        dp = mv3(Ht, window[:, 1:-1, :3] - window[:, :1, :3])
+        p, r = self.kin.pose(mm3(Ht, R[:, 1:-1]), window[:, 1:-1, 7:], self.kp)
+        return _sparse_features(p + dp.unsqueeze(-2), mat_to_6d(r))
+
+    def _ordinary_goal(self, f: torch.Tensor, K: int) -> torch.Tensor:
         """K future targets relative to frame f; hold the final pose beyond the clip.
 
         Goal velocities differentiate that held-pose sequence, matching the raw-window
@@ -232,8 +342,7 @@ class MotionLib:
             Hk = Ht.unsqueeze(2)
             p = mv3(Hk, self.kp_p[fut] - self.root_p[f][:, None, None])  # (B,K,6,3)
             r = mat_to_6d(mm3(Hk, self.kp_R[fut]))  # (B,K,6,6)
-            feats = torch.cat((p[:, :, 0], r[:, :, 0], r[:, :, 1], torch.cat((p[:, :, 2:], r[:, :, 2:]), -1).flatten(-2)), -1)
-            return feats.reshape(f.shape[0], -1)
+            return _sparse_features(p, r)
         dp = mv3(Ht, self.root_p[fut] - self.root_p[f].unsqueeze(1))
         rot = mat_to_6d(mm3(Ht, self.root_R[fut]))
         end = self.clip_end[self.clip_id[f]].unsqueeze(-1)
@@ -249,6 +358,10 @@ class MotionLib:
         return self.root_p[f], self.root_R[f], self.root_v[f], self.root_w[f], self.q[f], self.qd[f]
 
 
+def _sparse_features(p, r):
+    return torch.cat((p[:, :, 0], r[:, :, 0], r[:, :, 1], torch.cat((p[:, :, 2:], r[:, :, 2:]), -1).flatten(-2)), -1).flatten(1)
+
+
 class _LazyBodies:
     """body_p / body_R / body_v / body_w (k = 0..3) of a library without stored body states: indexing with frames
     computes them by forward kinematics (``bodies``); ``sel`` keeps only those tracked bodies (keypoints)."""
@@ -262,8 +375,8 @@ class _LazyBodies:
 
 
 def load_npz(path: str):
-    d = np.load(path)
-    return d["body_pos_w"][:, 0], d["body_quat_w"][:, 0], d["joint_pos"], float(d["fps"].reshape(-1)[0])
+    with np.load(path, allow_pickle=False) as d:
+        return d["body_pos_w"][:, 0], d["body_quat_w"][:, 0], d["joint_pos"], float(d["fps"].reshape(-1)[0])
 
 
 def _gradient(x: torch.Tensor, dt: float) -> torch.Tensor:

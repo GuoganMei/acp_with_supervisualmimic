@@ -26,6 +26,8 @@ parser.add_argument("--run_dir", type=str, required=True)
 parser.add_argument("--watch", action="store_true")
 parser.add_argument("--ckpt", type=str, default=None, help="evaluate one checkpoint")
 parser.add_argument("--record", type=str, default=None, help="save trajectories (npz) for rendering")
+parser.add_argument("--motion_format", "--motion-format", choices=("ordinary", "motion_matching"),
+                    help="ordinary: realized timeline. motion_matching: per-tick MM forecasts with ordinary clips supported.")
 parser.add_argument("--motion_dir", type=str, default=None, help="defaults to the robot's motion directory")
 parser.add_argument("--every", type=int, default=1, help="evaluate every n-th checkpoint")
 parser.add_argument("--dr_from", type=str, default=None, help="evaluate under this robot's training randomization ('self': own)")
@@ -84,9 +86,14 @@ if args.dr_from:
     robot = transfer_dr(robot, robot if args.dr_from == "self" else get_robot(args.dr_from), args.dr_parts)
     print("pd_gain_scale on this robot:", robot.dr.pd_gain_scale)
 kin = Kinematics(robot, dev)
-motion = MotionLib.from_dir(args.motion_dir or robot.motion_dir, robot, kin, dev)
-_args_json = os.path.join(os.path.dirname(args.ckpt) if args.ckpt else args.run_dir, "args.json")
-_run_args = json.load(open(_args_json)) if os.path.exists(_args_json) else {}
+_args_json = os.path.join(args.run_dir, "args.json")
+if args.ckpt:
+    ck = torch.load(args.ckpt, map_location=dev)
+    _run_args = ck["args"]
+else:
+    _run_args = json.load(open(_args_json)) if os.path.exists(_args_json) else {}
+motion_format = args.motion_format or _run_args.get("motion_format", "ordinary")
+motion = MotionLib.from_dir(args.motion_dir or robot.motion_dir, robot, kin, dev, motion_format)
 motion.set_interface(_run_args.get("interface", "joint"), robot.tracked_bodies, _run_args.get("obs_err") or "none")
 terrain.enabled = bool(_run_args.get("terrain"))
 if terrain.enabled:
@@ -158,7 +165,6 @@ def evaluate(env: TrackingSim, ck: dict, record: str | None = None) -> dict:
 sim_cfg = make_sim(robot)
 env = TrackingSim(sim_cfg, N, robot, motion, mdp, dev, eval_mode=True, randomize=args.dr_from is not None)
 if args.ckpt:
-    ck = torch.load(args.ckpt, map_location=dev)
     res = evaluate(env, ck, args.record)
     print(json.dumps({k: v for k, v in res.items() if not k.startswith("per_clip")}, indent=1))
     if args.out:

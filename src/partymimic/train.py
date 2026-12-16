@@ -38,14 +38,16 @@ parser.add_argument("--buffer_steps", type=int, default=1000)
 parser.add_argument("--utd", type=float, default=0.4, help="updates per vectorized simulator step")
 parser.add_argument("--warmup_steps", type=int, default=64, help="sim steps before any update")
 parser.add_argument("--horizon", type=int, default=32)
+parser.add_argument("--motion_format", "--motion-format", choices=("ordinary", "motion_matching"), default="ordinary",
+                    help="Use realized trajectories or the forecast issued at each MM tick. Ordinary clips are supported.")
 parser.add_argument("--goal_frames", type=int, default=10)
 parser.add_argument("--hist", type=int, default=10)
 parser.add_argument("--interface", type=str, default="joint", choices=("joint", "sparse5"),
                     help="reference interface of the policy (motion.INTERFACES): joint = root motion + joint positions / "
                          "velocities per goal frame; sparse5 = pelvis / head / wrist / ankle poses per goal frame and an "
                          "explicit keypoint-error block for the decoder, with --kp_skip and --kp_aux on by default")
-parser.add_argument("--obs_err", type=str, default="none", choices=("none", "kp"),
-                    help="joint interface: kp = sparse5's wrist / ankle / head error block against the current reference "
+parser.add_argument("--obs_err", type=str, default="none", choices=("none", "kp", "xy"),
+                    help="joint interface: xy = heading-frame root position error throughout history. kp = sparse5's wrist / ankle / head error block against the current reference "
                          "frame as a decoder input (newest step only, as sparse5's); computed from the deployed inputs")
 parser.add_argument("--wrist_kernel", type=float, default=0.5,
                     help="weight of an extra wrist position kernel in the tracking reward (0 = off)")
@@ -200,8 +202,10 @@ parser.add_argument("--terrain_flat_split", action="store_true",
                     help="pin half the environments to flat clips and half to terrain clips; reset components are "
                          "normalized within each pool; replay minibatches remain uniformly sampled")
 parser.add_argument("--soma_dir", help="SOMA NPZ directory used as a separate flat pool for T3")
-parser.add_argument("--soma_envs", type=int, default=0, help="number of flat environments reserved for SOMA")
+parser.add_argument("--soma_envs", type=int, default=0, help="flat environments for --soma_dir or embedded soma__ clips in an MM dataset")
 args = parser.parse_args()
+if args.motion_format == "motion_matching" and not 1 <= args.goal_frames <= 10:
+    parser.error("motion_matching requires 1..10 goal frames")
 is_t3 = args.robot == "t3_27dof"
 if args.motor_dr is None:
     args.motor_dr = is_t3
@@ -217,8 +221,10 @@ if args.terrain_flat_split:
     if not os.path.isfile(os.path.join(args.motion_dir or REPO, "terrain.json")):
         parser.error("--terrain_flat_split requires --motion_dir with an existing explicit terrain.json")
 if args.soma_dir or args.soma_envs:
-    if not (is_t3 and args.terrain_flat_split and args.soma_dir and 0 < args.soma_envs <= args.num_envs // 2):
-        parser.error("SOMA requires T3, --terrain_flat_split, --soma_dir and 0 < --soma_envs <= num_envs/2")
+    if not (is_t3 and args.terrain_flat_split and 0 < args.soma_envs <= args.num_envs // 2):
+        parser.error("SOMA requires T3, --terrain_flat_split and 0 < --soma_envs <= num_envs/2")
+    if not args.soma_dir and args.motion_format != "motion_matching":
+        parser.error("Embedded soma__ clips require --motion_format motion_matching or supply --soma_dir")
 if args.kp_skip is None:
     args.kp_skip = args.interface == "sparse5"
 if args.kp_aux is None:
@@ -288,10 +294,14 @@ if args.soma_dir:
         raise ValueError("Empty SOMA library, incomplete terrain metadata or duplicate source names")
     if args.soma_envs == args.num_envs // 2:
         mixed = [p for p in mixed if boxes[p.stem]]
-    motion = MotionLib([str(p) for p in mixed + soma], kin, dev, robot.load_motion)
+    motion = MotionLib([str(p) for p in mixed + soma], kin, dev, robot.load_motion, args.motion_format)
     motion.clip_soma = torch.arange(len(motion.names), device=dev) >= len(mixed)
 else:
-    motion = MotionLib.from_dir(args.motion_dir or robot.motion_dir, robot, kin, dev)
+    motion = MotionLib.from_dir(args.motion_dir or robot.motion_dir, robot, kin, dev, args.motion_format)
+    if args.soma_envs:
+        motion.clip_soma = torch.tensor([n.startswith("soma__") for n in motion.names], device=dev)
+        if not motion.clip_soma.any():
+            raise ValueError("No embedded soma__ clips found. Supply --soma_dir for a separate SOMA pool.")
 motion.set_interface(args.interface, robot.tracked_bodies, args.obs_err)
 if args.terrain:
     print(f"terrain: {motion.set_terrain(args.motion_dir or robot.motion_dir)} of {len(motion.names)} clips", flush=True)
@@ -333,7 +343,7 @@ def fit_kp2q(dst: networks.FrozenMLP) -> None:
     g = torch.Generator(device=dev).manual_seed(args.seed)
     perm = torch.randperm(motion.num_frames, device=dev, generator=g)
     val, tr = perm[: motion.num_frames // 20], perm[motion.num_frames // 20 :]
-    data = lambda f: (motion.goal(f, K), motion.q[motion.future_frames(f, K)[:, 0]] - Q0)  # noqa: E731
+    data = lambda f: (motion.goal(f, K), motion.future_joints(f, 1)[:, 0] - Q0)  # noqa: E731
     X0 = motion.goal(tr[torch.randint(len(tr), (65536,), device=dev, generator=g)], K)
     mu, sd = X0.mean(0), X0.std(0).clamp(min=1e-3)
     net = networks.mlp(GOAL_DIM, list(widths(args.kp_hidden)), J).to(dev)
@@ -833,7 +843,7 @@ def policy_step():
         SIL_DIAG[1].copy_(l_sil.detach())
     if args.kp_aux > 0:
         q_hat = pi.aux(pi.latent(o_hist0, G_all[0]))
-        l_kp = ((q_hat - (motion.q[motion.future_frames(s["f"], K)] - Q0).flatten(1)) ** 2).mean()
+        l_kp = ((q_hat - (motion.future_joints(s["f"], K) - Q0).flatten(1)) ** 2).mean()
         loss = loss + args.kp_aux * l_kp
         KP_DIAG[0].copy_(l_kp.detach().sqrt())
     if GC_ON:
@@ -931,7 +941,7 @@ env = TrackingSim(sim_cfg, args.num_envs, robot, motion, mdp, dev, gamma=args.ga
 if args.terrain_flat_split:
     print(f"terrain_flat_split: {args.num_envs // 2} flat + {args.num_envs // 2} terrain environments; "
           f"{int((~motion.clip_has_terrain).sum())} flat + {int(motion.clip_has_terrain.sum())} terrain clips", flush=True)
-if args.soma_dir:
+if args.soma_envs:
     clips = motion.clip_id[env.f]
     counts = [int(mask[clips].sum()) for mask in
               (~(motion.clip_soma | motion.clip_has_terrain), motion.clip_soma, motion.clip_has_terrain)]

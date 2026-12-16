@@ -123,7 +123,8 @@ def main():
                 "torch": torch.__version__, "gpu": torch.cuda.get_device_name(dev)}
     robot = get_robot(args["robot"])
     kin = Kinematics(robot, dev)
-    motion = MotionLib([str(f) for f in files], kin, dev, load_npz)
+    motion = MotionLib([str(f) for f in files], kin, dev, load_npz,
+                       args.get("motion_format", "ordinary"), allow_ordinary_only=True)
     motion.set_interface(args.get("interface", "joint"), robot.tracked_bodies, args.get("obs_err") or "none")
     assert motion.set_terrain(str(a.dataset / "clips")) == len(files)
     layout = XiLayout(robot, dev)

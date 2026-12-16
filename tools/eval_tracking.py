@@ -114,7 +114,8 @@ def evaluate(ckpt, files, args):
     rows, pi = [], None
     started = time.monotonic()
     for g0 in range(0, len(files), args.group):
-        motion = MotionLib([str(p) for p in files[g0:g0 + args.group]], kin, dev, load_npz)
+        motion = MotionLib([str(p) for p in files[g0:g0 + args.group]], kin, dev, load_npz,
+                           a.get("motion_format", "ordinary"), allow_ordinary_only=True)
         motion.set_interface(a.get("interface", "joint"), robot.tracked_bodies, a.get("obs_err") or "none")
         mdp = MDP(kin, motion, torch.tensor(robot.default_joint_pos_list(), device=dev),
                   XiLayout(robot, dev).dim, robot.sensing)

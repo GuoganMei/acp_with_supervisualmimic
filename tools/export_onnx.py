@@ -45,10 +45,11 @@ class PolicyWithMotion(nn.Module):
         self.register_buffer("goal", motion.goal(f, K))
         self.register_buffer("q", motion.q)
         self.register_buffer("qd", motion.qd)
-        self.register_buffer("body_p", motion.body_p)
-        self.register_buffer("body_quat", mat_to_quat(motion.body_R))
-        self.register_buffer("body_v", motion.body_v)
-        self.register_buffer("body_w", motion.body_w)
+        p, R, v, w = motion.bodies(f)
+        self.register_buffer("body_p", p)
+        self.register_buffer("body_quat", mat_to_quat(R))
+        self.register_buffer("body_v", v)
+        self.register_buffer("body_w", w)
         self.last = motion.num_frames - 1
 
     def forward(self, obs_history: torch.Tensor, time_step: torch.Tensor):
@@ -81,7 +82,8 @@ def main():
     if ck["args"].get("interface", "joint") != "joint":
         raise SystemExit("--interface sparse5: use tools/export_deploy_onnx.py (its observation needs the keypoint errors)")
     K, Hh = ck["args"]["goal_frames"], ck["args"]["hist"]
-    motion = MotionLib([a.motion], Kinematics(robot, dev), dev, robot.load_motion)
+    motion = MotionLib([a.motion], Kinematics(robot, dev), dev, robot.load_motion,
+                       ck["args"].get("motion_format", "ordinary"), allow_ordinary_only=True)
     networks.AMP_DTYPE = None  # fp32 graph (training ran the MLPs under bf16 autocast)
     widths = lambda key: tuple(int(x) for x in ck["args"].get(key, "2048,1024,512,256").split(","))  # noqa: E731
     pi = Policy(obs_dim(robot.num_joints), motion.goal_dim(K), robot.num_joints, hist=Hh, enc_hidden=widths("enc_hidden"),

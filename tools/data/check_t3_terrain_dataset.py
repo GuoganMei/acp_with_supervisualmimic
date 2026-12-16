@@ -31,7 +31,7 @@ def check(dataset: Path, device: str, simulate: bool) -> dict:
     assert index["joint_names"] == list(robot.joint_names)
     kin = Kinematics(robot, device)
     print("Loading all motion clips through MotionLib", flush=True)
-    motion = MotionLib.from_dir(str(dataset / "clips"), robot, kin, device)
+    motion = MotionLib.from_dir(str(dataset / "clips"), robot, kin, device, index.get("motion_format", "ordinary"))
     count = motion.set_terrain(str(dataset / "clips"))
     assert len(motion.names) == index["num_clips"] and motion.num_frames == index["total_frames"]
     assert count == sum(r["source_dataset"] == "motionbricks_stairs" for r in index["clips"])
@@ -64,6 +64,7 @@ def check(dataset: Path, device: str, simulate: bool) -> dict:
     report = {"verified": True, "index_sha256": sha256(dataset / "index.json"),
               "checker_sha256": sha256(Path(__file__)),
               "torch": torch.__version__, "device": device,
+              "motion_format": motion.motion_format, "mm_clips": motion.mm_clips,
               "clips": len(motion.names), "frames": motion.num_frames, "terrain_clips": count,
               "fk_sample_frames": len(frames), "goal_shapes": interfaces,
               "contact_frames": len(motion.ref_contact),

@@ -62,8 +62,9 @@ class MotorDRTests(unittest.TestCase):
         terrain.enabled = True
         try:
             robot = with_motor_dr(get_robot('t3_27dof'))
+            push_velocity = (.5, .5, .2, .52, .52, .78)
             robot = dataclasses.replace(robot, dr=dataclasses.replace(robot.dr, push_interval_s=(.04, .06),
-                push_velocity=(.5, .5, 0., 0., 0., 0.), wrist_payload=2.))
+                push_velocity=push_velocity, wrist_payload=2.))
             with tempfile.TemporaryDirectory() as folder:
                 frames = 100
                 for name in ('flat', 'stairs'):
@@ -82,8 +83,9 @@ class MotorDRTests(unittest.TestCase):
                     reset_noise=False, div_k=2, terrain_flat_split=True)
                 rand, sim = env.randomizer, env.sim
                 arm = sim.model.dof_armature[:, rand.dof_ids].clone()
-                self.assertTrue(((arm >= .008) & (arm <= .012)).all())
-                torch.testing.assert_close(env.xi[:, layout.slices['armature']], arm/.01)
+                armature_scale = arm / sim.get_default_field('dof_armature')[rand.dof_ids]
+                self.assertTrue(((armature_scale >= .8 - 1e-6) & (armature_scale <= 1.2 + 1e-6)).all())
+                torch.testing.assert_close(env.xi[:, layout.slices['armature']], armature_scale)
                 mask = torch.tensor([True, False, True, False, False, True, False, True], device=dev)
                 before = env.xi.clone()
                 env.reset(torch.arange(8, device=dev)[mask])
@@ -132,8 +134,10 @@ class MotorDRTests(unittest.TestCase):
                     due = env._push(done)
                     self.assertEqual(due.tolist(), [True, False, False, False, False, False, False, False])
                     delta = sim.data.qvel - velocity
-                    self.assertTrue((delta[:, 2:] == 0).all())
-                    self.assertTrue((delta[:, :2].abs() <= .500001).all())
+                    root_delta = delta[0, env.robot.indexing.free_joint_v_adr]
+                    self.assertTrue((root_delta.abs() <= torch.tensor(push_velocity, device=dev) + 1e-6).all())
+                    self.assertTrue((root_delta[2:] != 0).all())
+                    self.assertTrue((delta[0, rand.dof_ids] == 0).all())
                     self.assertTrue((delta[1:] == 0).all())
                 finally:
                     TorchArray.__setitem__, sim.use_cuda_graph = setitem, True

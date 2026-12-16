@@ -109,7 +109,7 @@ class TrackingSim:
     def __init__(self, sim_cfg: SimulationCfg, num_envs: int, robot: RobotSpec, motion: MotionLib, mdp: MDP,
                  device: str, gamma: float = 0.99, eval_mode: bool = False, max_episode_steps: int = 500,
                  reset_noise: bool = True, randomize: bool | None = None, fail_reset: float = 0.0, div_k: int = 0,
-                 div_tau: float = 0.5, terrain_flat_split: bool = False):  # fmt: skip
+                 div_tau: float = 0.5, terrain_flat_split: bool = False, soma_envs: int = 0):  # fmt: skip
         """``randomize`` (default: not eval_mode) switches domain randomization, observation noise and
         delay, and pushes; ``eval_mode`` switches evaluation bookkeeping (no auto-reset, episode starts
         exactly on the reference)."""
@@ -133,7 +133,8 @@ class TrackingSim:
         if terrain_flat_split:
             if eval_mode or not terrain.enabled or motion.clip_has_terrain is None:
                 raise ValueError("--terrain_flat_split requires training with loaded explicit terrain")
-            self.reset_pools = TerrainFlatPools(motion.clip_has_terrain[motion.bin_clip], self.N)
+            bin_soma = motion.clip_soma[motion.bin_clip] if soma_envs else None
+            self.reset_pools = TerrainFlatPools(motion.clip_has_terrain[motion.bin_clip], self.N, bin_soma, soma_envs)
         self.default_q = self.robot.data.default_joint_pos[0].clone()
         self.alpha = torch.tensor(robot.action_scale_list(), device=dev)
 

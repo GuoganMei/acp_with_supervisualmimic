@@ -66,6 +66,17 @@ class SplitSamplingTests(unittest.TestCase):
                 self.assertTrue((frames >= sim.motion.bin_start[bins]).all())
                 self.assertTrue((frames < sim.motion.clip_end[bins]).all())
 
+    def test_soma_environment_counts(self):
+        for n in (2048, 1024, 614, 1434):
+            sim = self.make_sim()
+            terrain_mask = torch.arange(6) >= 2
+            soma = torch.arange(6) < (2 if n == 2048 else 1)
+            sim.reset_pools = TerrainFlatPools(terrain_mask, 4096, soma, n)
+            for ids in (torch.randperm(4096), torch.tensor([4095, n, 0, n-1, 2048])):
+                _, bins = sim.sample_frames(len(ids), env_ids=ids)
+                torch.testing.assert_close(soma[bins], ids < n)
+                torch.testing.assert_close(terrain_mask[bins], ids >= 2048)
+
     def test_masked_sampling_gate(self):
         sim = self.make_sim()
         ids = sim.all_env_ids

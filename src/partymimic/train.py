@@ -54,12 +54,12 @@ parser.add_argument("--wrist_std_mult", type=float, default=0.5,
 parser.add_argument("--wrist_payload", type=float, default=2.0,
                     help="hidden payload randomization: up to this many kg at each wrist, once per env (0 = off)")
 parser.add_argument("--payload_p0", type=float, default=0.25, help="--wrist_payload: share of envs without payload")
-parser.add_argument("--motor_dr", action="store_true",
-                    help="T3 SuperMimic MotorDR: per-episode upper/lower PD scales and startup armature scales")
+parser.add_argument("--motor_dr", action=ON, default=None,
+                    help="per-episode PD and startup armature randomization (default: on for t3_27dof)")
 parser.add_argument("--push_interval", type=float, nargs=2, default=None, metavar=("MIN", "MAX"),
                     help="seconds between world-frame root velocity kicks (off by default)")
-parser.add_argument("--push_velocity", type=float, nargs=6, default=(0.5, 0.5, 0.0, 0.0, 0.0, 0.0),
-                    help="push half-ranges: vx vy vz wx wy wz (m/s and rad/s)")
+parser.add_argument("--push_velocity", type=float, nargs=6, default=None,
+                    help="push half-ranges: vx vy vz wx wy wz (m/s and rad/s; six axes for T3, XY for other robots)")
 parser.add_argument("--kp_skip", action=ON, default=None,
                     help="sparse5 (default on): reference-action skip on an estimated reference, a = kp2q(goal) / alpha + dec(...), "
                          "kp2q an MLP from the goal to q_ref(f+1) - q0 fit to the motion library before training, frozen")
@@ -71,9 +71,9 @@ parser.add_argument("--kp_aux", type=float, default=None,
 parser.add_argument("--gamma", type=float, default=0.99)
 parser.add_argument("--lam", type=float, default=0.95)
 parser.add_argument("--action_noise", type=float, default=0.0)
-parser.add_argument("--act_lag", type=str, default="1,4",
+parser.add_argument("--act_lag", type=str, default=None,
                     help="min,max command lag in physics substeps (5 ms), drawn per control step and env in training "
-                         "(0,0 = off); without it the policy amplifies the latency of a topic-based deployment stack")
+                         "(default: 0,2 for T3, 1,4 for other robots; 0,0 = off)")
 parser.add_argument("--amp", type=str, default="bf16", choices=["none", "bf16"], help="autocast dtype for MLP matmuls")
 # ---- reward and resets ----
 parser.add_argument("--std_scale", type=float, default=0.35,
@@ -199,7 +199,16 @@ parser.add_argument("--terrain_soft", type=float, default=0.0,
 parser.add_argument("--terrain_flat_split", action="store_true",
                     help="pin half the environments to flat clips and half to terrain clips; reset components are "
                          "normalized within each pool; replay minibatches remain uniformly sampled")
+parser.add_argument("--soma_dir", help="SOMA NPZ directory used as a separate flat pool for T3")
+parser.add_argument("--soma_envs", type=int, default=0, help="number of flat environments reserved for SOMA")
 args = parser.parse_args()
+is_t3 = args.robot == "t3_27dof"
+if args.motor_dr is None:
+    args.motor_dr = is_t3
+if args.push_velocity is None:
+    args.push_velocity = (0.5, 0.5, 0.2, 0.52, 0.52, 0.78) if is_t3 else (0.5, 0.5, 0.0, 0.0, 0.0, 0.0)
+if args.act_lag is None:
+    args.act_lag = "0,2" if is_t3 else "1,4"
 if args.terrain_flat_split:
     if not args.terrain or args.num_envs < 2 or args.num_envs % 2:
         parser.error("--terrain_flat_split requires --terrain and a positive even --num_envs")
@@ -207,6 +216,9 @@ if args.terrain_flat_split:
         parser.error("--terrain_flat_split currently requires --reset_alloc none --start_alloc none")
     if not os.path.isfile(os.path.join(args.motion_dir or REPO, "terrain.json")):
         parser.error("--terrain_flat_split requires --motion_dir with an existing explicit terrain.json")
+if args.soma_dir or args.soma_envs:
+    if not (is_t3 and args.terrain_flat_split and args.soma_dir and 0 < args.soma_envs <= args.num_envs // 2):
+        parser.error("SOMA requires T3, --terrain_flat_split, --soma_dir and 0 < --soma_envs <= num_envs/2")
 if args.kp_skip is None:
     args.kp_skip = args.interface == "sparse5"
 if args.kp_aux is None:
@@ -266,14 +278,29 @@ if args.terrain and not os.path.exists(os.path.join(args.motion_dir or robot.mot
     from partymimic.terrain_infer import build as build_terrain
 
     print("terrain_infer:", json.dumps(build_terrain(args.motion_dir or robot.motion_dir, args.robot)), flush=True)
-motion = MotionLib.from_dir(args.motion_dir or robot.motion_dir, robot, kin, dev)
+if args.soma_dir:
+    from pathlib import Path
+
+    boxes = json.loads(Path(args.motion_dir, "terrain.json").read_text())
+    mixed = sorted(Path(args.motion_dir).glob(robot.motion_glob))
+    soma = sorted(Path(args.soma_dir).glob(robot.motion_glob))
+    if not soma or {p.stem for p in mixed} != set(boxes) or any(p.stem in boxes for p in soma):
+        raise ValueError("Empty SOMA library, incomplete terrain metadata or duplicate source names")
+    if args.soma_envs == args.num_envs // 2:
+        mixed = [p for p in mixed if boxes[p.stem]]
+    motion = MotionLib([str(p) for p in mixed + soma], kin, dev, robot.load_motion)
+    motion.clip_soma = torch.arange(len(motion.names), device=dev) >= len(mixed)
+else:
+    motion = MotionLib.from_dir(args.motion_dir or robot.motion_dir, robot, kin, dev)
 motion.set_interface(args.interface, robot.tracked_bodies, args.obs_err)
 if args.terrain:
     print(f"terrain: {motion.set_terrain(args.motion_dir or robot.motion_dir)} of {len(motion.names)} clips", flush=True)
     if args.terrain_flat_split:
         with open(os.path.join(args.motion_dir, "terrain.json")) as stream:
             explicit_names = json.load(stream)
-        if not set(motion.names).issubset(explicit_names):
+        # SOMA clips have no terrain by definition. Only the mixed source supplies boxes.
+        required = motion.names[:len(mixed)] if args.soma_dir else motion.names
+        if not set(required).issubset(explicit_names):
             raise ValueError("--terrain_flat_split requires an explicit terrain entry for every loaded clip")
 layout = XiLayout(robot, dev)
 normalize_xi = layout.normalize
@@ -900,10 +927,16 @@ sim_cfg = make_sim(robot)
 mdp.reward, mdp.termination, mdp.obs = torch.compile(mdp.reward), torch.compile(mdp.termination), torch.compile(mdp.obs)
 motion.goal = torch.compile(motion.goal)
 env = TrackingSim(sim_cfg, args.num_envs, robot, motion, mdp, dev, gamma=args.gamma, fail_reset=args.fail_reset,
-                  div_k=args.div_k, div_tau=args.div_tau, terrain_flat_split=args.terrain_flat_split)
+                  div_k=args.div_k, div_tau=args.div_tau, terrain_flat_split=args.terrain_flat_split, soma_envs=args.soma_envs)
 if args.terrain_flat_split:
     print(f"terrain_flat_split: {args.num_envs // 2} flat + {args.num_envs // 2} terrain environments; "
           f"{int((~motion.clip_has_terrain).sum())} flat + {int(motion.clip_has_terrain.sum())} terrain clips", flush=True)
+if args.soma_dir:
+    clips = motion.clip_id[env.f]
+    counts = [int(mask[clips].sum()) for mask in
+              (~(motion.clip_soma | motion.clip_has_terrain), motion.clip_soma, motion.clip_has_terrain)]
+    print("Initial environments (MM, SOMA, terrain)", counts, flush=True)
+    assert counts == [args.num_envs // 2 - args.soma_envs, args.soma_envs, args.num_envs // 2]
 env.set_act_lag(*ACT_LAG)
 dr_report = {"motor_dr": args.motor_dr, "push_interval_s": args.push_interval,
              "push_velocity": args.push_velocity if env.push_enabled else None, "xi_dim": layout.dim}

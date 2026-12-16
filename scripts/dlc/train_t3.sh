@@ -78,6 +78,16 @@ if "--terrain" in sys.argv[1:]:
                    for row in index["clips"]), "Error motion in terrain dataset"
     terrain_info = dict(terrain=True, terrain_sha256=terrain_sha256,
                         terrain_clips=sum(bool(row) for row in boxes.values()))
+if "--soma_dir" in sys.argv:
+    soma = Path(sys.argv[sys.argv.index("--soma_dir") + 1])
+    raw = (soma.parent / "index.json").read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    assert digest == os.environ["SOMA_INDEX_SHA256"], "SOMA manifest changed"
+    si = json.loads(raw)
+    assert si["complete"] and all(si[k] == index[k] for k in ("robot", "joint_names", "fps", "quaternion_order"))
+    files = {str(p.relative_to(soma.parent)) for p in soma.glob("*.npz")}
+    assert len(files) == si["num_clips"] > 0 and files == {row["file"] for row in si["clips"]}
+    terrain_info.update(soma_dir=str(soma), soma_clips=len(files), soma_sha256=digest)
 with np.load(clips[0], allow_pickle=False) as clip:
     assert clip["joint_names"].tolist() == list(robot.joint_names)
     assert float(clip["fps"].item()) == 50.0

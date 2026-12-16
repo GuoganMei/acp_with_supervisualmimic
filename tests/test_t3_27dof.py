@@ -89,6 +89,12 @@ class T3Tests(unittest.TestCase):
         self.assertEqual(tuple(scene["robot"].joint_names), robot.joint_names)
         self.assertEqual(model.nu, 27)
         self.assertNotIn("robot/floor", [model.geom(i).name for i in range(model.ngeom)])
+        armature_groups = {
+            0.038: ("hip_pitch", "hip_roll"),
+            0.021: ("hip_yaw", "knee", "waist_yaw"),
+            0.014: ("ankle_pitch", "ankle_roll"),
+            0.007: ("shoulder", "elbow", "wrist"),
+        }
         for name in robot.joint_names:
             j = model.joint("robot/" + name).id
             a = next(i for i in range(model.nu) if model.actuator_trnid[i, 0] == j)
@@ -96,7 +102,8 @@ class T3Tests(unittest.TestCase):
             self.assertAlmostEqual(model.actuator_gainprm[a, 0], CONTROL["joint_stiffness"][index])
             self.assertAlmostEqual(model.actuator_biasprm[a, 2], -CONTROL["joint_damping"][index])
             np.testing.assert_allclose(model.jnt_actfrcrange[j], [-CONTROL["joint_effort"][index], CONTROL["joint_effort"][index]])
-            self.assertAlmostEqual(model.dof_armature[model.jnt_dofadr[j]], 0.01)
+            expected_armature, = (value for value, group in armature_groups.items() if any(key in name for key in group))
+            self.assertAlmostEqual(model.dof_armature[model.jnt_dofadr[j]], expected_armature)
 
     def test_motion_interfaces_and_dynamics_gradients(self):
         robot = get_robot("t3_27dof")

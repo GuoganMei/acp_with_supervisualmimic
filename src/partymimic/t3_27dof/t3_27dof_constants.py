@@ -32,6 +32,22 @@ TRACKED_BODIES = (
 )
 FOOT_GEOMS = r"^(left|right)_foot[2-8]_collision$"
 DEFAULT_JOINT_POS = {n: CONTROL["default_joint_pos"][BY_NAME[n]] for n in JOINT_NAMES}
+ARMATURE_BY_JOINT_TYPE = {
+    "hip_pitch": 0.038,
+    "hip_roll": 0.038,
+    "hip_yaw": 0.021,
+    "knee": 0.021,
+    "waist_yaw": 0.021,
+    "ankle_pitch": 0.014,
+    "ankle_roll": 0.014,
+    "shoulder_pitch": 0.007,
+    "shoulder_roll": 0.007,
+    "shoulder_yaw": 0.007,
+    "elbow": 0.007,
+    "wrist_pitch": 0.007,
+    "wrist_roll": 0.007,
+    "wrist_yaw": 0.007,
+}
 
 
 def get_spec() -> mujoco.MjSpec:
@@ -59,6 +75,7 @@ def get_robot_cfg() -> EntityCfg:
         BuiltinPositionActuatorCfg(
             target_names_expr=(n,), stiffness=CONTROL["joint_stiffness"][BY_NAME[n]],
             damping=CONTROL["joint_damping"][BY_NAME[n]], effort_limit=CONTROL["joint_effort"][BY_NAME[n]],
+            armature=ARMATURE_BY_JOINT_TYPE[n.removeprefix("left_").removeprefix("right_").removesuffix("_joint")],
         ) for n in JOINT_NAMES
     )
     return EntityCfg(

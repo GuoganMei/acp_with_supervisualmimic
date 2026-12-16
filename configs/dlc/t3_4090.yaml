@@ -7,8 +7,7 @@ podCount: 1
 command: |
   set -eu
   export RUN_DIR=__REMOTE_ROOT__/jobs/__RUN_ID__
-  export UV_BIN=__REMOTE_ROOT__/runtime/uv
-  bash "$RUN_DIR/source/scripts/dlc/train_t3.sh"
+  bash "$RUN_DIR/train.sh"
 imageName: wham-sonic:wham-sonic
 specName: NVIDIA-RTX4090
 gpuCount: 1

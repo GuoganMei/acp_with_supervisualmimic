@@ -9,30 +9,26 @@
 | 项目 | 默认值 |
 |---|---|
 | 机器人 | T3，命令行名称 `t3_27dof`，27 个关节 |
-| 动作目录 | `/mnt/data/mgg/project_2026/partymimic_data/T3_27/soma_0.6_npz_v1/clips` |
-| 数据内容 | 已转换的 SOMA 0.6：29,145 个 NPZ，50 Hz，约 61.87 小时 |
+| 实验基线 | DLC 44321，MM 平地 1024 + SOMA 0.6 平地 1024 + 楼梯 2048 |
+| 动作目录 | 根目录 `train.sh` 中的 `MOTION_DIR` 和 `SOMA_DIR`，均为远程 T3 NPZ |
 | 训练资源 | 集群1 / RTX4090-Group1，1 节点、1 张 RTX4090 |
-| 训练参数 | seed 0，4096 environments，12000 iterations，joint 输入，MLP reference encoder |
+| 训练参数 | seed 0，4096 environments，320000 iterations，joint 输入，MLP reference encoder |
 | 内存选项 | `PM_LAZY_FK=1`，按需计算参考身体状态 |
 | 远程代码仓及工作根目录 | `/mnt/data/make/partymimic` |
 | 模型资源 | 代码快照中的 `assets/t3_27dof/` |
-| 启动脚本 / YAML | `scripts/dlc/train_t3.sh` / `configs/dlc/t3_4090.yaml` |
+| 启动脚本 / YAML | `train.sh` / `configs/dlc/t3_4090.yaml` |
 
 训练直接读取这些 NPZ。每个文件保存关节角与 pelvis 位姿，PartyMimic 在加载时计算速度和其余身体的 FK。数据的来源和字段见 [T3 适配说明](t3_27dof.md)。已有数据可反复训练，启动流程不重新转换、不重新重定向，也不下载动作到本地。
 
-使用 [MM + 楼梯混合数据](t3_mm_stairs.md) 时，在本次 YAML 导出对应的 `MOTION_DIR`，并添加
-`--terrain --terrain_flat_split --interface joint`，可将 4096 环境固定分为平地、地形各 2048 个。
-该开关需要已有且覆盖全部动作的显式 `terrain.json`、两组均非空及偶数环境；不会对共享数据推断地形。
-组内继续使用多样性、回报和失败采样。训练日志的 `flat_env_share` 应持续为 0.5；
-`pi_flat_share` 是最近一次策略更新过滤片尾后的实际平地起点比例，不保证每个 minibatch 严格各半。
+每次新实验复制仓库根目录的 [train.sh](../train.sh) 到本次任务目录，按需求修改副本。DLC 直接执行该副本，副本调用代码快照内的 `scripts/dlc/train_t3.sh` 安装依赖、预检并训练。资源配置保留在 YAML。不要修改已提交任务的脚本和代码快照。
 
-上述训练参数是首次 T3 全量训练的起点，T3 的显存峰值、耗时和效果仍需通过实际训练确认。README 中 G1/RP1 的时间和显存结果不能作为 T3 的实测结果。
+默认使用 [MM + 楼梯混合数据](t3_mm_stairs.md) 和独立 SOMA 平地池。修改 `SOMA_ENVS` 可调整平地配比，设为 0 时只使用 MM 和楼梯。若明确要求旧版纯 SOMA 训练，在副本中将 `MOTION_DIR` 和对应校验值切到 SOMA，整个采样配置段改为 `NUM_ENVS=4096; sampling=()`，删除启动段的分组统计行，并按需求设置迭代数。纯 SOMA 不开地形。
 
 ## 给 agent 的任务示例
 
 之后可以直接在本地对 agent 说：
 
-> 按 docs/dlc_training.md 在 DLC 启动默认 T3 训练。使用现有 SOMA NPZ 数据集，单张 4090、seed 0、12000 iterations。同步当前工作区代码，完成 dry-run 后提交，并检查是否真正进入训练；返回任务链接、远程日志目录和实际参数。
+> 按 docs/dlc_training.md 在 DLC 启动默认 T3 训练。使用 44321 的混合数据配比，单张 4090、seed 0、320000 iterations。同步当前工作区代码，完成 dry-run 后提交，并检查是否真正进入训练；返回任务链接、远程日志目录和实际参数。
 
 这类明确的启动请求包含同步、查询资源、dry-run 和正式提交。若只要求准备文档、配置或 dry-run，就停在对应步骤。已有默认值无需重复询问；遇到登录失效、挂载不匹配或用户指定参数冲突时，再沟通缺少的信息。
 
@@ -46,7 +42,7 @@ export PROJECT_DIR=/home/tars/wbc/partymimic
 export DLC_TOOL_DIR=/home/tars/wbc/tars_bfm/auto_dlc_train
 export REMOTE_HOST=dsw_4090_7
 export REMOTE_ROOT=/mnt/data/make/partymimic
-export RUN_ID="$(date +%Y%m%d_%H%M%S)_partymimic_t3_4090_1gpu_soma06_s0"
+export RUN_ID="$(date +%Y%m%d_%H%M%S)_pm_t3_4090_mm50h25_soma06x25_stairs50_joint_320k_heftarm_push6_s0"
 export JOB_LOCAL="$PROJECT_DIR/tmp/dlc/$RUN_ID"
 export REMOTE_RUN="$REMOTE_ROOT/jobs/$RUN_ID"
 mkdir -p "$JOB_LOCAL"
@@ -67,10 +63,11 @@ dlc --list-resources | tee "$JOB_LOCAL/resources.json"
 
 ## 2. 生成本次 YAML 与代码快照
 
-先生成独立 YAML，可以在打包和同步前修改本次参数：
+先复制训练脚本并生成资源 YAML。在上传前按本次需求修改副本。
 
 ```bash
 cd "$PROJECT_DIR"
+cp train.sh "$JOB_LOCAL/train.sh"
 python3 - <<'PY'
 import os
 from pathlib import Path
@@ -85,7 +82,7 @@ PY
 cat "$JOB_LOCAL/job.yaml"
 ```
 
-需要覆盖参数时，在 **本次 `job.yaml`** 的 `bash .../train_t3.sh` 命令末尾追加，例如 `--iterations 20000 --num_envs 2048 --seed 1`。argparse 使用最后出现的值，实际完整参数保存为 `train/args.json`。实验命名同时标明 seed、卡数和主要改动。
+修改后执行 `bash "$JOB_LOCAL/train.sh" --dry-run` 检查分组和参数。此命令仅预览，不访问平台。任务名应标明 seed、卡数和主要改动。所有训练参数写在该副本中，完整解析结果见远程 `train/args.json`。
 
 按目录白名单打包工作区，包含尚未提交的 T3 改动和模型，排除本地环境、数据、日志和凭证：
 
@@ -120,7 +117,7 @@ ssh "$REMOTE_HOST" \
 
 这里同步的是代码和模型。远程数据保持原位。DSW 上可见数据不代表 DLC 一定挂载成功；DLC 容器仍会执行自己的预检。
 
-YAML 将参考仓库的 `RL-Group-Elvis-Li-shanghai-cpfs-taplab` 挂到 `/mnt/data/`，`readOnly: false` 用于写入代码目录、日志和权重。必须确认该挂载同时包含代码所在的 `make/partymimic` 和数据所在的 `mgg/project_2026/partymimic_data`。训练只读 `partymimic_data`，默认不开启 `--terrain`：当前 terrain 推断可能移动未通过检查的片段，不能直接对这份复用数据运行。
+YAML 将参考仓库的 `RL-Group-Elvis-Li-shanghai-cpfs-taplab` 挂到 `/mnt/data/`，`readOnly: false` 用于写入代码目录、日志和权重。必须确认该挂载同时包含代码所在的 `make/partymimic` 和数据所在的 `mgg/project_2026/partymimic_data`。训练只读 `partymimic_data`，混合库开启地形时必须有完整的显式 `terrain.json`，禁止对共享数据推断地形。
 
 ## 4. Dry-run，然后提交
 
@@ -187,6 +184,7 @@ ssh "$REMOTE_HOST" "ls -lh '$REMOTE_RUN/train/'"
 
 ```text
 $REMOTE_ROOT/jobs/$RUN_ID/
+  train.sh                             # 本次实际启动脚本
   job.yaml, dry_run.json, submit.json    # 配置、解析及提交结果
   source.tar.gz, source.tar.gz.sha256    # 运行代码快照及校验值
   git_head.txt, git_status.txt
@@ -201,7 +199,7 @@ $REMOTE_ROOT/jobs/$RUN_ID/
 
 ## 6. 续训、双卡和显存调整
 
-**续训。** 使用新的 `RUN_ID` 和输出目录，在新任务 YAML 的启动命令末尾追加 `--resume /旧任务绝对路径/train/last.pt --iterations 24000`。`iterations` 是累计目标，需要大于 checkpoint 中已完成的 iteration；机器人、网络结构、接口及其他参数应与原任务一致。
+**续训。** 使用新的 `RUN_ID` 和输出目录，在新任务 `train.sh` 的 training 数组内设置 `--resume /旧任务绝对路径/train/last.pt --iterations 640000`。`iterations` 是累计目标，需要大于 checkpoint 中已完成的 iteration；机器人、网络结构、接口及其他参数应与原任务一致。
 
 当前只有正常结束或 `--max_hours` 到期才保存完整的 `last.pt`；中间的 `ckpt_*.pt` 通常只有策略，不能用于恢复训练。平台强杀、OOM 或取消不保证留下可续训的状态。需要分段保留完整状态时，将每段设为明确的 iteration 目标，正常结束后再提交下一段。`--init` 是重新开始优化的微调入口，也要求包含 world model、critic 的完整 checkpoint，不与 `--resume` 同用。
 
@@ -216,9 +214,9 @@ ssh "$REMOTE_HOST" \
 
 续训仍会重新填充 replay buffer、初始化仿真状态及随机流，并非逐步完全复现中断点；使用 `--max_hours` 时预算包含 checkpoint 中已经累计的训练时间。
 
-**双卡。** 保持 `podCount: 1`，将 `gpuCount` 改成 2，并给启动脚本追加 `--pipeline`。一个 Python 进程使用两张卡：cuda:0 负责采集和 world model，cuda:1 负责 policy 和 critic。当前入口没有 torchrun/DDP 多机训练支持；单纯增加卡数不会自动加速。
+**双卡。** 保持 `podCount: 1`，将 `gpuCount` 改成 2，并在副本的 training 数组内添加 `--pipeline`。一个 Python 进程使用两张卡：cuda:0 负责采集和 world model，cuda:1 负责 policy 和 critic。当前入口没有 torchrun/DDP 多机训练支持；单纯增加卡数不会自动加速。
 
-**显存不足。** 保留 `PM_LAZY_FK=1`，在新实验中尝试 `--num_envs 2048` 或 `1024`；必要时再减少 `--buffer_steps`、`--pi_batch`、`--wm_batch`，记录实际改动。全量参考数据本身也占显存，降低环境数不保证解决所有 OOM。首次联调可以把少量 NPZ 复制到远程独立测试目录，再用自定义 command 直接运行训练入口；正式入口会检查完整清单，不直接使用随意删减的片段目录。保持全量数据目录完整。
+**显存不足。** 保留 `PM_LAZY_FK=1`，在副本中按比例缩小 `NUM_ENVS` 和 `SOMA_ENVS`；必要时再减少 `--buffer_steps`、`--pi_batch`、`--wm_batch`，记录实际改动。全量参考数据本身也占显存，降低环境数不保证解决所有 OOM。首次联调可以把少量 NPZ 复制到远程独立测试目录，再用自定义 command 直接运行训练入口；正式入口会检查完整清单，不直接使用随意删减的片段目录。保持全量数据目录完整。
 
 ## 本文维护范围
 

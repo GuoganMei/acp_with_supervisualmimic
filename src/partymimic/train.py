@@ -12,6 +12,15 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 import time
 
+def startup_report(phase):
+    if "PM_JOB_START" not in os.environ:
+        return
+    from torch._dynamo.utils import counters
+    stats = {f"{group}.{k}": v for group in ("inductor", "aot_autograd")
+             for k, v in counters[group].items() if "cache" in k}
+    print(f"startup {phase} after {time.time()-float(os.environ['PM_JOB_START']):.1f}s {stats}", flush=True)
+
+
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ON = argparse.BooleanOptionalAction
 
@@ -284,6 +293,7 @@ if args.terrain and not os.path.exists(os.path.join(args.motion_dir or robot.mot
     from partymimic.terrain_infer import build as build_terrain
 
     print("terrain_infer:", json.dumps(build_terrain(args.motion_dir or robot.motion_dir, args.robot)), flush=True)
+startup_report("loading motion")
 if args.soma_dir:
     from pathlib import Path
 
@@ -1305,6 +1315,7 @@ else:
 
 
 stats = {"r": [], "ep_len": [], "ep_ret": [], "term": [], "done": []}
+startup_report("replay warmup")
 collect(args.warmup_steps, stats)  # the replay buffer is not checkpointed, so a resumed run refills it too
 if args.pipeline:
     PIPE.sync_actor(args.warmup_steps)
@@ -1419,6 +1430,8 @@ for it in range(start_it, args.iterations):
             print(f"profile it {it + 1}: collect {1000 * PROF_T['collect'] / k:.1f} ms, world model "
                   f"{1000 * PROF_T['wm'] / k:.1f} ms, policy {1000 * PROF_T['pi'] / k:.1f} ms per iteration", flush=True)
             PROF_T.update(collect=0.0, wm=0.0, pi=0.0, n=0)
+    if it in (start_it, start_it + 49):
+        startup_report(f"iteration {it + 1}")
     if (it + 1) % args.log_every == 0:
         mean = lambda x: float(sum(float(v) for v in x) / max(len(x), 1))  # noqa: E731
         mean_nn = lambda x: mean([v for v in (float(v) for v in x) if v == v])  # noqa: E731  (NaN = no episode end)

@@ -167,7 +167,7 @@ CLI 有些业务失败会返回 `status: error` 而进程仍以 0 退出，因�
 `scripts/dlc/train_t3.sh` 自动完成：
 
 1. 在任务目录创建启动标记和 `stdout.log`，阻止同一输出目录被再次启动覆盖。
-2. 使用快照的 `uv.lock`，执行 `uv sync --locked --python 3.13`，创建本任务的 `venv/`。uv 下载缓存和 Python 安装目录在 `runtime/` 下复用。
+2. 共享环境按锁文件、项目配置、架构、uv 版本和 Python 版本分组。首次加锁执行 `uv sync --locked --no-install-project --python 3.13`，就绪后复用。训练代码由本次快照的 `src/` 提供。默认缓存根目录为 `$(dirname "$UV_BIN")/partymimic`。按 GPU 和软件版本复用 Warp、CUDA、FX 和 AOT 缓存，并在容器临时目录隔离并发编译。单目录 MM 库在清单校验通过后还可复用 lazy FK 动作张量，设置 `PM_MOTION_CACHE=""` 可禁用动作缓存。独立 SOMA 双目录模式直接加载 NPZ。
 3. 检查数据清单完整性、片段数量和文件集合、关节顺序及一个 NPZ 的字段；检查 T3 模型加载、CUDA 张量操作及 BF16 支持，写入 `preflight.json`。
 4. 启动 `python -u -m partymimic.train`，将所有输出写到持久化任务目录；正常退出或普通报错时记录 `exit_code`。
 
@@ -195,7 +195,7 @@ $REMOTE_ROOT/jobs/$RUN_ID/
   source.tar.gz, source.tar.gz.sha256    # 运行代码快照及校验值
   git_head.txt, git_status.txt
   source/                              # 解压后的代码和 T3 模型
-  venv/, cache/                        # 本任务环境及编译缓存
+  uv.lock.sha256                       # 共享环境对应的锁文件校验值
   stdout.log, preflight.json, exit_code
   train/
     args.json, train_log.csv

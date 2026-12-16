@@ -236,6 +236,11 @@ class MotionLib:
         files = sorted(glob.glob(os.path.join(path, robot.motion_glob)))
         if not files:  # humanoid_s0 motion library: npz clips of world body states, pelvis first
             return MotionLib(sorted(glob.glob(os.path.join(path, "*.npz"))), kin, device, load_npz, motion_format)
+        cache = os.environ.get("PM_MOTION_CACHE")
+        if (cache and robot.load_motion is load_npz and os.environ.get("PM_LAZY_FK") == "1"
+                and os.environ.get("MOTION_INDEX_SHA256") and motion_format == "motion_matching"):
+            from .motion_cache import cached_library
+            return cached_library(MotionLib, files, kin, device, load_npz, motion_format, cache)
         return MotionLib(files, kin, device, robot.load_motion, motion_format)
 
     def set_ref_contact(self, feet: list[int], margin: float = 0.015, vmax: float = 0.5, q: float = 0.05) -> None:

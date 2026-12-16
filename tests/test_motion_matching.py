@@ -1,5 +1,9 @@
 """Issued forecasts, actual reference states, mixed clips and end-of-clip semantics."""
 from pathlib import Path
+import hashlib
+import json
+import os
+from unittest.mock import patch
 import tempfile
 import unittest
 
@@ -43,6 +47,33 @@ class MotionMatchingTests(unittest.TestCase):
 
     def lib(self, mode="motion_matching"):
         return MotionLib.from_dir(str(self.root), self.robot, self.kin, "cpu", mode)
+
+    def test_published_cache_reuses_exact_mixed_library(self):
+        self.root = self.root/"clips"
+        self.root.mkdir()
+        self.save()
+        np.savez(self.root/"b.npz", **self.base)
+        raw = json.dumps({"clips": [{"file": "clips/b.npz"}, {"file": "clips/a.npz"}]}).encode()
+        (self.root.parent/"index.json").write_bytes(raw)
+        frames = torch.arange(28)
+        with patch.dict(os.environ, PM_LAZY_FK="1", PM_MOTION_CACHE=""):
+            ref = self.lib()
+            os.environ.update(PM_MOTION_CACHE=str(self.root.parent/"cache"),
+                              MOTION_INDEX_SHA256=hashlib.sha256(raw).hexdigest())
+            self.lib()
+            with patch("partymimic.motion._index_windows", side_effect=AssertionError):
+                hit = self.lib()
+            self.assertEqual(hit.names, ref.names)
+            self.assertIs(hit.kin, self.kin)
+            for k, v in vars(ref).items():
+                if isinstance(v, torch.Tensor):
+                    torch.testing.assert_close(getattr(hit, k), v, rtol=0, atol=0)
+            torch.testing.assert_close(hit.goal(frames, 10), ref.goal(frames, 10), rtol=0, atol=0)
+            for actual, expected in zip(hit.ref_state(frames), ref.ref_state(frames)):
+                torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+            os.environ["MOTION_INDEX_SHA256"] = "invalid"
+            with self.assertRaisesRegex(ValueError, "manifest changed"):
+                self.lib()
 
     def test_independent_windows_and_reference_state(self):
         mm, ordinary = self.lib(), self.lib("ordinary")

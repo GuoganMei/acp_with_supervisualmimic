@@ -77,6 +77,13 @@ def axis_angle_to_mat(axis: torch.Tensor, angle: torch.Tensor) -> torch.Tensor:
     ).reshape(angle.shape + (3, 3))  # fmt: skip
 
 
+def rpy_to_mat(rpy: torch.Tensor) -> torch.Tensor:
+    """Roll, pitch and yaw in radians, composed as Rz @ Ry @ Rx."""
+    x, y, z = torch.eye(3, dtype=rpy.dtype, device=rpy.device).unbind()
+    roll, pitch, yaw = rpy.unbind(-1)
+    return axis_angle_to_mat(z, yaw) @ axis_angle_to_mat(y, pitch) @ axis_angle_to_mat(x, roll)
+
+
 def so3_exp(v: torch.Tensor) -> torch.Tensor:
     """Rotation vector (..., 3) -> matrix, smooth at zero."""
     theta2 = (v * v).sum(-1, keepdim=True)

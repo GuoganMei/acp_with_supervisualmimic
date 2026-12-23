@@ -22,6 +22,8 @@
 
 每次新实验复制仓库根目录的 [train.sh](../train.sh) 到本次任务目录，按需求修改副本。DLC 直接执行该副本，副本调用代码快照内的 `scripts/dlc/train_t3.sh` 安装依赖、预检并训练。资源配置保留在 YAML。不要修改已提交任务的脚本和代码快照。
 
+**ACP 实验**沿用这里的单卡提交步骤。新的一阶段速度训练复制 [L 五类地形脚本](../configs/dlc/t3_acp_stage1.sh)，XY 版本和 DAgger 对照见 [Goal XY 训练](t3_acp_goal_xy.md)。二阶段默认使用 [D 组脚本](../configs/dlc/t3_acp_stage2.sh)，见 [D 组配置](../configs/acp/stage2_D.json)。第三阶段及历史发版复现使用 [ACP 版本表](../configs/acp/versions.json) 指定的脚本。旧权重对应的地形库与新的一阶段默认库分开固定，见[一阶段](t3_acp_stage1.md)和[后续阶段](t3_acp_post.md)。
+
 默认使用 [MM + 楼梯混合数据](t3_mm_stairs.md) 和独立 SOMA 平地池。修改 `SOMA_ENVS` 可调整平地配比，设为 0 时只使用 MM 和楼梯。若明确要求旧版纯 SOMA 训练，在副本中将 `MOTION_DIR` 和对应校验值切到 SOMA，整个采样配置段改为 `NUM_ENVS=4096; sampling=()`，删除启动段的分组统计行，并按需求设置迭代数。纯 SOMA 不开地形。
 
 ### 逐帧更新 MM 预测

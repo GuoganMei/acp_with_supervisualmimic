@@ -1,0 +1,46 @@
+{
+  "variant": "teacher",
+  "checkpoint": "ckpt_008000.pt",
+  "iteration": 8000,
+  "sha256": "993e6ce3df2a4ad9dff5c77139161a0fd2646d663fbef227d573a72425f26fa5",
+  "parent_sha256": "41ac59439405a2179d9fb8567af76a2b89eea92efd622a5a1158358400a0bf40",
+  "decoder_delta": 0.05563652515411377,
+  "contact_delta": 0.07742571830749512,
+  "wm_delta": 0.7333590984344482,
+  "critic_delta": 1.8854742050170898,
+  "reference_delta": 0.0,
+  "planner_since": 500,
+  "planner_delta": 0.37545856833457947,
+  "skips": {
+    "wm_skip": 0,
+    "v_skip": 0,
+    "nonfinite": 0,
+    "planner": 0
+  },
+  "sim_steps": 82182144,
+  "eta_obs": 1.0,
+  "eta_rew": 1.0,
+  "accepted": [
+    4188,
+    3870,
+    8807
+  ],
+  "planner_updates": 8190,
+  "physical_contact_reference": [
+    [
+      41091072,
+      0
+    ],
+    [
+      20545536,
+      0
+    ],
+    [
+      20545536,
+      0
+    ]
+  ],
+  "imagined_contact": 16384000,
+  "imagined_ref": 0,
+  "alignment_samples": 524288000
+}

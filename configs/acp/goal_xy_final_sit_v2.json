@@ -1,0 +1,92 @@
+{
+  "run": "20261221_192037_pm_t3_acp_stage12_goal_xy_final_sitv2_4090x1_16k_10k_s0",
+  "dlc_id": 48046,
+  "job_url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261221_192037_pm_t3_acp_stage12_goal_xy_final_sitv2_4090x1_16k_10k_s0&page=1&pageSize=20",
+  "remote_dir": "/mnt/data/make/partymimic/jobs/20261221_192037_pm_t3_acp_stage12_goal_xy_final_sitv2_4090x1_16k_10k_s0",
+  "robot": "t3_27dof",
+  "command": "goal_xy",
+  "frame": "world_m_to_root_yaw",
+  "seed": 0,
+  "num_envs": 4096,
+  "reference_radius_m": 0.3,
+  "autonomous_radius_m": 0.5,
+  "fps": 50,
+  "coverage": {
+    "flat": 600,
+    "box58": 152,
+    "stairs_up": 1203,
+    "sit": 1
+  },
+  "source_indices": [
+    "90bd755da2bc3a75fc1e5682b19dbbbeece1aa3997825004cfaace1a1f229ce4",
+    "2e94ab871e28ded16ebea0c3b5a40bbda61737189977f0adafce151593f10486"
+  ],
+  "index_sha256": "7e3c9a7915435d3ea6fab4a8208d702fefda847b5a80f9b97968c43a4d080cec",
+  "chain": "configs/dlc/t3_acp_goal_xy_chain.sh",
+  "archive_sha256": "f964864b61c89020e21a3a34e75121ced3a4c9d8c1aabf54afe04f396df22547",
+  "stages": {
+    "1": {
+      "script": "configs/dlc/archive/goal_xy_sitv2/t3_acp_stage1_goal_xy_final.sh",
+      "sha256": "2a2f9d8214b74376fc6b2573775c178b42f88ae0f445f33aabcbbfcf122bfaba",
+      "baseline": "L",
+      "iterations": 16000,
+      "submitted_in_chain": true
+    },
+    "2": {
+      "script": "configs/dlc/archive/goal_xy_sitv2/t3_acp_stage2_goal_xy_final.sh",
+      "sha256": "ad8ee3a737e7b181a74659b1cc1531ad02e13dc9051501de917dfb8567fd35d2",
+      "baseline": "D",
+      "iterations": 10000,
+      "submitted_in_chain": true
+    }
+  },
+  "control_dlc_id": 47967,
+  "control_registry": "configs/acp/goal_xy_final_four.json",
+  "acp_terrain_goal": "final",
+  "terrain_goal_source": "root_p[clip_end,:2]",
+  "chain_sha256": "417768074d7dd17852a86d7894325b9468535a93b91ef462fa36d0703a93595d",
+  "target_audit": {
+    "box58": {
+      "frames": 120591,
+      "changed": 112839,
+      "clips": 152,
+      "distance_min_med_max": [
+        3.3640120029449463,
+        5.512514114379883,
+        10.032637596130371
+      ]
+    },
+    "flat": {
+      "frames": 1800000,
+      "changed": 0,
+      "clips": 600
+    },
+    "sit": {
+      "frames": 525,
+      "changed": 372,
+      "goal": [
+        -0.4118841290473938,
+        0.002972605172544718
+      ],
+      "clips": 1,
+      "distance_min_med_max": [
+        4.160614967346191,
+        4.160614967346191,
+        4.160614967346191
+      ]
+    },
+    "stairs_up": {
+      "frames": 559823,
+      "changed": 498427,
+      "clips": 1203,
+      "distance_min_med_max": [
+        4.054530620574951,
+        5.154205799102783,
+        8.055790901184082
+      ]
+    }
+  },
+  "chair_reference": "quick_turn_v2",
+  "chair_sha256": "d5ef1fae05d4ba3d0f7ea1ab0b8384f721225f73ab784cee20c5a16acb9e6440",
+  "total_frames": 2480939
+}

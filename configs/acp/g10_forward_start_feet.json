@@ -1,0 +1,618 @@
+{
+  "zz_h_start_0000": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      49
+    ]
+  },
+  "zz_h_start_0001": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      10
+    ]
+  },
+  "zz_h_start_0002": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      43
+    ]
+  },
+  "zz_h_start_0003": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0004": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      12,
+      56
+    ]
+  },
+  "zz_h_start_0006": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      12,
+      null
+    ]
+  },
+  "zz_h_start_0008": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      33
+    ]
+  },
+  "zz_h_start_0010": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0011": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0012": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      42
+    ]
+  },
+  "zz_h_start_0014": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0015": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      11
+    ]
+  },
+  "zz_h_start_0018": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      39,
+      null
+    ]
+  },
+  "zz_h_start_0019": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      12,
+      54
+    ]
+  },
+  "zz_h_start_0024": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      11
+    ]
+  },
+  "zz_h_start_0026": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      10,
+      56
+    ]
+  },
+  "zz_h_start_0028": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      11
+    ]
+  },
+  "zz_h_start_0029": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      42
+    ]
+  },
+  "zz_h_start_0032": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      21,
+      56
+    ]
+  },
+  "zz_h_start_0033": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      10,
+      41
+    ]
+  },
+  "zz_h_start_0036": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      19,
+      null
+    ]
+  },
+  "zz_h_start_0041": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      11
+    ]
+  },
+  "zz_h_start_0044": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0050": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      37,
+      null
+    ]
+  },
+  "zz_h_start_0057": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      15
+    ]
+  },
+  "zz_h_start_0060": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      32
+    ]
+  },
+  "zz_h_start_0065": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      47
+    ]
+  },
+  "zz_h_start_0067": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      12
+    ]
+  },
+  "zz_h_start_0068": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      43,
+      14
+    ]
+  },
+  "zz_h_start_0069": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      11
+    ]
+  },
+  "zz_h_start_0070": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      44
+    ]
+  },
+  "zz_h_start_0072": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      10,
+      41
+    ]
+  },
+  "zz_h_start_0073": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      46
+    ]
+  },
+  "zz_h_start_0076": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      42,
+      10
+    ]
+  },
+  "zz_h_start_0084": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      14
+    ]
+  },
+  "zz_h_start_0089": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      57,
+      33
+    ]
+  },
+  "zz_h_start_0091": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      39,
+      10
+    ]
+  },
+  "zz_h_start_0093": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      19
+    ]
+  },
+  "zz_h_start_0094": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0097": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0104": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      13,
+      null
+    ]
+  },
+  "zz_h_start_0106": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      46,
+      null
+    ]
+  },
+  "zz_h_start_0112": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0120": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0126": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      42
+    ]
+  },
+  "zz_h_start_0127": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      57,
+      null
+    ]
+  },
+  "zz_h_start_0128": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      41,
+      10
+    ]
+  },
+  "zz_h_start_0130": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      56,
+      null
+    ]
+  },
+  "zz_h_start_0145": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      39,
+      null
+    ]
+  },
+  "zz_h_start_0153": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0157": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      10
+    ]
+  },
+  "zz_h_start_0159": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0160": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      57,
+      33
+    ]
+  },
+  "zz_h_start_0162": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      40,
+      null
+    ]
+  },
+  "zz_h_start_0166": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      57,
+      33
+    ]
+  },
+  "zz_h_start_0168": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0172": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      15
+    ]
+  },
+  "zz_h_start_0173": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0174": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0180": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      47,
+      null
+    ]
+  },
+  "zz_h_start_0183": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      14
+    ]
+  },
+  "zz_h_start_0184": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      47
+    ]
+  },
+  "zz_h_start_0186": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      15
+    ]
+  },
+  "zz_h_start_0187": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      51
+    ]
+  },
+  "zz_h_start_0193": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      10,
+      null
+    ]
+  },
+  "zz_h_start_0199": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      13,
+      null
+    ]
+  },
+  "zz_h_start_0200": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      43
+    ]
+  },
+  "zz_h_start_0201": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      40,
+      null
+    ]
+  },
+  "zz_h_start_0203": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      11
+    ]
+  },
+  "zz_h_start_0209": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      11
+    ]
+  },
+  "zz_h_start_0211": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      55,
+      null
+    ]
+  },
+  "zz_h_start_0212": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      47
+    ]
+  },
+  "zz_h_start_0216": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      11
+    ]
+  },
+  "zz_h_start_0218": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      10
+    ]
+  },
+  "zz_h_start_0219": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0220": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      40
+    ]
+  },
+  "zz_h_start_0222": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      32
+    ]
+  },
+  "zz_h_start_0223": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0228": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      38,
+      12
+    ]
+  },
+  "zz_h_start_0231": {
+    "foot": "ambiguous",
+    "lift_tick_from_goal": [
+      null,
+      null
+    ]
+  },
+  "zz_h_start_0240": {
+    "foot": "left",
+    "lift_tick_from_goal": [
+      17,
+      56
+    ]
+  },
+  "zz_h_start_0241": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      40,
+      12
+    ]
+  },
+  "zz_h_start_0243": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      42
+    ]
+  },
+  "zz_h_start_0244": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      46
+    ]
+  },
+  "zz_h_start_0249": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      12
+    ]
+  },
+  "zz_h_start_0251": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      17
+    ]
+  },
+  "zz_h_start_0253": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      null,
+      40
+    ]
+  },
+  "zz_h_start_0254": {
+    "foot": "right",
+    "lift_tick_from_goal": [
+      38,
+      11
+    ]
+  }
+}

@@ -1,0 +1,2386 @@
+{
+  "job_name": "20261221_041442_pm_t3_acp_stage3_L_goals_ema_4090x1_10k_s0",
+  "dlc_id": 47661,
+  "stage": 3,
+  "start_from": "/mnt/data/make/partymimic/jobs/20261221_003442_pm_t3_acp_stage2_L_planner_cmd_4090x1_10k_s0/train/ckpt_008000.pt",
+  "parent_sha256": "9d9015f99798b7310617d4ebfae43a4afe338d08f57ee61f5462bb81585195aa",
+  "source_sha256": "060bb5276b1d62a18283cb0248c2b9740e7e8e13d4161d505d9fe207a31a0c43",
+  "train_sha256": "c2adc21cb0f9e363e76eaa426c039f251a56a3808c17c9933c8231fc38beafa5",
+  "args_sha256": "809117284372caeba57171c90edad94a923242f08a152b109afcae165bcb8429",
+  "command_weight": 1.0,
+  "exit_code": 0,
+  "iterations": 10000,
+  "sim_steps": 102662144,
+  "planner_steps": 10273,
+  "planners_skipped": 0,
+  "accepted": [
+    13312,
+    3083,
+    25689,
+    2732,
+    683,
+    683,
+    683,
+    683,
+    683,
+    683,
+    683,
+    684,
+    14342,
+    2808,
+    715,
+    709,
+    697,
+    697,
+    708,
+    696,
+    700,
+    845,
+    13496,
+    2732,
+    689,
+    688,
+    689,
+    691,
+    686,
+    702,
+    711,
+    1012,
+    13579
+  ],
+  "skips": {
+    "nonfinite": 0,
+    "wm_skip": 0,
+    "v_skip": 0,
+    "goal_critic": 1136
+  },
+  "by_checkpoint": [
+    {
+      "iteration": 500,
+      "sha256": "ffa627befbccc0ebeb20e20c249cd9fd66a45cb618b38e3f6be7c485386c4749",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 377,
+      "successes": {
+        "free_flat": [
+          0,
+          5
+        ],
+        "free_box": [
+          2,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          7,
+          16
+        ],
+        "paired_box": [
+          8,
+          32
+        ],
+        "paired_stairs": [
+          11,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": false,
+        "free_box": false,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.1567,
+      "flat_end_m": [
+        2.1748,
+        3.722,
+        5.8568,
+        5.9685,
+        5.9765
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 8,
+          "finished": 7,
+          "passed": 6
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        0,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          683,
+          683,
+          683
+        ],
+        [
+          853,
+          624,
+          624
+        ],
+        [
+          692,
+          679,
+          679
+        ]
+      ]
+    },
+    {
+      "iteration": 1000,
+      "sha256": "b2765d3e5a815673cb59f01ccc7c3627cb9266d5514989d8085bb4212c8e5f15",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 898,
+      "successes": {
+        "free_flat": [
+          0,
+          5
+        ],
+        "free_box": [
+          3,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          10,
+          16
+        ],
+        "paired_box": [
+          9,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": false,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.0982,
+      "flat_end_m": [
+        2.9981,
+        4.5216,
+        5.7852,
+        5.9777,
+        5.9818
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        2,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          1366,
+          1366,
+          1366
+        ],
+        [
+          1438,
+          1122,
+          1122
+        ],
+        [
+          1361,
+          1346,
+          1346
+        ]
+      ]
+    },
+    {
+      "iteration": 1500,
+      "sha256": "b098133ee0d0648fda370a2349ddc7390753fa469170a90328814c314462aa82",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 1419,
+      "successes": {
+        "free_flat": [
+          3,
+          5
+        ],
+        "free_box": [
+          5,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          13,
+          16
+        ],
+        "paired_box": [
+          25,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": false,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.0826,
+      "flat_end_m": [
+        2.8196,
+        5.5074,
+        5.9477,
+        6.0191,
+        6.0904
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        2,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          1366,
+          1366,
+          1366
+        ],
+        [
+          1277,
+          1199,
+          1194
+        ],
+        [
+          1358,
+          1346,
+          1346
+        ]
+      ]
+    },
+    {
+      "iteration": 2000,
+      "sha256": "91c233a8f0dd65da80d1df4668995dae4b58fd1d6230559fc87a36cc71ec4f39",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 1940,
+      "successes": {
+        "free_flat": [
+          2,
+          5
+        ],
+        "free_box": [
+          5,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          14,
+          16
+        ],
+        "paired_box": [
+          24,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": false,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.0904,
+      "flat_end_m": [
+        4.261,
+        5.05,
+        5.9732,
+        5.9928,
+        5.9809
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 9,
+          "finished": 9,
+          "passed": 9
+        }
+      },
+      "course": [
+        0,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          683,
+          683,
+          683
+        ],
+        [
+          1019,
+          932,
+          923
+        ],
+        [
+          723,
+          711,
+          711
+        ]
+      ]
+    },
+    {
+      "iteration": 2500,
+      "sha256": "ab6fe371325e750a19bf1e5d779245203f70c15c1c256b01496d042f8e2dbb4a",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 2461,
+      "successes": {
+        "free_flat": [
+          3,
+          5
+        ],
+        "free_box": [
+          5,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          12,
+          16
+        ],
+        "paired_box": [
+          28,
+          32
+        ],
+        "paired_stairs": [
+          11,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": true,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.0937,
+      "flat_end_m": [
+        2.8791,
+        4.2941,
+        5.9961,
+        6.0159,
+        6.0391
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        1,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          1366,
+          1366,
+          1366
+        ],
+        [
+          1248,
+          1205,
+          1196
+        ],
+        [
+          1333,
+          1323,
+          1323
+        ]
+      ]
+    },
+    {
+      "iteration": 3000,
+      "sha256": "5432efc4d84cb8b1373514b577a2130129acab878c9f18a13dcc8fc1721e1813",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 2982,
+      "successes": {
+        "free_flat": [
+          3,
+          5
+        ],
+        "free_box": [
+          4,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          15,
+          16
+        ],
+        "paired_box": [
+          28,
+          32
+        ],
+        "paired_stairs": [
+          13,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": false,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.0817,
+      "flat_end_m": [
+        4.139,
+        4.6181,
+        5.9474,
+        5.9776,
+        6.0514
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        3,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          1366,
+          1366,
+          1366
+        ],
+        [
+          1218,
+          1163,
+          1144
+        ],
+        [
+          1356,
+          1344,
+          1344
+        ]
+      ]
+    },
+    {
+      "iteration": 3500,
+      "sha256": "27c33cb8ed997643a84194408cb68a3bfdb13292ad4260541dc0accd55182a30",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 3502,
+      "successes": {
+        "free_flat": [
+          0,
+          5
+        ],
+        "free_box": [
+          4,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          6,
+          16
+        ],
+        "paired_box": [
+          28,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": false,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.3205,
+      "flat_end_m": [
+        2.7651,
+        3.0194,
+        5.9612,
+        4.7534,
+        5.839
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        1,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          683,
+          683,
+          683
+        ],
+        [
+          1061,
+          1021,
+          1014
+        ],
+        [
+          768,
+          737,
+          737
+        ]
+      ]
+    },
+    {
+      "iteration": 4000,
+      "sha256": "35497155820521ce57e0313fcb51f0d205e9ae344bdbe7fda7142cb657f4b418",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 4023,
+      "successes": {
+        "free_flat": [
+          4,
+          5
+        ],
+        "free_box": [
+          5,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          12,
+          16
+        ],
+        "paired_box": [
+          28,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": true,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.1824,
+      "flat_end_m": [
+        4.3554,
+        4.4378,
+        5.878,
+        6.0042,
+        6.0189
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        1,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          1366,
+          1366,
+          1366
+        ],
+        [
+          1252,
+          1187,
+          1180
+        ],
+        [
+          1304,
+          1266,
+          1266
+        ]
+      ]
+    },
+    {
+      "iteration": 4500,
+      "sha256": "06fc1e37b4c93a17b546d49e0886a52a56714245c168613896ed05ae78c254cb",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 4544,
+      "successes": {
+        "free_flat": [
+          4,
+          5
+        ],
+        "free_box": [
+          4,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          14,
+          16
+        ],
+        "paired_box": [
+          28,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": true,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.0634,
+      "flat_end_m": [
+        2.9355,
+        5.7682,
+        5.9573,
+        5.9715,
+        6.0046
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        1,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          1366,
+          1366,
+          1366
+        ],
+        [
+          1153,
+          1128,
+          1117
+        ],
+        [
+          1346,
+          1303,
+          1303
+        ]
+      ]
+    },
+    {
+      "iteration": 5000,
+      "sha256": "66107a4c690318cf6999c8812b8afd1350979b379b7e870f95411d142c1b2031",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 5065,
+      "successes": {
+        "free_flat": [
+          0,
+          5
+        ],
+        "free_box": [
+          4,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          11,
+          16
+        ],
+        "paired_box": [
+          12,
+          32
+        ],
+        "paired_stairs": [
+          13,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": false,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.1691,
+      "flat_end_m": [
+        2.4117,
+        4.3767,
+        5.9198,
+        6.1702,
+        6.1364
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        1,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          683,
+          683,
+          683
+        ],
+        [
+          1109,
+          1085,
+          1080
+        ],
+        [
+          842,
+          807,
+          807
+        ]
+      ]
+    },
+    {
+      "iteration": 5500,
+      "sha256": "a5043ce68fa680e044dc8737cd456f2f12b803480326219b4ebc5137e9a210f5",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 5586,
+      "successes": {
+        "free_flat": [
+          4,
+          5
+        ],
+        "free_box": [
+          3,
+          5
+        ],
+        "free_stairs": [
+          6,
+          7
+        ],
+        "paired_flat": [
+          10,
+          16
+        ],
+        "paired_box": [
+          14,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": true,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.1408,
+      "flat_end_m": [
+        4.1133,
+        4.4239,
+        5.9881,
+        5.993,
+        6.0092
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        1,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          1366,
+          1366,
+          1366
+        ],
+        [
+          1189,
+          1171,
+          1169
+        ],
+        [
+          1254,
+          1235,
+          1235
+        ]
+      ]
+    },
+    {
+      "iteration": 6000,
+      "sha256": "940bd40150a52ea59bb0691191df32d2afe825c1425e705a0b1df011d9d2d38b",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 6107,
+      "successes": {
+        "free_flat": [
+          0,
+          5
+        ],
+        "free_box": [
+          3,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          14,
+          16
+        ],
+        "paired_box": [
+          15,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": false,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.1863,
+      "flat_end_m": [
+        0.3068,
+        4.124,
+        5.503,
+        5.9679,
+        5.9916
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        1,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          1366,
+          1366,
+          1366
+        ],
+        [
+          1154,
+          1134,
+          1133
+        ],
+        [
+          1332,
+          1304,
+          1304
+        ]
+      ]
+    },
+    {
+      "iteration": 6500,
+      "sha256": "e22bce61dd37d1f627f7de8e9c946ed77636c0197a4db129d95bcb37c7bd4ee6",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 6627,
+      "successes": {
+        "free_flat": [
+          1,
+          5
+        ],
+        "free_box": [
+          4,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          9,
+          16
+        ],
+        "paired_box": [
+          27,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": true,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.3111,
+      "flat_end_m": [
+        1.7077,
+        3.2735,
+        5.8663,
+        5.6754,
+        5.9699
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        1,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          683,
+          683,
+          683
+        ],
+        [
+          1113,
+          1098,
+          1097
+        ],
+        [
+          864,
+          842,
+          842
+        ]
+      ]
+    },
+    {
+      "iteration": 7000,
+      "sha256": "7c82d176a4c924cf014ead5e0718b733244bd6200223f84c1c2e6ec767871fce",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 7148,
+      "successes": {
+        "free_flat": [
+          2,
+          5
+        ],
+        "free_box": [
+          4,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          7,
+          16
+        ],
+        "paired_box": [
+          29,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": true,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.324,
+      "flat_end_m": [
+        4.046,
+        3.4488,
+        5.6182,
+        5.3865,
+        5.7355
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 9,
+          "finished": 9,
+          "passed": 9
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        0,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          1366,
+          1366,
+          1366
+        ],
+        [
+          1179,
+          1165,
+          1139
+        ],
+        [
+          1248,
+          1225,
+          1225
+        ]
+      ]
+    },
+    {
+      "iteration": 7500,
+      "sha256": "d0fbb806f900f2ce870bb5c17b4509786c87010cc2c63bafd0e7a43c8215f88e",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 7669,
+      "successes": {
+        "free_flat": [
+          4,
+          5
+        ],
+        "free_box": [
+          4,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          8,
+          16
+        ],
+        "paired_box": [
+          25,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": true,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.2238,
+      "flat_end_m": [
+        3.7274,
+        4.2464,
+        5.1308,
+        5.9422,
+        5.9717
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        3,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          1366,
+          1366,
+          1366
+        ],
+        [
+          1155,
+          1135,
+          1061
+        ],
+        [
+          1312,
+          1288,
+          1288
+        ]
+      ]
+    },
+    {
+      "iteration": 8000,
+      "sha256": "fe04e6eac6f3bcf63085578b352e2afb1c71adc1b976da6a802d39dca74dba1a",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 8190,
+      "successes": {
+        "free_flat": [
+          0,
+          5
+        ],
+        "free_box": [
+          4,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          10,
+          16
+        ],
+        "paired_box": [
+          26,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": false,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.2448,
+      "flat_end_m": [
+        2.5071,
+        3.7912,
+        5.9732,
+        5.9532,
+        5.9983
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        1,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          683,
+          683,
+          683
+        ],
+        [
+          1116,
+          1099,
+          913
+        ],
+        [
+          902,
+          864,
+          864
+        ]
+      ]
+    },
+    {
+      "iteration": 8500,
+      "sha256": "69ef74c9b1bbe58d3f744c47dea3dc693cf2b73aae4337814ba28f003c2ed5f7",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 8711,
+      "successes": {
+        "free_flat": [
+          1,
+          5
+        ],
+        "free_box": [
+          5,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          7,
+          16
+        ],
+        "paired_box": [
+          30,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": false,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.4078,
+      "flat_end_m": [
+        4.4162,
+        3.6551,
+        4.06,
+        4.8475,
+        5.1244
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        0,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          1366,
+          1366,
+          1366
+        ],
+        [
+          1183,
+          1163,
+          1051
+        ],
+        [
+          1225,
+          1205,
+          1205
+        ]
+      ]
+    },
+    {
+      "iteration": 9000,
+      "sha256": "6aa8dcc6e44887d39855f83cbc72aa9f27f9612cc9b0d150dba1624ad3a988c2",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 9232,
+      "successes": {
+        "free_flat": [
+          0,
+          5
+        ],
+        "free_box": [
+          4,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          7,
+          16
+        ],
+        "paired_box": [
+          26,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": false,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.3596,
+      "flat_end_m": [
+        1.7701,
+        2.6689,
+        5.8932,
+        5.1719,
+        5.5215
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 8
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        2,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          1366,
+          1366,
+          1366
+        ],
+        [
+          1161,
+          1140,
+          1031
+        ],
+        [
+          1313,
+          1266,
+          1266
+        ]
+      ]
+    },
+    {
+      "iteration": 9500,
+      "sha256": "161f16a628faf13cfb77bac32e07cb3eb429846e5f553c05fc9059d6a9fdff7a",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 9752,
+      "successes": {
+        "free_flat": [
+          0,
+          5
+        ],
+        "free_box": [
+          2,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          9,
+          16
+        ],
+        "paired_box": [
+          14,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": false,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.3349,
+      "flat_end_m": [
+        1.7964,
+        2.9721,
+        4.7912,
+        5.8671,
+        5.9776
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        2,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          683,
+          683,
+          683
+        ],
+        [
+          1123,
+          1096,
+          907
+        ],
+        [
+          912,
+          901,
+          901
+        ]
+      ]
+    },
+    {
+      "iteration": 10000,
+      "sha256": "7d675887519244cc09de087188a9b20931c53c800abe31db19d845621a1a6c05",
+      "eta_obs": 1.0,
+      "eta_rew": 1.0,
+      "planner_steps": 10273,
+      "successes": {
+        "free_flat": [
+          0,
+          5
+        ],
+        "free_box": [
+          3,
+          5
+        ],
+        "free_stairs": [
+          7,
+          7
+        ],
+        "paired_flat": [
+          6,
+          16
+        ],
+        "paired_box": [
+          17,
+          32
+        ],
+        "paired_stairs": [
+          14,
+          14
+        ]
+      },
+      "default_cases": {
+        "free_flat": false,
+        "free_box": true,
+        "free_stairs": true
+      },
+      "flat_speed_error": 0.3778,
+      "flat_end_m": [
+        0.6156,
+        2.7255,
+        5.0891,
+        5.9178,
+        6.0971
+      ],
+      "goals": {
+        "flat": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "box": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        },
+        "stairs": {
+          "count": 10,
+          "reached": 10,
+          "finished": 10,
+          "passed": 10
+        }
+      },
+      "course": [
+        2,
+        3
+      ],
+      "goal_outcomes_last_500": [
+        [
+          1367,
+          1366,
+          1366
+        ],
+        [
+          1168,
+          1158,
+          1098
+        ],
+        [
+          1227,
+          1191,
+          1191
+        ]
+      ]
+    }
+  ],
+  "goal_steps": 198864,
+  "goal_steps_min_per_log": 964,
+  "goal_failed_windows": [],
+  "goal_critic_stats": [
+    {
+      "iteration": 500,
+      "goal_steps": 10000,
+      "goal_skip": 0,
+      "goal_loss": 0.02980593964457512,
+      "goal_loss_ema": 0.05755803361535072,
+      "goal_saturation": 0.011570786125957966,
+      "level_hist": [
+        2048,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 1000,
+      "goal_steps": 19993,
+      "goal_skip": 7,
+      "goal_loss": 0.011418038979172707,
+      "goal_loss_ema": 0.024538282305002213,
+      "goal_saturation": 0.05344460532069206,
+      "level_hist": [
+        2048,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 1500,
+      "goal_steps": 29968,
+      "goal_skip": 32,
+      "goal_loss": 0.0020185019820928574,
+      "goal_loss_ema": 0.00491310516372323,
+      "goal_saturation": 0.008493134751915932,
+      "level_hist": [
+        116,
+        295,
+        1637,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 2000,
+      "goal_steps": 39880,
+      "goal_skip": 120,
+      "goal_loss": 0.005028506740927696,
+      "goal_loss_ema": 0.008411530405282974,
+      "goal_saturation": 0.013346354477107525,
+      "level_hist": [
+        5,
+        44,
+        226,
+        1773,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 2500,
+      "goal_steps": 49795,
+      "goal_skip": 205,
+      "goal_loss": 0.004894716665148735,
+      "goal_loss_ema": 0.009633305482566357,
+      "goal_saturation": 0.011985085904598236,
+      "level_hist": [
+        0,
+        1,
+        22,
+        105,
+        282,
+        1638,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 3000,
+      "goal_steps": 59707,
+      "goal_skip": 293,
+      "goal_loss": 0.003333212109282613,
+      "goal_loss_ema": 0.003916324116289616,
+      "goal_saturation": 0.002071496332064271,
+      "level_hist": [
+        0,
+        0,
+        0,
+        7,
+        55,
+        174,
+        280,
+        1532,
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 3500,
+      "goal_steps": 69647,
+      "goal_skip": 353,
+      "goal_loss": 0.006653831340372562,
+      "goal_loss_ema": 0.011315051466226578,
+      "goal_saturation": 0.0007990057347342372,
+      "level_hist": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        16,
+        73,
+        281,
+        1676,
+        0
+      ]
+    },
+    {
+      "iteration": 4000,
+      "goal_steps": 79630,
+      "goal_skip": 370,
+      "goal_loss": 0.007783121429383755,
+      "goal_loss_ema": 0.01807258278131485,
+      "goal_saturation": 0.0021602746564894915,
+      "level_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        8,
+        38,
+        200,
+        1799
+      ]
+    },
+    {
+      "iteration": 4500,
+      "goal_steps": 89617,
+      "goal_skip": 383,
+      "goal_loss": 0.0040504420176148415,
+      "goal_loss_ema": 0.008189918473362923,
+      "goal_saturation": 0.0024562026374042034,
+      "level_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        4,
+        42,
+        2000
+      ]
+    },
+    {
+      "iteration": 5000,
+      "goal_steps": 99592,
+      "goal_skip": 408,
+      "goal_loss": 0.01803126186132431,
+      "goal_loss_ema": 0.01578131690621376,
+      "goal_saturation": 0.005711411125957966,
+      "level_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        30,
+        2017
+      ]
+    },
+    {
+      "iteration": 5500,
+      "goal_steps": 109533,
+      "goal_skip": 467,
+      "goal_loss": 0.005406490061432123,
+      "goal_loss_ema": 0.005446374882012606,
+      "goal_saturation": 0.010801373049616814,
+      "level_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        18,
+        2030
+      ]
+    },
+    {
+      "iteration": 6000,
+      "goal_steps": 119458,
+      "goal_skip": 542,
+      "goal_loss": 0.003060813993215561,
+      "goal_loss_ema": 0.0065842787735164165,
+      "goal_saturation": 0.0015684185782447457,
+      "level_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        34,
+        2012
+      ]
+    },
+    {
+      "iteration": 6500,
+      "goal_steps": 129362,
+      "goal_skip": 638,
+      "goal_loss": 0.006486406549811363,
+      "goal_loss_ema": 0.010571126826107502,
+      "goal_saturation": 0.0035807292442768812,
+      "level_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        18,
+        2030
+      ]
+    },
+    {
+      "iteration": 7000,
+      "goal_steps": 139286,
+      "goal_skip": 714,
+      "goal_loss": 0.0024886527098715305,
+      "goal_loss_ema": 0.004820415750145912,
+      "goal_saturation": 0.0042317709885537624,
+      "level_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        2034
+      ]
+    },
+    {
+      "iteration": 7500,
+      "goal_steps": 149161,
+      "goal_skip": 839,
+      "goal_loss": 0.005819632671773434,
+      "goal_loss_ema": 0.010907680727541447,
+      "goal_saturation": 0.005652225576341152,
+      "level_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        25,
+        2022
+      ]
+    },
+    {
+      "iteration": 8000,
+      "goal_steps": 159100,
+      "goal_skip": 900,
+      "goal_loss": 0.011182299815118313,
+      "goal_loss_ema": 0.014599796384572983,
+      "goal_saturation": 0.015506628900766373,
+      "level_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        27,
+        2018
+      ]
+    },
+    {
+      "iteration": 8500,
+      "goal_steps": 169063,
+      "goal_skip": 937,
+      "goal_loss": 0.005542194936424494,
+      "goal_loss_ema": 0.009660051204264164,
+      "goal_saturation": 0.003758286125957966,
+      "level_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20,
+        2028
+      ]
+    },
+    {
+      "iteration": 9000,
+      "goal_steps": 179023,
+      "goal_skip": 977,
+      "goal_loss": 0.002682511694729328,
+      "goal_loss_ema": 0.009454826824367046,
+      "goal_saturation": 0.000207149627385661,
+      "level_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        26,
+        2020
+      ]
+    },
+    {
+      "iteration": 9500,
+      "goal_steps": 188935,
+      "goal_skip": 1065,
+      "goal_loss": 0.0024477425031363964,
+      "goal_loss_ema": 0.005962256342172623,
+      "goal_saturation": 0.0007102272938936949,
+      "level_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        11,
+        2036
+      ]
+    },
+    {
+      "iteration": 10000,
+      "goal_steps": 198864,
+      "goal_skip": 1136,
+      "goal_loss": 0.003972576465457678,
+      "goal_loss_ema": 0.006657877936959267,
+      "goal_saturation": 0.12162642180919647,
+      "level_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        26,
+        2022
+      ]
+    }
+  ],
+  "last_level_histogram": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    26,
+    2022
+  ],
+  "goal_outcome_columns": [
+    "episodes",
+    "settled",
+    "verified"
+  ],
+  "goal_outcome_rows": [
+    "flat",
+    "box",
+    "stairs"
+  ],
+  "goal_outcomes_last_1000_by_level": [
+    [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2049,
+        2048,
+        2048
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        28,
+        27,
+        24
+      ],
+      [
+        2262,
+        2226,
+        1980
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        3,
+        3
+      ],
+      [
+        43,
+        42,
+        42
+      ],
+      [
+        2093,
+        2047,
+        2047
+      ]
+    ]
+  ],
+  "script": "jobs/20261221_041442_pm_t3_acp_stage3_L_goals_ema_4090x1_10k_s0/train.sh",
+  "args": "jobs/20261221_041442_pm_t3_acp_stage3_L_goals_ema_4090x1_10k_s0/train/args.json"
+}

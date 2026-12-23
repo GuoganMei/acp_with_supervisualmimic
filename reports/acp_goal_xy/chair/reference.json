@@ -1,0 +1,30 @@
+{
+  "fps": 50,
+  "frames": 690,
+  "walk_source": "mm__velocity_00230__d4323cb608e06dd1.npz",
+  "walk_sha256": "fe96b67e650c659b5d2d5399836b060f8141be915cf6d12a9679b5b85e7c3e89",
+  "sit_source": "sit_chair.npz",
+  "sit_sha256": "5cb569c3d2b0a0c8626c3e1e39aebfc6a7b33be6d4c0940c5676040a49047dae",
+  "walk_first": 349,
+  "walk_last": 783,
+  "initial_hold": 45,
+  "walk_turn_start": 266,
+  "turn_end": 436,
+  "blend_start": 459,
+  "sit_start": 479,
+  "seat_label_start": 557,
+  "end_hold": 100,
+  "initial_heading_correction": -10.725862255778166,
+  "distance_to_chair_m": 3.7374973724081317,
+  "initial_heading_error_deg": -2.3430345347450747e-06,
+  "start": [
+    3.2087106704711914,
+    1.1144912242889404
+  ],
+  "goal": [
+    -0.4118841290473938,
+    0.002972605172544718
+  ],
+  "max_angular_step_rad": 0.1794508695602417,
+  "max_join_step_rad": 0.04373781383037567
+}

@@ -1,0 +1,28 @@
+{
+  "variant": "freeze_decoder",
+  "checkpoint": "ckpt_009000.pt",
+  "iteration": 9000,
+  "sha256": "858e426b7c97a1ca3f519f92251ee3ad79ed0cefaff632ab669145090993a234",
+  "parent_sha256": "41ac59439405a2179d9fb8567af76a2b89eea92efd622a5a1158358400a0bf40",
+  "decoder_delta": 0.0,
+  "contact_delta": 0.0857173502445221,
+  "wm_delta": 0.8949384689331055,
+  "critic_delta": 2.1691436767578125,
+  "planner_since": 500,
+  "planner_delta": 0.3673892915248871,
+  "skips": {
+    "wm_skip": 0,
+    "v_skip": 0,
+    "nonfinite": 0,
+    "planner": 0
+  },
+  "sim_steps": 92422144,
+  "eta_obs": 1.0,
+  "eta_rew": 1.0,
+  "accepted": [
+    4778,
+    3987,
+    9679
+  ],
+  "planner_updates": 9232
+}

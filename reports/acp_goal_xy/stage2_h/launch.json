@@ -1,0 +1,1817 @@
+{
+  "verified_at": "2026-12-22T11:45:14+08:00",
+  "source_sha256": "c5a45491cbb8f413227f28b0556ee1b7de786f4d79ad7d45fd228795e5f32a47",
+  "parent": {
+    "path": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+    "iteration": 16000,
+    "sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9"
+  },
+  "stage": 2,
+  "target": 10000,
+  "groups": {
+    "H1": {
+      "job_id": 48442,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_105455_pm_t3_acp_stage2_H1_rebase_4090x1_10k_s0&page=1&pageSize=20",
+      "run": "20261222_105455_pm_t3_acp_stage2_H1_rebase_4090x1_10k_s0",
+      "status_at_check": {
+        "name": "20261222_105455_pm_t3_acp_stage2_H1_rebase_4090x1_10k_s0",
+        "id": 48442,
+        "status": "Running",
+        "gpuCount": 1,
+        "podCount": 1,
+        "resourceName": "RTX4090-Group1",
+        "queueReason": null,
+        "queueOrder": null,
+        "queueAheadGpuCount": null,
+        "submitTimestamp": 1797908885487,
+        "startTimestamp": 1797908898000,
+        "endTimestamp": null,
+        "checked_utc": "2026-12-22T03:45:04+00:00"
+      },
+      "run_dir": "/mnt/data/make/partymimic/jobs/20261222_105455_pm_t3_acp_stage2_H1_rebase_4090x1_10k_s0",
+      "files": {
+        "train.sh": "09e691fc38efbeaa9990acf889328f6d8b9de5c4237df65f3dd1b8ebf980bba5",
+        "job.yaml": "41947966f6ae8b4b174d0814225ee4d8275c7604ba5b3880399ce651b54cf32f"
+      },
+      "verified": {
+        "name": "20261222_105455_pm_t3_acp_stage2_H1_rebase_4090x1_10k_s0",
+        "started": true,
+        "exit_code": null,
+        "tail": "ACP {\"supervision\": \"reference\", \"iteration\": 2150, \"eta_obs\": 0.2298000007867813, \"eta_rew\": 0.0, \"entries\": 98304, \"accepted\": [0, 0, 0, 0], \"planner_updates\": 2266, \"planne",
+        "captured": [
+          "cuda_graph: captured one collection step in 0.1 s",
+          "cuda_graph: captured wm_update in 0.0 s, 12.5 GB reserved",
+          "cuda_graph: captured policy_update in 0.9 s, 18.8 GB reserved"
+        ],
+        "verified_utc": "2026-12-22T03:45:13+00:00",
+        "preflight": {
+          "robot": "t3_27dof",
+          "env_key": "d691f1469f120df597531d94e7c06812",
+          "init": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+          "init_sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9",
+          "parent_iteration": 16000,
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "gpu_count": 1,
+          "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+          "num_clips": 2992,
+          "total_frames": 2929599,
+          "coverage": {
+            "flat": 600,
+            "box58": 152,
+            "stairs_up": 1203,
+            "sit": 1,
+            "stairs_down": 1036
+          },
+          "acp_stage": 2,
+          "acp_h_study": "H1",
+          "acp_latent_dim": 32,
+          "acp_terrain_goal": "final",
+          "chair_reference": "quick_turn_v2"
+        },
+        "args": {
+          "robot": "t3_27dof",
+          "motion_dir": "/mnt/data/make/partymimic/jobs/20261221_225737_pm_t3_acp_stage1_single_xy_updown_4090x1_16k_s0/data/clips",
+          "seed": 0,
+          "iterations": 10000,
+          "num_envs": 4096,
+          "horizon": 32,
+          "hist": 10,
+          "pi_chunks": 2,
+          "lr": 0.0001,
+          "pi_lr_mult": 0.35,
+          "acp_stage": 2,
+          "acp_planner_batch": 4096,
+          "acp_command": "goal_xy",
+          "acp_terrain_goal": "final",
+          "acp_stage2_variant": "l_body",
+          "acp_planner_supervision": "reference",
+          "acp_latent_dim": 32,
+          "acp_h_study": "H1"
+        },
+        "initial": [
+          "ACP H1: rebase=True, planner_only=False, mixed=False, flat_hybrid=False",
+          "ACP 1 -> 2: strict l_body transfer from 16000, WM and reference critic loaded, new learner optimizers",
+          "ACP initial environments (flat, box58, stairs_up, stairs_down, sit) [2048, 684, 353, 331, 680]"
+        ],
+        "latest_iteration": 2150,
+        "first_log": {
+          "iteration": 50.0,
+          "sim_steps": 774144.0,
+          "nonfinite": 0.0,
+          "wm_loss": 0.166663,
+          "pi_loss": -13.5392,
+          "v_loss": 0.14663,
+          "pi_gradnorm": 5.89903,
+          "imag_rew": 0.464738,
+          "sim_rew": 0.409257,
+          "flat_env_share": 0.5,
+          "pi_lr": 3.5e-05,
+          "wm_skip": 0.0,
+          "v_skip": 0.0
+        },
+        "planner_first": {
+          "supervision": "reference",
+          "iteration": 50,
+          "eta_obs": 0.0,
+          "eta_rew": 0.0,
+          "entries": 98304,
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "planner_updates": 78,
+          "planner_skipped": 0,
+          "affordance": 5.15483641013121,
+          "occupancy": 0.43129617739946413,
+          "reference": [
+            [
+              77,
+              77,
+              0,
+              0
+            ],
+            [
+              222,
+              169,
+              0,
+              0
+            ],
+            [
+              409,
+              346,
+              0,
+              0
+            ],
+            [
+              272,
+              270,
+              0,
+              0
+            ]
+          ],
+          "target_rate": [
+            0.5626064538955688,
+            0.5621838569641113,
+            0.003586989128962159,
+            0.0042317709885537624,
+            0.01192846056073904,
+            0.011837690137326717,
+            0.0,
+            0.0,
+            0.026686448603868484
+          ],
+          "predicted_rate": [
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512
+          ],
+          "reference_kinds": [
+            "flat",
+            "box58",
+            "stairs_up",
+            "sit"
+          ],
+          "variant": "l_body",
+          "h_study": "H1",
+          "flat_foot_rate": 0.3492063492063492,
+          "flat_empty_rate": 0.6507936507936508,
+          "moving_samples": 302019,
+          "moving_foot_rate": 0.34637887020353025,
+          "moving_label_rate": 0.969382720954642,
+          "planner_only": false
+        },
+        "checkpoint_bytes": 52554685,
+        "sha256_50": "0361217a6e08258d6372ca27c7af6fc75c554a0f400ba7d6a076c3638fe475e0"
+      },
+      "checkpoint_50": {
+        "iteration": 50,
+        "planner_updates": 78,
+        "pi_tensors": 24,
+        "changed_dec": 10,
+        "changed_contact": 10,
+        "changed_norm": 0,
+        "changed_wm": 23,
+        "changed_critic": 6
+      }
+    },
+    "H2": {
+      "job_id": 48471,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_113429_pm_t3_acp_stage2_H2_fixed_retry1_4090x1_10k_s0&page=1&pageSize=20",
+      "run": "20261222_113429_pm_t3_acp_stage2_H2_fixed_retry1_4090x1_10k_s0",
+      "status_at_check": {
+        "name": "20261222_113429_pm_t3_acp_stage2_H2_fixed_retry1_4090x1_10k_s0",
+        "id": 48471,
+        "status": "Running",
+        "gpuCount": 1,
+        "podCount": 1,
+        "resourceName": "RTX4090-Group1",
+        "queueReason": null,
+        "queueOrder": null,
+        "queueAheadGpuCount": null,
+        "submitTimestamp": 1797910521345,
+        "startTimestamp": 1797910534000,
+        "endTimestamp": null,
+        "checked_utc": "2026-12-22T03:45:05+00:00"
+      },
+      "run_dir": "/mnt/data/make/partymimic/jobs/20261222_113429_pm_t3_acp_stage2_H2_fixed_retry1_4090x1_10k_s0",
+      "files": {
+        "train.sh": "1475c145a07e38de9e232f5a14252aab641c5a8f1a3ac9cc90122f5e9d9cec39",
+        "job.yaml": "08087ac6048e3501e81d79e04364fb023f91ee76bb2d0788a90f2bc8c759fd83"
+      },
+      "verified": {
+        "name": "20261222_113429_pm_t3_acp_stage2_H2_fixed_retry1_4090x1_10k_s0",
+        "started": true,
+        "exit_code": null,
+        "tail": "ACP {\"supervision\": \"reference\", \"iteration\": 500, \"eta_obs\": 0.0, \"eta_rew\": 0.0, \"entries\": 98304, \"accepted\": [0, 0, 0, 0], \"planner_updates\": 547, \"planner_skipped\": 0, \"a",
+        "captured": [
+          "cuda_graph: captured one collection step in 0.1 s",
+          "cuda_graph: captured wm_update in 0.0 s, 12.0 GB reserved",
+          "cuda_graph: captured policy_update in 0.2 s, 13.1 GB reserved"
+        ],
+        "verified_utc": "2026-12-22T03:45:13+00:00",
+        "preflight": {
+          "robot": "t3_27dof",
+          "env_key": "d691f1469f120df597531d94e7c06812",
+          "init": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+          "init_sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9",
+          "parent_iteration": 16000,
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "gpu_count": 1,
+          "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+          "num_clips": 2992,
+          "total_frames": 2929599,
+          "coverage": {
+            "flat": 600,
+            "box58": 152,
+            "stairs_up": 1203,
+            "sit": 1,
+            "stairs_down": 1036
+          },
+          "acp_stage": 2,
+          "acp_h_study": "H2",
+          "acp_latent_dim": 32,
+          "acp_terrain_goal": "final",
+          "chair_reference": "quick_turn_v2"
+        },
+        "args": {
+          "robot": "t3_27dof",
+          "motion_dir": "/mnt/data/make/partymimic/jobs/20261221_225737_pm_t3_acp_stage1_single_xy_updown_4090x1_16k_s0/data/clips",
+          "seed": 0,
+          "iterations": 10000,
+          "num_envs": 4096,
+          "horizon": 32,
+          "hist": 10,
+          "pi_chunks": 2,
+          "lr": 0.0001,
+          "pi_lr_mult": 0.35,
+          "acp_stage": 2,
+          "acp_planner_batch": 4096,
+          "acp_command": "goal_xy",
+          "acp_terrain_goal": "final",
+          "acp_stage2_variant": "l_body",
+          "acp_planner_supervision": "reference",
+          "acp_latent_dim": 32,
+          "acp_h_study": "H2"
+        },
+        "initial": [
+          "ACP H2: rebase=True, planner_only=True, mixed=False, flat_hybrid=False",
+          "ACP 1 -> 2: strict l_body transfer from 16000, WM and reference critic loaded, new learner optimizers",
+          "ACP initial environments (flat, box58, stairs_up, stairs_down, sit) [2048, 684, 353, 331, 680]"
+        ],
+        "latest_iteration": 500,
+        "first_log": {
+          "iteration": 50.0,
+          "sim_steps": 774144.0,
+          "nonfinite": 0.0,
+          "wm_loss": 0.197773,
+          "pi_loss": -10.8708,
+          "v_loss": 0.366126,
+          "pi_gradnorm": 0.0,
+          "imag_rew": 0.463491,
+          "sim_rew": 0.407031,
+          "flat_env_share": 0.5,
+          "pi_lr": 0.0,
+          "wm_skip": 0.0,
+          "v_skip": 0.0
+        },
+        "planner_first": {
+          "supervision": "reference",
+          "iteration": 50,
+          "eta_obs": 0.0,
+          "eta_rew": 0.0,
+          "entries": 98304,
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "planner_updates": 78,
+          "planner_skipped": 0,
+          "affordance": 5.1552253136268025,
+          "occupancy": 0.4314258771064954,
+          "reference": [
+            [
+              78,
+              78,
+              0,
+              0
+            ],
+            [
+              233,
+              171,
+              0,
+              0
+            ],
+            [
+              408,
+              348,
+              0,
+              0
+            ],
+            [
+              270,
+              269,
+              0,
+              0
+            ]
+          ],
+          "target_rate": [
+            0.5635892748832703,
+            0.5643498301506042,
+            0.00325207831338048,
+            0.003918770235031843,
+            0.011170999146997929,
+            0.011227338574826717,
+            0.0,
+            0.0,
+            0.026173127815127373
+          ],
+          "predicted_rate": [
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512
+          ],
+          "reference_kinds": [
+            "flat",
+            "box58",
+            "stairs_up",
+            "sit"
+          ],
+          "variant": "l_body",
+          "h_study": "H2",
+          "flat_foot_rate": 0.3492063492063492,
+          "flat_empty_rate": 0.6507936507936508,
+          "moving_samples": 302065,
+          "moving_foot_rate": 0.34632612186118883,
+          "moving_label_rate": 0.9693244831410458,
+          "planner_only": true
+        },
+        "checkpoint_bytes": 52554685,
+        "sha256_50": "ce6010ce54cc1615ceaefbf24db3ce36697d8df3475064abc5df597f40938a71"
+      },
+      "checkpoint_50": {
+        "iteration": 50,
+        "planner_updates": 78,
+        "pi_tensors": 24,
+        "changed_dec": 0,
+        "changed_contact": 0,
+        "changed_norm": 0,
+        "changed_wm": 0,
+        "changed_critic": 0,
+        "unchanged_tensors": 56
+      },
+      "prior_attempts": [
+        {
+          "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_105455_pm_t3_acp_stage2_H2_fixed_4090x1_10k_s0&page=1&pageSize=20",
+          "name": "20261222_105455_pm_t3_acp_stage2_H2_fixed_4090x1_10k_s0",
+          "id": 48443,
+          "status": "Failed",
+          "gpuCount": 1,
+          "podCount": 1,
+          "resourceName": "RTX4090-Group1",
+          "queueReason": null,
+          "queueOrder": null,
+          "queueAheadGpuCount": null,
+          "submitTimestamp": 1797908889572,
+          "startTimestamp": 1797910321000,
+          "endTimestamp": 1797910361000,
+          "checked_utc": "2026-12-22T03:33:55+00:00"
+        }
+      ]
+    },
+    "H3": {
+      "job_id": 48472,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_113429_pm_t3_acp_stage2_H3_start_retry1_4090x1_10k_s0&page=1&pageSize=20",
+      "run": "20261222_113429_pm_t3_acp_stage2_H3_start_retry1_4090x1_10k_s0",
+      "status_at_check": {
+        "name": "20261222_113429_pm_t3_acp_stage2_H3_start_retry1_4090x1_10k_s0",
+        "id": 48472,
+        "status": "Running",
+        "gpuCount": 1,
+        "podCount": 1,
+        "resourceName": "RTX4090-Group1",
+        "queueReason": null,
+        "queueOrder": null,
+        "queueAheadGpuCount": null,
+        "submitTimestamp": 1797910526370,
+        "startTimestamp": 1797910537000,
+        "endTimestamp": null,
+        "checked_utc": "2026-12-22T03:45:05+00:00"
+      },
+      "run_dir": "/mnt/data/make/partymimic/jobs/20261222_113429_pm_t3_acp_stage2_H3_start_retry1_4090x1_10k_s0",
+      "files": {
+        "train.sh": "04a76d827ae74081ee9ff23463baec55e62db3a1ae8880325a2a5899564d9d43",
+        "job.yaml": "db9d4bf17c0b027fe69524951d16e171903cf337c1246a360d4c5da22558d279"
+      },
+      "verified": {
+        "name": "20261222_113429_pm_t3_acp_stage2_H3_start_retry1_4090x1_10k_s0",
+        "started": true,
+        "exit_code": null,
+        "tail": "ACP {\"supervision\": \"reference\", \"iteration\": 50, \"eta_obs\": 0.0, \"eta_rew\": 0.0, \"entries\": 98304, \"accepted\": [0, 0, 0, 0], \"planner_updates\": 78, \"planner_skipped\": 0, \"aff",
+        "captured": [
+          "cuda_graph: captured one collection step in 0.2 s",
+          "cuda_graph: captured wm_update in 0.0 s, 12.7 GB reserved",
+          "cuda_graph: captured policy_update in 0.9 s, 18.9 GB reserved"
+        ],
+        "verified_utc": "2026-12-22T03:45:13+00:00",
+        "preflight": {
+          "robot": "t3_27dof",
+          "env_key": "d691f1469f120df597531d94e7c06812",
+          "init": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+          "init_sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9",
+          "parent_iteration": 16000,
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "gpu_count": 1,
+          "index_sha256": "d6f856e503d49acf355290bfabb0bf6b720c3d9d470a2c21c271ab90df500852",
+          "num_clips": 3504,
+          "total_frames": 3068351,
+          "coverage": {
+            "flat": 1112,
+            "box58": 152,
+            "stairs_up": 1203,
+            "sit": 1,
+            "stairs_down": 1036
+          },
+          "acp_stage": 2,
+          "acp_h_study": "H3",
+          "acp_latent_dim": 32,
+          "acp_terrain_goal": "final",
+          "chair_reference": "quick_turn_v2"
+        },
+        "args": {
+          "robot": "t3_27dof",
+          "motion_dir": "/mnt/data/make/partymimic/datasets/t3_acp_xy_h_starts_d6f856e503d4/clips",
+          "seed": 0,
+          "iterations": 10000,
+          "num_envs": 4096,
+          "horizon": 32,
+          "hist": 10,
+          "pi_chunks": 2,
+          "lr": 0.0001,
+          "pi_lr_mult": 0.35,
+          "acp_stage": 2,
+          "acp_planner_batch": 4096,
+          "acp_command": "goal_xy",
+          "acp_terrain_goal": "final",
+          "acp_stage2_variant": "l_body",
+          "acp_planner_supervision": "reference",
+          "acp_latent_dim": 32,
+          "acp_h_study": "H3"
+        },
+        "initial": [
+          "H flat lanes (ordinary, start, stop, turn-start, hold, terrain) [1024, 512, 205, 205, 102, 2048]",
+          "ACP H3: rebase=True, planner_only=False, mixed=False, flat_hybrid=False",
+          "ACP 1 -> 2: strict l_body transfer from 16000, WM and reference critic loaded, new learner optimizers",
+          "ACP initial environments (flat, box58, stairs_up, stairs_down, sit) [2048, 684, 353, 331, 680]"
+        ],
+        "latest_iteration": 50,
+        "first_log": {
+          "iteration": 50.0,
+          "sim_steps": 774144.0,
+          "nonfinite": 0.0,
+          "wm_loss": 0.168407,
+          "pi_loss": -13.9181,
+          "v_loss": 0.132575,
+          "pi_gradnorm": 5.13702,
+          "imag_rew": 0.485171,
+          "sim_rew": 0.42616,
+          "flat_env_share": 0.5,
+          "pi_lr": 3.5e-05,
+          "wm_skip": 0.0,
+          "v_skip": 0.0
+        },
+        "planner_first": {
+          "supervision": "reference",
+          "iteration": 50,
+          "eta_obs": 0.0,
+          "eta_rew": 0.0,
+          "entries": 98304,
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "planner_updates": 78,
+          "planner_skipped": 0,
+          "affordance": 5.156332553961338,
+          "occupancy": 0.41390585288023335,
+          "reference": [
+            [
+              1598,
+              1598,
+              0,
+              0
+            ],
+            [
+              222,
+              167,
+              0,
+              0
+            ],
+            [
+              423,
+              355,
+              0,
+              0
+            ],
+            [
+              288,
+              286,
+              0,
+              0
+            ]
+          ],
+          "target_rate": [
+            0.5084291100502014,
+            0.5057560801506042,
+            0.004040840547531843,
+            0.0034993491135537624,
+            0.011446439661085606,
+            0.013058393262326717,
+            0.0,
+            0.0,
+            0.027512770146131516
+          ],
+          "predicted_rate": [
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512
+          ],
+          "reference_kinds": [
+            "flat",
+            "box58",
+            "stairs_up",
+            "sit"
+          ],
+          "variant": "l_body",
+          "h_study": "H3",
+          "flat_foot_rate": 0.3492063492063492,
+          "flat_empty_rate": 0.6507936507936508,
+          "moving_samples": 259658,
+          "moving_foot_rate": 0.2943949348758752,
+          "moving_label_rate": 0.9440841414475964,
+          "planner_only": false,
+          "flat_lane_counts": [
+            1024,
+            512,
+            205,
+            205,
+            102,
+            2048
+          ],
+          "observed_steps": [
+            193536,
+            96768,
+            38745,
+            38745,
+            19278,
+            387072
+          ],
+          "start_goal_events": [
+            0,
+            515,
+            0,
+            208,
+            0,
+            0
+          ]
+        },
+        "checkpoint_bytes": 52554685,
+        "sha256_50": "3173e5028a21f90d24b5d7e0df86939b1ffbaa6233b9d92e8e9184b1636693a4"
+      },
+      "checkpoint_50": {
+        "iteration": 50,
+        "planner_updates": 78,
+        "pi_tensors": 24,
+        "changed_dec": 10,
+        "changed_contact": 10,
+        "changed_norm": 0,
+        "changed_wm": 23,
+        "changed_critic": 6
+      },
+      "prior_attempts": [
+        {
+          "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_105455_pm_t3_acp_stage2_H3_start_4090x1_10k_s0&page=1&pageSize=20",
+          "name": "20261222_105455_pm_t3_acp_stage2_H3_start_4090x1_10k_s0",
+          "id": 48445,
+          "status": "Failed",
+          "gpuCount": 1,
+          "podCount": 1,
+          "resourceName": "RTX4090-Group1",
+          "queueReason": null,
+          "queueOrder": null,
+          "queueAheadGpuCount": null,
+          "submitTimestamp": 1797908924434,
+          "startTimestamp": 1797910321000,
+          "endTimestamp": 1797910361000,
+          "checked_utc": "2026-12-22T03:33:55+00:00"
+        }
+      ]
+    },
+    "H4": {
+      "job_id": 48473,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_113429_pm_t3_acp_stage2_H4_hybrid_retry1_4090x1_10k_s0&page=1&pageSize=20",
+      "run": "20261222_113429_pm_t3_acp_stage2_H4_hybrid_retry1_4090x1_10k_s0",
+      "status_at_check": {
+        "name": "20261222_113429_pm_t3_acp_stage2_H4_hybrid_retry1_4090x1_10k_s0",
+        "id": 48473,
+        "status": "Running",
+        "gpuCount": 1,
+        "podCount": 1,
+        "resourceName": "RTX4090-Group1",
+        "queueReason": null,
+        "queueOrder": null,
+        "queueAheadGpuCount": null,
+        "submitTimestamp": 1797910536969,
+        "startTimestamp": 1797910548000,
+        "endTimestamp": null,
+        "checked_utc": "2026-12-22T03:45:05+00:00"
+      },
+      "run_dir": "/mnt/data/make/partymimic/jobs/20261222_113429_pm_t3_acp_stage2_H4_hybrid_retry1_4090x1_10k_s0",
+      "files": {
+        "train.sh": "07c35cbdb109f395a4e7566456f7f85a868be85af05c095755d16f364d987085",
+        "job.yaml": "5ff27f849fe9d57fd6a478a694dc9eff9e83716e01a570ed019582283654f951"
+      },
+      "verified": {
+        "name": "20261222_113429_pm_t3_acp_stage2_H4_hybrid_retry1_4090x1_10k_s0",
+        "started": true,
+        "exit_code": null,
+        "tail": "ACP {\"supervision\": \"reference\", \"iteration\": 50, \"eta_obs\": 0.0, \"eta_rew\": 0.0, \"entries\": 98304, \"accepted\": [0, 0, 0, 0], \"planner_updates\": 78, \"planner_skipped\": 0, \"aff",
+        "captured": [
+          "cuda_graph: captured one collection step in 0.1 s",
+          "cuda_graph: captured wm_update in 0.0 s, 12.5 GB reserved",
+          "cuda_graph: captured policy_update in 0.7 s, 18.7 GB reserved"
+        ],
+        "verified_utc": "2026-12-22T03:45:13+00:00",
+        "preflight": {
+          "robot": "t3_27dof",
+          "env_key": "d691f1469f120df597531d94e7c06812",
+          "init": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+          "init_sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9",
+          "parent_iteration": 16000,
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "gpu_count": 1,
+          "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+          "num_clips": 2992,
+          "total_frames": 2929599,
+          "coverage": {
+            "flat": 600,
+            "box58": 152,
+            "stairs_up": 1203,
+            "sit": 1,
+            "stairs_down": 1036
+          },
+          "acp_stage": 2,
+          "acp_h_study": "H4",
+          "acp_latent_dim": 32,
+          "acp_terrain_goal": "final",
+          "chair_reference": "quick_turn_v2"
+        },
+        "args": {
+          "robot": "t3_27dof",
+          "motion_dir": "/mnt/data/make/partymimic/jobs/20261221_225737_pm_t3_acp_stage1_single_xy_updown_4090x1_16k_s0/data/clips",
+          "seed": 0,
+          "iterations": 10000,
+          "num_envs": 4096,
+          "horizon": 32,
+          "hist": 10,
+          "pi_chunks": 2,
+          "lr": 0.0001,
+          "pi_lr_mult": 0.35,
+          "acp_stage": 2,
+          "acp_planner_batch": 4096,
+          "acp_command": "goal_xy",
+          "acp_terrain_goal": "final",
+          "acp_stage2_variant": "l_body",
+          "acp_planner_supervision": "reference",
+          "acp_latent_dim": 32,
+          "acp_h_study": "H4"
+        },
+        "initial": [
+          "ACP H4: rebase=False, planner_only=False, mixed=False, flat_hybrid=True",
+          "ACP 1 -> 2: strict l_body transfer from 16000, WM and reference critic loaded, new learner optimizers",
+          "ACP initial environments (flat, box58, stairs_up, stairs_down, sit) [2048, 684, 353, 331, 680]"
+        ],
+        "latest_iteration": 50,
+        "first_log": {
+          "iteration": 50.0,
+          "sim_steps": 774144.0,
+          "nonfinite": 0.0,
+          "wm_loss": 0.168523,
+          "pi_loss": -12.7112,
+          "v_loss": 0.140623,
+          "pi_gradnorm": 4.21186,
+          "imag_rew": 0.422989,
+          "sim_rew": 0.387403,
+          "flat_env_share": 0.5,
+          "pi_lr": 3.5e-05,
+          "wm_skip": 0.0,
+          "v_skip": 0.0
+        },
+        "planner_first": {
+          "supervision": "reference",
+          "iteration": 50,
+          "eta_obs": 0.0,
+          "eta_rew": 0.0,
+          "entries": 98304,
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "planner_updates": 78,
+          "planner_skipped": 0,
+          "affordance": 5.15918946877504,
+          "occupancy": 0.4333897126026643,
+          "reference": [
+            [
+              77,
+              77,
+              0,
+              0
+            ],
+            [
+              227,
+              174,
+              0,
+              0
+            ],
+            [
+              409,
+              349,
+              0,
+              0
+            ],
+            [
+              272,
+              270,
+              0,
+              0
+            ]
+          ],
+          "target_rate": [
+            0.5669727921485901,
+            0.5692921280860901,
+            0.003565079066902399,
+            0.0041347406804561615,
+            0.011884640902280807,
+            0.011934720911085606,
+            0.0,
+            0.0,
+            0.026767829433083534
+          ],
+          "predicted_rate": [
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512
+          ],
+          "reference_kinds": [
+            "flat",
+            "box58",
+            "stairs_up",
+            "sit"
+          ],
+          "variant": "l_body",
+          "h_study": "H4",
+          "flat_foot_rate": 0.3492063492063492,
+          "flat_empty_rate": 0.6507936507936508,
+          "moving_samples": 302019,
+          "moving_foot_rate": 0.34637887020353025,
+          "moving_label_rate": 0.9344147222525735,
+          "planner_only": false
+        },
+        "checkpoint_bytes": 52554685,
+        "sha256_50": "21acbc4e0ba819a8d7101ef8a3bee655f3b231b785f5c2646b84d51fcf0ec80e"
+      },
+      "checkpoint_50": {
+        "iteration": 50,
+        "planner_updates": 78,
+        "pi_tensors": 24,
+        "changed_dec": 10,
+        "changed_contact": 10,
+        "changed_norm": 0,
+        "changed_wm": 23,
+        "changed_critic": 6
+      },
+      "prior_attempts": [
+        {
+          "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_105455_pm_t3_acp_stage2_H4_hybrid_4090x1_10k_s0&page=1&pageSize=20",
+          "name": "20261222_105455_pm_t3_acp_stage2_H4_hybrid_4090x1_10k_s0",
+          "id": 48444,
+          "status": "Failed",
+          "gpuCount": 1,
+          "podCount": 1,
+          "resourceName": "RTX4090-Group1",
+          "queueReason": null,
+          "queueOrder": null,
+          "queueAheadGpuCount": null,
+          "submitTimestamp": 1797908916723,
+          "startTimestamp": 1797910321000,
+          "endTimestamp": 1797910361000,
+          "checked_utc": "2026-12-22T03:33:56+00:00"
+        }
+      ]
+    },
+    "H5": {
+      "job_id": 48450,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_105455_pm_t3_acp_stage2_H5_dual_4090x1_10k_s0&page=1&pageSize=20",
+      "run": "20261222_105455_pm_t3_acp_stage2_H5_dual_4090x1_10k_s0",
+      "status_at_check": {
+        "name": "20261222_105455_pm_t3_acp_stage2_H5_dual_4090x1_10k_s0",
+        "id": 48450,
+        "status": "Running",
+        "gpuCount": 1,
+        "podCount": 1,
+        "resourceName": "RTX4090-Group1",
+        "queueReason": null,
+        "queueOrder": null,
+        "queueAheadGpuCount": null,
+        "submitTimestamp": 1797909051314,
+        "startTimestamp": 1797909063000,
+        "endTimestamp": null,
+        "checked_utc": "2026-12-22T03:45:05+00:00"
+      },
+      "run_dir": "/mnt/data/make/partymimic/jobs/20261222_105455_pm_t3_acp_stage2_H5_dual_4090x1_10k_s0",
+      "files": {
+        "train.sh": "5ceafde0b82dc6431ced0c73c069f2176a0db3508ace68650f5b5e4de42bb215",
+        "job.yaml": "0f7e2534548315165ba1427646bc460368c95adbe7cad7937ed4ec0b539824a4"
+      },
+      "verified": {
+        "name": "20261222_105455_pm_t3_acp_stage2_H5_dual_4090x1_10k_s0",
+        "started": true,
+        "exit_code": null,
+        "tail": "ACP {\"supervision\": \"reference\", \"iteration\": 1950, \"eta_obs\": 0.18979999423027039, \"eta_rew\": 0.0, \"entries\": 73728, \"accepted\": [0, 0, 0, 0], \"planner_updates\": 2057, \"plann",
+        "captured": [
+          "cuda_graph: captured one collection step in 0.1 s",
+          "cuda_graph: captured wm_update in 0.0 s, 11.7 GB reserved",
+          "cuda_graph: captured policy_update in 1.0 s, 19.0 GB reserved"
+        ],
+        "verified_utc": "2026-12-22T03:45:13+00:00",
+        "preflight": {
+          "robot": "t3_27dof",
+          "env_key": "d691f1469f120df597531d94e7c06812",
+          "init": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+          "init_sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9",
+          "parent_iteration": 16000,
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "gpu_count": 1,
+          "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+          "num_clips": 2992,
+          "total_frames": 2929599,
+          "coverage": {
+            "flat": 600,
+            "box58": 152,
+            "stairs_up": 1203,
+            "sit": 1,
+            "stairs_down": 1036
+          },
+          "acp_stage": 2,
+          "acp_h_study": "H5",
+          "acp_latent_dim": 32,
+          "acp_terrain_goal": "final",
+          "chair_reference": "quick_turn_v2"
+        },
+        "args": {
+          "robot": "t3_27dof",
+          "motion_dir": "/mnt/data/make/partymimic/jobs/20261221_225737_pm_t3_acp_stage1_single_xy_updown_4090x1_16k_s0/data/clips",
+          "seed": 0,
+          "iterations": 10000,
+          "num_envs": 4096,
+          "horizon": 32,
+          "hist": 10,
+          "pi_chunks": 2,
+          "lr": 0.0001,
+          "pi_lr_mult": 0.35,
+          "acp_stage": 2,
+          "acp_planner_batch": 4096,
+          "acp_command": "goal_xy",
+          "acp_terrain_goal": "final",
+          "acp_stage2_variant": "l_body",
+          "acp_planner_supervision": "reference",
+          "acp_latent_dim": 32,
+          "acp_h_study": "H5"
+        },
+        "initial": [
+          "ACP H5: rebase=False, planner_only=False, mixed=True, flat_hybrid=False",
+          "ACP 1 -> 2: strict l_body transfer from 16000, WM and reference critic loaded, new learner optimizers",
+          "ACP initial environments (flat, box58, stairs_up, stairs_down, sit) [2048, 684, 353, 331, 680]",
+          "Stage 2 physical reference/contact lanes 1024 3072"
+        ],
+        "latest_iteration": 1950,
+        "first_log": {
+          "iteration": 50.0,
+          "sim_steps": 774144.0,
+          "nonfinite": 0.0,
+          "wm_loss": 0.167482,
+          "pi_loss": -13.4266,
+          "v_loss": 0.112017,
+          "pi_gradnorm": 3.48383,
+          "imag_rew": 0.4661,
+          "sim_rew": 0.418906,
+          "flat_env_share": 0.5,
+          "pi_lr": 3.5e-05,
+          "wm_skip": 0.0,
+          "v_skip": 0.0
+        },
+        "planner_first": {
+          "supervision": "reference",
+          "iteration": 50,
+          "eta_obs": 0.0,
+          "eta_rew": 0.0,
+          "entries": 73728,
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "planner_updates": 78,
+          "planner_skipped": 0,
+          "affordance": 5.159068963466546,
+          "occupancy": 0.43303763560759717,
+          "reference": [
+            [
+              58,
+              58,
+              0,
+              0
+            ],
+            [
+              167,
+              126,
+              0,
+              0
+            ],
+            [
+              304,
+              261,
+              0,
+              0
+            ],
+            [
+              198,
+              198,
+              0,
+              0
+            ]
+          ],
+          "target_rate": [
+            0.5667756199836731,
+            0.5685847401618958,
+            0.0035901193041354418,
+            0.0040377103723585606,
+            0.011740660294890404,
+            0.011731269769370556,
+            0.0,
+            0.0,
+            0.026129307225346565
+          ],
+          "predicted_rate": [
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512
+          ],
+          "reference_kinds": [
+            "flat",
+            "box58",
+            "stairs_up",
+            "sit"
+          ],
+          "variant": "l_body",
+          "h_study": "H5",
+          "flat_foot_rate": 0.3492063492063492,
+          "flat_empty_rate": 0.6507936507936508,
+          "moving_samples": 225478,
+          "moving_foot_rate": 0.3468231933935905,
+          "moving_label_rate": 0.9311418408891333,
+          "planner_only": false,
+          "physical_contact_reference": [
+            [
+              290304,
+              96768
+            ],
+            [
+              96957,
+              32319
+            ],
+            [
+              96957,
+              32319
+            ],
+            [
+              96390,
+              32130
+            ]
+          ],
+          "latent_mse_flat": 0.09970242872577556,
+          "latent_mse_obstacle": 0.09031085502113599,
+          "latent_weight_flat": 0.1,
+          "latent_weight_obstacle": 0.1,
+          "imagined_ref": 25600.0,
+          "imagined_contact": 76800.0,
+          "alignment_samples": 2457600.0,
+          "reference_return": 13.357755126953125,
+          "contact_return": 13.754033203125
+        },
+        "checkpoint_bytes": 69980608,
+        "sha256_50": "b40b98bd24455a489f50ba170242755604849bc06cdb068643090382884a8b80"
+      },
+      "checkpoint_50": {
+        "iteration": 50,
+        "planner_updates": 78,
+        "pi_tensors": 24,
+        "changed_dec": 10,
+        "changed_contact": 10,
+        "changed_norm": 0,
+        "changed_wm": 23,
+        "changed_critic": 6,
+        "frozen_reference_tensors": 13
+      }
+    },
+    "H6": {
+      "job_id": 48475,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_113429_pm_t3_acp_stage2_H6_wm_plan_retry1_4090x1_10k_s0&page=1&pageSize=20",
+      "run": "20261222_113429_pm_t3_acp_stage2_H6_wm_plan_retry1_4090x1_10k_s0",
+      "status_at_check": {
+        "name": "20261222_113429_pm_t3_acp_stage2_H6_wm_plan_retry1_4090x1_10k_s0",
+        "id": 48475,
+        "status": "Running",
+        "gpuCount": 1,
+        "podCount": 1,
+        "resourceName": "RTX4090-Group1",
+        "queueReason": null,
+        "queueOrder": null,
+        "queueAheadGpuCount": null,
+        "submitTimestamp": 1797910541967,
+        "startTimestamp": 1797910552000,
+        "endTimestamp": null,
+        "checked_utc": "2026-12-22T03:45:06+00:00"
+      },
+      "run_dir": "/mnt/data/make/partymimic/jobs/20261222_113429_pm_t3_acp_stage2_H6_wm_plan_retry1_4090x1_10k_s0",
+      "files": {
+        "train.sh": "70bb3979b135e394e3b3f4fff625c20eec574816c1771a48fccf0a29ab754858",
+        "job.yaml": "013e17bba49c7465c9248b24e65e67bfbb6c2b7e993beeb46a6bdd45bffdb27f"
+      },
+      "verified": {
+        "name": "20261222_113429_pm_t3_acp_stage2_H6_wm_plan_retry1_4090x1_10k_s0",
+        "started": true,
+        "exit_code": null,
+        "tail": "ACP {\"supervision\": \"reference\", \"iteration\": 350, \"eta_obs\": 0.0, \"eta_rew\": 0.0, \"entries\": 98304, \"accepted\": [0, 0, 0, 0], \"planner_updates\": 391, \"planner_skipped\": 0, \"a",
+        "captured": [
+          "cuda_graph: captured one collection step in 0.1 s",
+          "cuda_graph: captured model_gradients in 0.3 s, 13.4 GB reserved",
+          "cuda_graph: captured wm_update in 0.0 s, 13.8 GB reserved",
+          "cuda_graph: captured policy_update in 0.2 s, 14.9 GB reserved"
+        ],
+        "verified_utc": "2026-12-22T03:45:14+00:00",
+        "preflight": {
+          "robot": "t3_27dof",
+          "env_key": "d691f1469f120df597531d94e7c06812",
+          "init": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+          "init_sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9",
+          "parent_iteration": 16000,
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "gpu_count": 1,
+          "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+          "num_clips": 2992,
+          "total_frames": 2929599,
+          "coverage": {
+            "flat": 600,
+            "box58": 152,
+            "stairs_up": 1203,
+            "sit": 1,
+            "stairs_down": 1036
+          },
+          "acp_stage": 2,
+          "acp_h_study": "H6",
+          "acp_latent_dim": 32,
+          "acp_terrain_goal": "final",
+          "chair_reference": "quick_turn_v2"
+        },
+        "args": {
+          "robot": "t3_27dof",
+          "motion_dir": "/mnt/data/make/partymimic/jobs/20261221_225737_pm_t3_acp_stage1_single_xy_updown_4090x1_16k_s0/data/clips",
+          "seed": 0,
+          "iterations": 10000,
+          "num_envs": 4096,
+          "horizon": 32,
+          "hist": 10,
+          "pi_chunks": 2,
+          "lr": 0.0001,
+          "pi_lr_mult": 0.35,
+          "acp_stage": 2,
+          "acp_planner_batch": 4096,
+          "acp_command": "goal_xy",
+          "acp_terrain_goal": "final",
+          "acp_stage2_variant": "l_body",
+          "acp_planner_supervision": "reference",
+          "acp_latent_dim": 32,
+          "acp_h_study": "H6",
+          "acp_h_model_batch": 96,
+          "acp_h_model_horizon": 16,
+          "acp_h_ratio": 0.2,
+          "acp_h_progress": 0.5
+        },
+        "initial": [
+          "ACP H6: rebase=True, planner_only=True, mixed=False, flat_hybrid=False",
+          "ACP 1 -> 2: strict l_body transfer from 16000, WM and reference critic loaded, new learner optimizers",
+          "ACP initial environments (flat, box58, stairs_up, stairs_down, sit) [2048, 684, 353, 331, 680]"
+        ],
+        "latest_iteration": 400,
+        "first_log": {
+          "iteration": 50.0,
+          "sim_steps": 774144.0,
+          "nonfinite": 0.0,
+          "wm_loss": 0.199853,
+          "pi_loss": -10.8619,
+          "v_loss": 0.364037,
+          "pi_gradnorm": 0.0,
+          "imag_rew": 0.463009,
+          "sim_rew": 0.407334,
+          "flat_env_share": 0.5,
+          "pi_lr": 0.0,
+          "wm_skip": 0.0,
+          "v_skip": 0.0
+        },
+        "planner_first": {
+          "supervision": "reference",
+          "iteration": 50,
+          "eta_obs": 0.0,
+          "eta_rew": 0.0,
+          "entries": 98304,
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "planner_updates": 78,
+          "planner_skipped": 0,
+          "affordance": 5.1575493445763225,
+          "occupancy": 0.4323847844050481,
+          "reference": [
+            [
+              77,
+              77,
+              0,
+              0
+            ],
+            [
+              229,
+              169,
+              0,
+              0
+            ],
+            [
+              407,
+              348,
+              0,
+              0
+            ],
+            [
+              270,
+              268,
+              0,
+              0
+            ]
+          ],
+          "target_rate": [
+            0.5649852156639099,
+            0.5639961361885071,
+            0.0035525590647011995,
+            0.003937550354748964,
+            0.011446439661085606,
+            0.011884640902280807,
+            0.0,
+            0.0,
+            0.026880508288741112
+          ],
+          "predicted_rate": [
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512
+          ],
+          "reference_kinds": [
+            "flat",
+            "box58",
+            "stairs_up",
+            "sit"
+          ],
+          "variant": "l_body",
+          "h_study": "H6",
+          "flat_foot_rate": 0.3492063492063492,
+          "flat_empty_rate": 0.6507936507936508,
+          "moving_samples": 302342,
+          "moving_foot_rate": 0.34600882444384173,
+          "moving_label_rate": 0.9693459724418043,
+          "planner_only": true,
+          "model_mimic": 0.6286338414901342,
+          "model_goal": 0.20237456835233247,
+          "hard_soft_rmse": 0.08911350445869641,
+          "supervised_grad_norm": 0.34143817119109326,
+          "model_grad_norm": 0.06250944504371056,
+          "model_scale": 3.765568659855769,
+          "model_grad_ratio": 0.1365366593385354,
+          "model_skipped": 0,
+          "model_updates": 78
+        },
+        "checkpoint_bytes": 52554813,
+        "sha256_50": "a9fa468bac79cb9b74741ebf9f2887bdc80e242a0b3a493c6db959513f357d72"
+      },
+      "checkpoint_50": {
+        "iteration": 50,
+        "planner_updates": 78,
+        "pi_tensors": 24,
+        "changed_dec": 0,
+        "changed_contact": 0,
+        "changed_norm": 0,
+        "changed_wm": 0,
+        "changed_critic": 0,
+        "unchanged_tensors": 56
+      },
+      "prior_attempts": [
+        {
+          "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_105455_pm_t3_acp_stage2_H6_wm_plan_4090x1_10k_s0&page=1&pageSize=20",
+          "name": "20261222_105455_pm_t3_acp_stage2_H6_wm_plan_4090x1_10k_s0",
+          "id": 48448,
+          "status": "Failed",
+          "gpuCount": 1,
+          "podCount": 1,
+          "resourceName": "RTX4090-Group1",
+          "queueReason": null,
+          "queueOrder": null,
+          "queueAheadGpuCount": null,
+          "submitTimestamp": 1797908994028,
+          "startTimestamp": 1797910321000,
+          "endTimestamp": 1797910361000,
+          "checked_utc": "2026-12-22T03:33:56+00:00"
+        }
+      ]
+    },
+    "H7": {
+      "job_id": 48449,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_105455_pm_t3_acp_stage2_H7_combo_4090x1_10k_s0&page=1&pageSize=20",
+      "run": "20261222_105455_pm_t3_acp_stage2_H7_combo_4090x1_10k_s0",
+      "status_at_check": {
+        "name": "20261222_105455_pm_t3_acp_stage2_H7_combo_4090x1_10k_s0",
+        "id": 48449,
+        "status": "Running",
+        "gpuCount": 1,
+        "podCount": 1,
+        "resourceName": "RTX4090-Group1",
+        "queueReason": null,
+        "queueOrder": null,
+        "queueAheadGpuCount": null,
+        "submitTimestamp": 1797909030609,
+        "startTimestamp": 1797909043000,
+        "endTimestamp": null,
+        "checked_utc": "2026-12-22T03:45:06+00:00"
+      },
+      "run_dir": "/mnt/data/make/partymimic/jobs/20261222_105455_pm_t3_acp_stage2_H7_combo_4090x1_10k_s0",
+      "files": {
+        "train.sh": "1871ad2ae455fa9beee06c99b808d36b7392caa9405b682811c97656bfd469f4",
+        "job.yaml": "086859e8a43247baeffb0f880e4bf0f7d96fe6fa7f650a754100d51d01b89923"
+      },
+      "verified": {
+        "name": "20261222_105455_pm_t3_acp_stage2_H7_combo_4090x1_10k_s0",
+        "started": true,
+        "exit_code": null,
+        "tail": "ACP {\"supervision\": \"reference\", \"iteration\": 1850, \"eta_obs\": 0.16979999840259552, \"eta_rew\": 0.0, \"entries\": 98304, \"accepted\": [0, 0, 0, 0], \"planner_updates\": 1953, \"plann",
+        "captured": [
+          "cuda_graph: captured one collection step in 0.1 s",
+          "cuda_graph: captured model_gradients in 0.3 s, 13.6 GB reserved",
+          "cuda_graph: captured wm_update in 0.0 s, 14.4 GB reserved",
+          "cuda_graph: captured policy_update in 0.7 s, 20.2 GB reserved"
+        ],
+        "verified_utc": "2026-12-22T03:45:14+00:00",
+        "preflight": {
+          "robot": "t3_27dof",
+          "env_key": "d691f1469f120df597531d94e7c06812",
+          "init": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+          "init_sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9",
+          "parent_iteration": 16000,
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "gpu_count": 1,
+          "index_sha256": "d6f856e503d49acf355290bfabb0bf6b720c3d9d470a2c21c271ab90df500852",
+          "num_clips": 3504,
+          "total_frames": 3068351,
+          "coverage": {
+            "flat": 1112,
+            "box58": 152,
+            "stairs_up": 1203,
+            "sit": 1,
+            "stairs_down": 1036
+          },
+          "acp_stage": 2,
+          "acp_h_study": "H7",
+          "acp_latent_dim": 32,
+          "acp_terrain_goal": "final",
+          "chair_reference": "quick_turn_v2"
+        },
+        "args": {
+          "robot": "t3_27dof",
+          "motion_dir": "/mnt/data/make/partymimic/datasets/t3_acp_xy_h_starts_d6f856e503d4/clips",
+          "seed": 0,
+          "iterations": 10000,
+          "num_envs": 4096,
+          "horizon": 32,
+          "hist": 10,
+          "pi_chunks": 2,
+          "lr": 0.0001,
+          "pi_lr_mult": 0.035,
+          "acp_stage": 2,
+          "acp_planner_batch": 4096,
+          "acp_command": "goal_xy",
+          "acp_terrain_goal": "final",
+          "acp_stage2_variant": "l_body",
+          "acp_planner_supervision": "reference",
+          "acp_latent_dim": 32,
+          "acp_h_study": "H7",
+          "acp_h_model_batch": 96,
+          "acp_h_model_horizon": 16,
+          "acp_h_ratio": 0.12,
+          "acp_h_progress": 0.2,
+          "acp_h_unlock": 3000
+        },
+        "initial": [
+          "H flat lanes (ordinary, start, stop, turn-start, hold, terrain) [1536, 384, 0, 128, 0, 2048]",
+          "ACP H7: rebase=True, planner_only=False, mixed=False, flat_hybrid=True",
+          "ACP 1 -> 2: strict l_body transfer from 16000, WM and reference critic loaded, new learner optimizers",
+          "ACP initial environments (flat, box58, stairs_up, stairs_down, sit) [2048, 684, 353, 331, 680]"
+        ],
+        "latest_iteration": 1850,
+        "first_log": {
+          "iteration": 50.0,
+          "sim_steps": 774144.0,
+          "nonfinite": 0.0,
+          "wm_loss": 0.170602,
+          "pi_loss": -12.0478,
+          "v_loss": 0.197487,
+          "pi_gradnorm": 6.39267,
+          "imag_rew": 0.414883,
+          "sim_rew": 0.376666,
+          "flat_env_share": 0.5,
+          "pi_lr": 0.0,
+          "wm_skip": 0.0,
+          "v_skip": 0.0
+        },
+        "planner_first": {
+          "supervision": "reference",
+          "iteration": 50,
+          "eta_obs": 0.0,
+          "eta_rew": 0.0,
+          "entries": 98304,
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "planner_updates": 78,
+          "planner_skipped": 0,
+          "affordance": 5.159604977338742,
+          "occupancy": 0.42194190392127406,
+          "reference": [
+            [
+              276,
+              276,
+              0,
+              0
+            ],
+            [
+              217,
+              167,
+              0,
+              0
+            ],
+            [
+              407,
+              345,
+              0,
+              0
+            ],
+            [
+              281,
+              280,
+              0,
+              0
+            ]
+          ],
+          "target_rate": [
+            0.5312312245368958,
+            0.5297914147377014,
+            0.0033553687389940023,
+            0.0037434897385537624,
+            0.01236353162676096,
+            0.012676532380282879,
+            0.0,
+            0.0,
+            0.027321839705109596
+          ],
+          "predicted_rate": [
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512,
+            0.3492063581943512
+          ],
+          "reference_kinds": [
+            "flat",
+            "box58",
+            "stairs_up",
+            "sit"
+          ],
+          "variant": "l_body",
+          "h_study": "H7",
+          "flat_foot_rate": 0.3492063492063492,
+          "flat_empty_rate": 0.6507936507936508,
+          "moving_samples": 266552,
+          "moving_foot_rate": 0.307677301239533,
+          "moving_label_rate": 0.943849605330292,
+          "planner_only": false,
+          "flat_lane_counts": [
+            1536,
+            384,
+            0,
+            128,
+            0,
+            2048
+          ],
+          "observed_steps": [
+            290304,
+            72576,
+            0,
+            24192,
+            0,
+            387072
+          ],
+          "start_goal_events": [
+            0,
+            389,
+            0,
+            131,
+            0,
+            0
+          ],
+          "encoder_unlocked": false,
+          "model_mimic": 0.6372386736747546,
+          "model_goal": 0.07998994069221692,
+          "hard_soft_rmse": 0.08873710876856095,
+          "supervised_grad_norm": 0.3453694123488206,
+          "model_grad_norm": 0.03110828460791172,
+          "model_scale": 3.2367007915790262,
+          "model_grad_ratio": 0.10168078618171887,
+          "model_skipped": 0,
+          "model_updates": 78
+        },
+        "checkpoint_bytes": 52554813,
+        "sha256_50": "dda5f46a4846e20a90a1df36a34b557ad8103a83c2c8f94ba7aff5a4d73d9c87"
+      },
+      "checkpoint_50": {
+        "iteration": 50,
+        "planner_updates": 78,
+        "pi_tensors": 24,
+        "changed_dec": 0,
+        "changed_contact": 0,
+        "changed_norm": 0,
+        "changed_wm": 23,
+        "changed_critic": 6
+      }
+    }
+  },
+  "checks": {
+    "real_coverage": {
+      "H3": {
+        "lanes": [
+          1024,
+          512,
+          205,
+          205,
+          102,
+          2048
+        ],
+        "starts": 71700,
+        "clips": 512,
+        "wait_bins": 126,
+        "min_sec": 0.5,
+        "max_sec": 3.0
+      },
+      "H7": {
+        "lanes": [
+          1536,
+          384,
+          0,
+          128,
+          0,
+          2048
+        ],
+        "starts": 51200,
+        "clips": 512,
+        "wait_bins": 126,
+        "min_sec": 0.5,
+        "max_sec": 3.0
+      },
+      "active_frames_verified": 61952,
+      "goal_bearing_bins": [
+        33,
+        39,
+        54,
+        77,
+        92,
+        59,
+        60,
+        98
+      ],
+      "goal_distance_m": [
+        0.4773861765861511,
+        2.266098737716675,
+        7.805082321166992
+      ],
+      "worst_ground_gap_m": -0.003907972946763039,
+      "walk": 54287,
+      "stop": 314,
+      "hold": 30
+    },
+    "lags": {
+      "n_clips": 29,
+      "walking": 71279,
+      "terrain": 2321,
+      "lag": [
+        {
+          "m": 0.0,
+          "yaw_deg": 0,
+          "old": 0.9640427231788635,
+          "new": 0.9640427231788635
+        },
+        {
+          "m": 0.0,
+          "yaw_deg": 90,
+          "old": 0.7419857382774353,
+          "new": 0.9640427231788635
+        },
+        {
+          "m": 0.4,
+          "yaw_deg": 0,
+          "old": 0.5563068985939026,
+          "new": 0.9640427231788635
+        },
+        {
+          "m": 0.4,
+          "yaw_deg": 90,
+          "old": 0.08412014693021774,
+          "new": 0.9640427231788635
+        },
+        {
+          "m": 0.6,
+          "yaw_deg": 0,
+          "old": 0.13565005362033844,
+          "new": 0.9640427231788635
+        },
+        {
+          "m": 0.6,
+          "yaw_deg": 90,
+          "old": 0.018308337777853012,
+          "new": 0.9640427231788635
+        }
+      ],
+      "replay_pairs": 8192
+    },
+    "small_compiled": {
+      "H1": {
+        "iteration": 8,
+        "planner_updates": 21,
+        "pi_tensors": 24,
+        "changed_dec": 10,
+        "changed_contact": 10,
+        "changed_norm": 0,
+        "changed_wm": 23,
+        "changed_critic": 6,
+        "planner_changed_after_2": 35
+      },
+      "H2": {
+        "iteration": 8,
+        "planner_updates": 21,
+        "pi_tensors": 24,
+        "changed_dec": 0,
+        "changed_contact": 0,
+        "changed_norm": 0,
+        "changed_wm": 0,
+        "changed_critic": 0,
+        "unchanged_tensors": 56,
+        "planner_changed_after_2": 35
+      },
+      "H3": {
+        "iteration": 8,
+        "planner_updates": 75,
+        "pi_tensors": 24,
+        "changed_dec": 10,
+        "changed_contact": 10,
+        "changed_norm": 0,
+        "changed_wm": 23,
+        "changed_critic": 6,
+        "planner_changed_after_2": 35,
+        "start_events": 11
+      },
+      "H4": {
+        "iteration": 8,
+        "planner_updates": 21,
+        "pi_tensors": 24,
+        "changed_dec": 10,
+        "changed_contact": 10,
+        "changed_norm": 0,
+        "changed_wm": 23,
+        "changed_critic": 6,
+        "planner_changed_after_2": 35
+      },
+      "H5": {
+        "iteration": 8,
+        "planner_updates": 21,
+        "pi_tensors": 24,
+        "changed_dec": 10,
+        "changed_contact": 10,
+        "changed_norm": 0,
+        "changed_wm": 23,
+        "changed_critic": 6,
+        "frozen_reference_tensors": 13,
+        "planner_changed_after_2": 35
+      },
+      "H6": {
+        "iteration": 8,
+        "planner_updates": 21,
+        "pi_tensors": 24,
+        "changed_dec": 0,
+        "changed_contact": 0,
+        "changed_norm": 0,
+        "changed_wm": 0,
+        "changed_critic": 0,
+        "unchanged_tensors": 56,
+        "planner_changed_after_2": 35,
+        "model_updates": 21
+      },
+      "H7": {
+        "iteration": 8,
+        "planner_updates": 75,
+        "pi_tensors": 24,
+        "changed_dec": 0,
+        "changed_contact": 10,
+        "changed_norm": 0,
+        "changed_wm": 23,
+        "changed_critic": 6,
+        "planner_changed_after_2": 35,
+        "start_events": 8,
+        "model_updates": 75
+      }
+    },
+    "full_guidance": {
+      "H6": {
+        "imitation": {
+          "return_mean": 0.6398059129714966,
+          "norm": 0.004116273485124111,
+          "occupancy_norm_sum": 0.008979640202596784,
+          "attention_norm_sum": 0.0021043449523858726
+        },
+        "progress": {
+          "return_mean": 0.18732567131519318,
+          "norm": 0.009826837107539177,
+          "occupancy_norm_sum": 0.021292804856784642,
+          "attention_norm_sum": 0.004994538438040763
+        },
+        "tracker_wm_grads_unchanged": true,
+        "batch": 96,
+        "horizon": 16,
+        "hard_soft_gap": 0.13168589770793915,
+        "device_reserved_gb": 4.966796875
+      },
+      "H7": {
+        "imitation": {
+          "return_mean": 0.6304002404212952,
+          "norm": 0.011188053525984287,
+          "occupancy_norm_sum": 0.020431660173926502,
+          "attention_norm_sum": 0.007077591319102794
+        },
+        "progress": {
+          "return_mean": 0.0671369731426239,
+          "norm": 0.010996300727128983,
+          "occupancy_norm_sum": 0.020790834678336978,
+          "attention_norm_sum": 0.006820710259489715
+        },
+        "tracker_wm_grads_unchanged": true,
+        "batch": 96,
+        "horizon": 16,
+        "hard_soft_gap": 0.05369804427027702,
+        "device_reserved_gb": 4.994140625
+      }
+    },
+    "shared_preflight": [
+      {
+        "group": "acp_goal_xy",
+        "coverage": {
+          "flat": 600,
+          "box58": 152,
+          "stairs_up": 1203,
+          "sit": 1,
+          "stairs_down": 1036
+        },
+        "total_frames": 2929599,
+        "flat_active_frames": 1617660,
+        "chair_reference": "quick_turn_v2",
+        "acp_terrain_goal": "final",
+        "acp_latent_dim": 32,
+        "acp_h_study": "H1",
+        "acp_goal_progress_weight": 0.0,
+        "init": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+        "init_sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9",
+        "parent_iteration": 16000,
+        "acp_stage": 2
+      },
+      {
+        "group": "acp_goal_xy",
+        "coverage": {
+          "flat": 1112,
+          "box58": 152,
+          "stairs_up": 1203,
+          "sit": 1,
+          "stairs_down": 1036
+        },
+        "total_frames": 3068351,
+        "flat_active_frames": 1679612,
+        "chair_reference": "quick_turn_v2",
+        "acp_terrain_goal": "final",
+        "acp_latent_dim": 32,
+        "h_bank_sha256": "c7f952e3ea4518d92ab0d54485d1ecb562a0fdb4eeff06b691131abf8edf606a",
+        "h_start_clips": 512,
+        "acp_h_study": "H7",
+        "acp_goal_progress_weight": 0.0,
+        "init": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+        "init_sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9",
+        "parent_iteration": 16000,
+        "acp_stage": 2
+      }
+    ]
+  }
+}

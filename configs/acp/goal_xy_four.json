@@ -1,0 +1,54 @@
+{
+  "run": "20261221_170648_pm_t3_acp_stage12_goal_xy_four_4090x1_16k_10k_s0",
+  "dlc_id": 47947,
+  "job_url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261221_170648_pm_t3_acp_stage12_goal_xy_four_4090x1_16k_10k_s0&page=1&pageSize=20",
+  "remote_dir": "/mnt/data/make/partymimic/jobs/20261221_170648_pm_t3_acp_stage12_goal_xy_four_4090x1_16k_10k_s0",
+  "robot": "t3_27dof",
+  "command": "goal_xy",
+  "frame": "world_m_to_root_yaw",
+  "seed": 0,
+  "num_envs": 4096,
+  "reference_radius_m": 0.3,
+  "autonomous_radius_m": 0.5,
+  "terrain_lookahead_frames": [
+    25,
+    75
+  ],
+  "fps": 50,
+  "coverage": {
+    "flat": 600,
+    "box58": 152,
+    "stairs_up": 1203,
+    "sit": 1
+  },
+  "source_indices": [
+    "90bd755da2bc3a75fc1e5682b19dbbbeece1aa3997825004cfaace1a1f229ce4",
+    "2e94ab871e28ded16ebea0c3b5a40bbda61737189977f0adafce151593f10486"
+  ],
+  "index_sha256": "c8fdfde75335b65a9a5da0416c8382a785a9d9714f5a8d8a81e379645118edaf",
+  "chain": "configs/dlc/t3_acp_goal_xy_chain.sh",
+  "archive_sha256": "d43eca46b2bf0c413144cb3fda8fc1ba1b76b628739bc521c41609bc32f1c67b",
+  "stages": {
+    "1": {
+      "script": "configs/dlc/archive/goal_xy_stationary/t3_acp_stage1_goal_xy.sh",
+      "sha256": "7d0e5200bc771170885c94ebfc88b88cc9506712d9c067707c0288fde98b7d8d",
+      "baseline": "L",
+      "iterations": 16000,
+      "submitted_in_chain": true
+    },
+    "2": {
+      "script": "configs/dlc/archive/goal_xy_stationary/t3_acp_stage2_goal_xy.sh",
+      "sha256": "240c692cac471f25133763b0562a3204a768480f88386c5adea044b94c1335fd",
+      "baseline": "D",
+      "iterations": 10000,
+      "submitted_in_chain": true
+    },
+    "3": {
+      "script": "configs/dlc/archive/goal_xy_stationary/t3_acp_stage3_goal_xy.sh",
+      "sha256": "da60ed37ab066e67230003e35497e22754c409be752f388314e85bccdf8c8cc7",
+      "baseline": "release",
+      "iterations": 10000,
+      "submitted_in_chain": false
+    }
+  }
+}

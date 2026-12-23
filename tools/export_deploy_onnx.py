@@ -127,6 +127,8 @@ def load(ckpt: str) -> tuple[Policy, dict]:
     global SPEC, P
     ck = torch.load(ckpt, map_location="cpu", weights_only=False)
     a = ck["args"]
+    if a.get("velocity"):
+        raise SystemExit("Velocity checkpoint. Use play.py --velocity --ckpt PATH or tools/export_velocity.py")
     SPEC = get_robot(a.get("robot", "g1"))
     P = 3 * len(SPEC.joint_names) + 6
     if a.get("wm_contact", 0) or a.get("pi_arch", "mlp") != "mlp":

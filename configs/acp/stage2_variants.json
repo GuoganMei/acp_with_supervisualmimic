@@ -1,0 +1,232 @@
+{
+  "parent": "20261220_203310_pm_t3_acp_stage1_L_svmroot_stairs_4090x1_16k_s0",
+  "common_args": "configs/acp/stage2_L_cmd.json",
+  "preflight": {
+    "init": "/mnt/data/make/partymimic/jobs/20261220_203310_pm_t3_acp_stage1_L_svmroot_stairs_4090x1_16k_s0/train/last.pt",
+    "init_sha256": "41ac59439405a2179d9fb8567af76a2b89eea92efd622a5a1158358400a0bf40",
+    "index_sha256": "6746a9bef4c9403bc3b2bef0d0f883520426b9d03dbdc4aa1b62db455fc5b375",
+    "terrain_sha256": "208a6dd71f7d5a5931e59dd1065e749a3a26d0a14b075de81afb5eed1f97f21f",
+    "total_frames": 1832414,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "gpu_count": 1,
+    "group": "box58_stairs",
+    "motion_dir": "/mnt/data/make/partymimic/jobs/20261217_155355_pm_t3_v6_flat_box58_stairs_probe_40k_s0/data/clips",
+    "acp_stage": 2,
+    "env_key": "d691f1469f120df597531d94e7c06812"
+  },
+  "candidates": [
+    8000,
+    8500,
+    9000,
+    9500,
+    10000
+  ],
+  "groups": {
+    "base": {
+      "dlc_id": 47607,
+      "run": "20261221_003442_pm_t3_acp_stage2_L_planner_cmd_4090x1_10k_s0",
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261221_003442_pm_t3_acp_stage2_L_planner_cmd_4090x1_10k_s0&page=1&pageSize=20",
+      "script": "configs/dlc/t3_acp_stage2_47607.sh",
+      "variant": null,
+      "script_sha256": "9be608b367050f0869e8320e456f0cb26425bed13f8fec2e3b2f9532f9177122",
+      "source_sha256": "03b4325ce39ab3689ffcf04def250a71824e8361669fb7a9c6edcedef4050a3e",
+      "args_sha256": "bca9660474c4df17ba6b66cd6ab5616dade6511b9fb971e88a0e8ea46d3726d7",
+      "status": "Succeeded",
+      "last_logged_iteration": 10000,
+      "available": [
+        8000,
+        8500,
+        9000,
+        9500,
+        10000
+      ],
+      "last_checkpoint": "ckpt_010000.pt",
+      "last_checkpoint_sha256": "78867caa9513e1c5e11090432e5247ab37c2ea21e9890d635437e159a19ded53"
+    },
+    "A": {
+      "dlc_id": 47770,
+      "run": "20261221_101614_pm_t3_acp_stage2_A_freeze_decoder_4090x1_10k_s0",
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261221_101614_pm_t3_acp_stage2_A_freeze_decoder_4090x1_10k_s0&page=1&pageSize=20",
+      "script": "configs/dlc/t3_acp_stage2_a.sh",
+      "variant": "freeze_decoder",
+      "script_sha256": "db36f62a0d265c511f4fe630cf14299614f16c5d967d213a8b8ad65db654d6b7",
+      "source_sha256": "ab3327398c6961d4b1968438357d5f47bdf3b52a3df6d582a227cb1f0461ea07",
+      "args_sha256": "c91cb8ab0206c026c4be8a54965d91dc7a48a9bb89742ef5da2c07ffca62af9a",
+      "local_check": {
+        "variant": "freeze_decoder",
+        "checkpoint": "ckpt_000025.pt",
+        "iteration": 25,
+        "sha256": "229d7a31450ec35a7c7f8e9686134481c2f6693443b8a0163e5e23c888d9b533",
+        "parent_sha256": "41ac59439405a2179d9fb8567af76a2b89eea92efd622a5a1158358400a0bf40",
+        "decoder_delta": 0.0,
+        "contact_delta": 0.0008205405902117491,
+        "wm_delta": 0.0038430753629654646,
+        "critic_delta": 0.004820793867111206,
+        "planner_since": 2,
+        "planner_delta": 0.00033966079354286194,
+        "skips": {
+          "wm_skip": 0,
+          "v_skip": 3,
+          "nonfinite": 0,
+          "planner": 0
+        },
+        "sim_steps": 244736,
+        "eta_obs": 1.0,
+        "eta_rew": 1.0,
+        "accepted": [
+          8,
+          10,
+          18
+        ],
+        "planner_updates": 57
+      },
+      "status": "Stopped",
+      "stopped_at": "2026-12-21T12:26:02+08:00",
+      "last_logged_iteration": 9650,
+      "available": [
+        8000,
+        8500,
+        9000,
+        9500
+      ],
+      "last_checkpoint": "ckpt_009500.pt",
+      "last_checkpoint_sha256": "eba603781ef61fc3569871e2b7907e82a22452a7c6694b0a1704c79fc8abbd03"
+    },
+    "B": {
+      "dlc_id": 47774,
+      "run": "20261221_102224_pm_t3_acp_stage2_B_mixed_retry_4090x1_10k_s0",
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261221_102224_pm_t3_acp_stage2_B_mixed_retry_4090x1_10k_s0&page=1&pageSize=20",
+      "script": "configs/dlc/t3_acp_stage2_b.sh",
+      "variant": "mixed",
+      "script_sha256": "13337fe489ff7e3ea7b3251bd25f8f61d351e43b88f8203006d4e5ec4d2137ca",
+      "source_sha256": "ab3327398c6961d4b1968438357d5f47bdf3b52a3df6d582a227cb1f0461ea07",
+      "args_sha256": "049fcd2217478955e47d0c4cb9ceeab8cbf19c2d480dff963316a805ec948cd5",
+      "local_check": {
+        "variant": "mixed",
+        "checkpoint": "ckpt_000025.pt",
+        "iteration": 25,
+        "sha256": "e4f5b20b061fa93ab53d8f7524961c4335f46c7a5a36e19c379a60fd79dc5dab",
+        "parent_sha256": "41ac59439405a2179d9fb8567af76a2b89eea92efd622a5a1158358400a0bf40",
+        "decoder_delta": 0.0008314782753586769,
+        "contact_delta": 0.0007927082479000092,
+        "wm_delta": 0.0032426118850708008,
+        "critic_delta": 0.004807978868484497,
+        "reference_delta": 0.0007982365787029266,
+        "critic_indicator_norm": 0.018683630973100662,
+        "planner_since": 2,
+        "planner_delta": 0.00032526254653930664,
+        "skips": {
+          "wm_skip": 0,
+          "v_skip": 3,
+          "nonfinite": 0,
+          "planner": 0
+        },
+        "sim_steps": 244736,
+        "eta_obs": 1.0,
+        "eta_rew": 1.0,
+        "accepted": [
+          7,
+          6,
+          13
+        ],
+        "planner_updates": 52,
+        "physical_contact_reference": [
+          [
+            91776,
+            30592
+          ],
+          [
+            45888,
+            15296
+          ],
+          [
+            45888,
+            15296
+          ]
+        ],
+        "imagined_contact": 600,
+        "imagined_ref": 200,
+        "alignment_samples": 4800
+      },
+      "status": "Stopped",
+      "stopped_at": "2026-12-21T12:26:02+08:00",
+      "last_logged_iteration": 9300,
+      "available": [
+        8000,
+        8500,
+        9000
+      ],
+      "last_checkpoint": "ckpt_009000.pt",
+      "last_checkpoint_sha256": "57ec950b8f99f1f1ab5f0ccb20eb3ffb6c4592b1939ff4aeab8444b5771757c7"
+    },
+    "C": {
+      "dlc_id": 47775,
+      "run": "20261221_101614_pm_t3_acp_stage2_C_teacher_4090x1_10k_s0",
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261221_101614_pm_t3_acp_stage2_C_teacher_4090x1_10k_s0&page=1&pageSize=20",
+      "script": "configs/dlc/t3_acp_stage2_c.sh",
+      "variant": "teacher",
+      "script_sha256": "52bd477b9295db792dd847fb9b4b3757f6fd2b85351429780ca9cc9ef7bf2f3f",
+      "source_sha256": "ab3327398c6961d4b1968438357d5f47bdf3b52a3df6d582a227cb1f0461ea07",
+      "args_sha256": "4eb7d4a56193c6723a4ebdf51a526302aadba18d3e716d914038009652d386e7",
+      "local_check": {
+        "variant": "teacher",
+        "checkpoint": "ckpt_000025.pt",
+        "iteration": 25,
+        "sha256": "d3f1adae84a8f6e68a6186f7470596e395c4b20b13d90b7826acb8e7e041f38d",
+        "parent_sha256": "41ac59439405a2179d9fb8567af76a2b89eea92efd622a5a1158358400a0bf40",
+        "decoder_delta": 0.0008214116096496582,
+        "contact_delta": 0.0007956121116876602,
+        "wm_delta": 0.003832213580608368,
+        "critic_delta": 0.004722952842712402,
+        "reference_delta": 0.0,
+        "planner_since": 2,
+        "planner_delta": 0.0003397613763809204,
+        "skips": {
+          "wm_skip": 0,
+          "v_skip": 3,
+          "nonfinite": 0,
+          "planner": 0
+        },
+        "sim_steps": 244736,
+        "eta_obs": 1.0,
+        "eta_rew": 1.0,
+        "accepted": [
+          8,
+          12,
+          16
+        ],
+        "planner_updates": 57,
+        "physical_contact_reference": [
+          [
+            122368,
+            0
+          ],
+          [
+            61184,
+            0
+          ],
+          [
+            61184,
+            0
+          ]
+        ],
+        "imagined_contact": 800,
+        "imagined_ref": 0,
+        "alignment_samples": 6400
+      },
+      "status": "Stopped",
+      "stopped_at": "2026-12-21T12:26:11+08:00",
+      "last_logged_iteration": 8900,
+      "available": [
+        8000,
+        8500
+      ],
+      "last_checkpoint": "ckpt_008500.pt",
+      "last_checkpoint_sha256": "8a754da51fc001f95be10a78f1713dd17661d374156ab87e9ed28ffe0cb7da39"
+    }
+  },
+  "matched": [
+    8000,
+    8500
+  ]
+}

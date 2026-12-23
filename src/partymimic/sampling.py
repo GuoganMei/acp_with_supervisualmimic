@@ -6,7 +6,8 @@ import torch
 
 
 class TerrainFlatPools:
-    def __init__(self, bin_terrain: torch.Tensor, num_envs: int, bin_soma: torch.Tensor | None = None, soma_envs: int = 0):
+    def __init__(self, bin_terrain: torch.Tensor, num_envs: int, bin_soma: torch.Tensor | None = None, soma_envs: int = 0,
+                 *, bin_stairs: torch.Tensor | None = None):
         if num_envs < 2 or num_envs % 2:
             raise ValueError("--terrain_flat_split requires a positive even number of environments")
         self.bin_group = bin_terrain.long()
@@ -25,9 +26,15 @@ class TerrainFlatPools:
                 self.env_group[ids < soma_envs] = 2
         elif soma_envs:
             raise ValueError("Missing SOMA bins")
+        if bin_stairs is not None:
+            if bin_soma is not None or num_envs % 8 or (bin_stairs & ~bin_terrain).any():
+                raise ValueError("Stair split requires terrain-only stairs, no SOMA and a multiple of 8 environments")
+            groups = 3
+            self.bin_group[bin_stairs] = 2
+            self.env_group[ids >= 3 * num_envs // 4] = 2
         self.indices = tuple(torch.where(self.bin_group == g)[0] for g in range(groups))
         if any(len(idx) == 0 for idx in self.indices):
-            raise ValueError("--terrain_flat_split requires both flat and terrain motion bins")
+            raise ValueError("--terrain_flat_split requires nonempty motion bins in each configured pool")
 
     def normalize(self, weights: torch.Tensor, fallback: torch.Tensor | None = None) -> torch.Tensor:
         """Each pool sums to one; an empty component falls back within that pool only."""

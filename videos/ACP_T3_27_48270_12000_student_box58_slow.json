@@ -1,0 +1,38 @@
+{
+  "checkpoint": "ckpt_012000.pt",
+  "run": "20261222_000627_pm_t3_acp_stage1_dagger_rl_direct1024_xy_4090x1_16k_s0",
+  "sha256": "af6c586cdb59e517393451a01ac3cb66e2c1753d5b83adeb0d6bb2881c14adb1",
+  "dlc": 48270,
+  "iteration": 12000,
+  "stage": 1,
+  "policy": "contact",
+  "teacher_inference": false,
+  "cmd": "goal_xy",
+  "clip": "box58_mm_0_000",
+  "task": "box58",
+  "fps": 50,
+  "frames": 906,
+  "box": [
+    2.11057217336501,
+    0.22661461749269754,
+    0.29,
+    0.8,
+    0.4575,
+    0.29,
+    -1.5010811837964377
+  ],
+  "result": {
+    "stable": true,
+    "above": true,
+    "landed": true,
+    "passed": true,
+    "mean_xy_m": 0.1176295826204068,
+    "end_xy_m": 0.01981964983487259,
+    "joint_rmse_rad": 0.2027075249844956
+  },
+  "first_frame": 245,
+  "last_frame": 714,
+  "video_frames": 470,
+  "video_fps": 25,
+  "video_sha256": "63a52d7b0ab9127946c3cc3c371dce2aabf64797a244a1a3794e4f751f29be99"
+}

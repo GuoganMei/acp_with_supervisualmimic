@@ -1,0 +1,279 @@
+{
+  "ckpt": "logs/acp/20261220_222725_pm_t3_acp_stage2_L_contact_planner_4090x1_10k_s0/ckpt_010000.pt",
+  "sha256": "ec720a1bd6b0d5fe0e69b9643d4cc9a9459a2a511da183cfacba5d0ffd2e2519",
+  "stage": 2,
+  "iteration": 10000,
+  "description": "Static postures with zero initial velocity. Initial position targets equal the chosen pose. Continuous joystick, no motion files or teacher after reset. Diagnostic only.",
+  "seed": null,
+  "changes_rad": {
+    "default": {},
+    "elbows": {
+      "elbow": [
+        -0.5,
+        -0.5
+      ]
+    },
+    "shoulders": {
+      "shoulder_yaw": [
+        -0.5,
+        0.5
+      ]
+    },
+    "both": {
+      "shoulder_yaw": [
+        -0.5,
+        0.5
+      ],
+      "elbow": [
+        -0.5,
+        -0.5
+      ]
+    },
+    "relaxed": {
+      "shoulder_yaw": [
+        -0.5,
+        0.5
+      ],
+      "elbow": [
+        -0.5,
+        -0.5
+      ],
+      "shoulder_pitch": [
+        0.1,
+        0.1
+      ]
+    }
+  },
+  "results": [
+    {
+      "pose": "default",
+      "task": "flat",
+      "stick_speed": 0.85,
+      "ticks": 500,
+      "end": [
+        0.3015,
+        -0.0257,
+        0.8177
+      ],
+      "alive": true,
+      "passed": false,
+      "palm_ticks": 0,
+      "speed_error": 0.7597336644915229
+    },
+    {
+      "pose": "default",
+      "task": "box58",
+      "stick_speed": 0.7,
+      "ticks": 750,
+      "end": [
+        0.2655,
+        -0.0193,
+        0.8112
+      ],
+      "alive": true,
+      "passed": false,
+      "palm_ticks": 0,
+      "over_box": false,
+      "landed": false
+    },
+    {
+      "pose": "default",
+      "task": "stairs_15",
+      "stick_speed": 0.62,
+      "ticks": 750,
+      "end": [
+        0.2408,
+        -0.0207,
+        0.8102
+      ],
+      "alive": true,
+      "passed": false,
+      "palm_ticks": 0,
+      "top_ticks": 0
+    },
+    {
+      "pose": "elbows",
+      "task": "flat",
+      "stick_speed": 0.85,
+      "ticks": 500,
+      "end": [
+        0.7536,
+        -0.1097,
+        0.8145
+      ],
+      "alive": true,
+      "passed": false,
+      "palm_ticks": 0,
+      "speed_error": 0.7147235730468637
+    },
+    {
+      "pose": "elbows",
+      "task": "box58",
+      "stick_speed": 0.7,
+      "ticks": 750,
+      "end": [
+        0.4842,
+        -0.0532,
+        0.8124
+      ],
+      "alive": true,
+      "passed": false,
+      "palm_ticks": 0,
+      "over_box": false,
+      "landed": false
+    },
+    {
+      "pose": "elbows",
+      "task": "stairs_15",
+      "stick_speed": 0.62,
+      "ticks": 750,
+      "end": [
+        0.4058,
+        -0.0408,
+        0.8096
+      ],
+      "alive": true,
+      "passed": false,
+      "palm_ticks": 0,
+      "top_ticks": 0
+    },
+    {
+      "pose": "shoulders",
+      "task": "flat",
+      "stick_speed": 0.85,
+      "ticks": 500,
+      "end": [
+        0.8155,
+        -0.109,
+        0.8134
+      ],
+      "alive": true,
+      "passed": false,
+      "palm_ticks": 0,
+      "speed_error": 0.7087636473800467
+    },
+    {
+      "pose": "shoulders",
+      "task": "box58",
+      "stick_speed": 0.7,
+      "ticks": 750,
+      "end": [
+        0.544,
+        -0.0516,
+        0.812
+      ],
+      "alive": true,
+      "passed": false,
+      "palm_ticks": 0,
+      "over_box": false,
+      "landed": false
+    },
+    {
+      "pose": "shoulders",
+      "task": "stairs_15",
+      "stick_speed": 0.62,
+      "ticks": 750,
+      "end": [
+        0.4746,
+        -0.0436,
+        0.8105
+      ],
+      "alive": true,
+      "passed": false,
+      "palm_ticks": 0,
+      "top_ticks": 0
+    },
+    {
+      "pose": "both",
+      "task": "flat",
+      "stick_speed": 0.85,
+      "ticks": 500,
+      "end": [
+        2.6807,
+        -0.406,
+        0.8171
+      ],
+      "alive": true,
+      "passed": false,
+      "palm_ticks": 0,
+      "speed_error": 0.5238935748281957
+    },
+    {
+      "pose": "both",
+      "task": "box58",
+      "stick_speed": 0.7,
+      "ticks": 538,
+      "end": [
+        2.9278,
+        -1.6092,
+        0.267
+      ],
+      "alive": false,
+      "passed": false,
+      "palm_ticks": 94,
+      "over_box": true,
+      "landed": false
+    },
+    {
+      "pose": "both",
+      "task": "stairs_15",
+      "stick_speed": 0.62,
+      "ticks": 750,
+      "end": [
+        4.5486,
+        -0.4298,
+        1.7303
+      ],
+      "alive": true,
+      "passed": true,
+      "palm_ticks": 0,
+      "top_ticks": 422
+    },
+    {
+      "pose": "relaxed",
+      "task": "flat",
+      "stick_speed": 0.85,
+      "ticks": 500,
+      "end": [
+        3.0137,
+        -0.4907,
+        0.8135
+      ],
+      "alive": true,
+      "passed": false,
+      "palm_ticks": 0,
+      "speed_error": 0.49027041604596266
+    },
+    {
+      "pose": "relaxed",
+      "task": "box58",
+      "stick_speed": 0.7,
+      "ticks": 750,
+      "end": [
+        4.383,
+        0.1359,
+        0.8277
+      ],
+      "alive": true,
+      "passed": true,
+      "palm_ticks": 84,
+      "over_box": true,
+      "landed": true
+    },
+    {
+      "pose": "relaxed",
+      "task": "stairs_15",
+      "stick_speed": 0.62,
+      "ticks": 750,
+      "end": [
+        4.5413,
+        -0.3669,
+        1.7295
+      ],
+      "alive": true,
+      "passed": true,
+      "palm_ticks": 0,
+      "top_ticks": 423
+    }
+  ]
+}

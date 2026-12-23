@@ -109,7 +109,8 @@ class TrackingSim:
     def __init__(self, sim_cfg: SimulationCfg, num_envs: int, robot: RobotSpec, motion: MotionLib, mdp: MDP,
                  device: str, gamma: float = 0.99, eval_mode: bool = False, max_episode_steps: int = 500,
                  reset_noise: bool = True, randomize: bool | None = None, fail_reset: float = 0.0, div_k: int = 0,
-                 div_tau: float = 0.5, terrain_flat_split: bool = False, soma_envs: int = 0):  # fmt: skip
+                 div_tau: float = 0.5, terrain_flat_split: bool = False, soma_envs: int = 0, uniform_bins: bool = False,
+                 stair_split: bool = False):  # fmt: skip
         """``randomize`` (default: not eval_mode) switches domain randomization, observation noise and
         delay, and pushes; ``eval_mode`` switches evaluation bookkeeping (no auto-reset, episode starts
         exactly on the reference)."""
@@ -129,12 +130,24 @@ class TrackingSim:
         self.reset_noise = reset_noise and not eval_mode
         dev = self.device
         self.reset_pools = None
+        self.uniform_bin_ids = None
+        if uniform_bins:
+            if terrain_flat_split or soma_envs or fail_reset or div_k:
+                raise ValueError("Global uniform bins require no pools or reset weighting")
+            # Exclude terminal-only bins: there is no legal transition to sample there.
+            valid = motion.bin_start < motion.clip_end[motion.bin_clip]
+            self.uniform_bin_ids = torch.where(valid)[0]
+            if not self.uniform_bin_ids.numel():
+                raise ValueError("No valid reset bins")
+            print(f"Uniform reset bins: {self.uniform_bin_ids.numel()}/{motion.num_bins} global", flush=True)
         self.all_env_ids = torch.arange(self.N, device=dev)
         if terrain_flat_split:
             if eval_mode or not terrain.enabled or motion.clip_has_terrain is None:
                 raise ValueError("--terrain_flat_split requires training with loaded explicit terrain")
             bin_soma = motion.clip_soma[motion.bin_clip] if soma_envs else None
-            self.reset_pools = TerrainFlatPools(motion.clip_has_terrain[motion.bin_clip], self.N, bin_soma, soma_envs)
+            bin_stairs = (motion.terrain_boxes[motion.bin_clip, 1, 2] > -9) if stair_split else None
+            self.reset_pools = TerrainFlatPools(motion.clip_has_terrain[motion.bin_clip], self.N, bin_soma, soma_envs,
+                                                bin_stairs=bin_stairs)
         self.default_q = self.robot.data.default_joint_pos[0].clone()
         self.alpha = torch.tensor(robot.action_scale_list(), device=dev)
 
@@ -142,14 +155,18 @@ class TrackingSim:
         self.layout = XiLayout(robot, dev)
         assert self.layout.dim == mdp.xi_dim, (self.layout.dim, mdp.xi_dim)
         self.xi = torch.zeros(self.N, self.layout.dim, device=dev)
-        if terrain.enabled:  # per-world box sizes; the boxes share the ground's friction (the robot's is the pair's)
+        self.door = None
+        if terrain.passive_door:
+            from .door import PassiveDoor
+            self.door = PassiveDoor(self)
+        elif terrain.enabled:  # per-world box sizes; the boxes share the ground's friction (the robot's is the pair's)
             mj = self.sim.mj_model
             self.terrain_geom = torch.tensor([mj.geom(f"terrain{i}").id for i in range(terrain.BOXES)], device=dev)
             self.terrain_mocap = torch.tensor([int(mj.body_mocapid[mj.body(f"terrain{i}").id]) for i in range(terrain.BOXES)],
                                               device=dev)
             self.sim.expand_model_fields(("geom_aabb", "geom_rbound", "geom_size"))
         self.randomizer = DomainRandomizer(robot, self.layout, self, eval_mode=not self.randomize)
-        if terrain.enabled:
+        if terrain.enabled and not self.door:
             self.randomizer.ground_geoms = torch.cat((self.randomizer.ground_geoms, self.terrain_geom))
         self.randomizer.startup(self.xi)
 
@@ -177,7 +194,9 @@ class TrackingSim:
         self.start_bin = torch.zeros(self.N, dtype=torch.long, device=dev)
         self.ep_disc_ret = torch.zeros(self.N, device=dev)
         self.ep_ret = torch.zeros(self.N, device=dev)
-        self.G_max = MAX_STEP_REWARD / (1 - gamma)
+        self.paper = getattr(getattr(mdp, "acp", None), "paper", None)
+        self.reward_max = getattr(self.paper, "step_max", 15 * CONTROL_DT) if self.paper is not None else MAX_STEP_REWARD
+        self.G_max = self.reward_max / (1 - gamma)
         self.bin_G = torch.full((motion.num_bins,), 0.0, device=dev)
         self.bin_w_avg = torch.full((motion.num_bins,), 1.0 / motion.num_bins, device=dev)
         if self.reset_pools is not None:
@@ -205,6 +224,17 @@ class TrackingSim:
         self.bin_prev = torch.where((prev >= 0) & (motion.bin_clip[prev.clamp(min=0)] == motion.bin_clip), prev, prev + 1)
         self.done_eval = torch.zeros(self.N, dtype=torch.bool, device=dev)
         self.failed_eval = torch.zeros(self.N, dtype=torch.bool, device=dev)
+        self.acp = getattr(mdp, "acp", None)
+        if self.acp is not None:
+            from .acp.forces import Support
+            self.v5 = getattr(self.acp, "v5", False)
+            self.support = Support(self.sim, self.N, dev, peak=self.paper is not None or self.v5,
+                                   surface_only=self.v5 or getattr(self.paper, "surface_only", False))
+            if self.paper is not None:
+                self.a_prev2 = torch.zeros_like(self.a_prev)
+                ctrl = {n: i for act in self.robot.actuators
+                        for n, i in zip(act.target_names, act.global_ctrl_ids.tolist(), strict=True)}
+                self.motor_ids = torch.tensor([ctrl[n] for n in robot.joint_names], device=dev)
         self.reset(torch.arange(self.N, device=dev))
 
     @property
@@ -230,6 +260,15 @@ class TrackingSim:
         """``gate`` (reset_masked): a 0-dim bool; the running average bin_w_avg only advances where it is true (the
         eager reset samples only when an episode ended)."""
         m = self.motion
+        if getattr(self, "acp", None) is not None:
+            if getattr(self.acp, "obstacle_only", False):
+                group = torch.ones_like(env_ids)
+            else:
+                group = None if getattr(self.acp, "flat_only", False) else self.reset_pools.env_group[env_ids]
+            return self.acp.frames(env_ids, group)
+        if self.uniform_bin_ids is not None:
+            idx = torch.randint(self.uniform_bin_ids.numel(), (n,), device=self.device)
+            return self._frames_in_bins(self.uniform_bin_ids[idx])
         pools = self.reset_pools
         logits = -25.0 * self.bin_G / self.G_max
         soft = torch.softmax(logits, 0) if pools is None else pools.softmax(logits)
@@ -260,6 +299,10 @@ class TrackingSim:
             if env_ids is None:
                 raise ValueError("Environment IDs are required for split sampling")
             bins = pools.sample(probs, env_ids)
+        return self._frames_in_bins(bins)
+
+    def _frames_in_bins(self, bins):
+        m, n = self.motion, bins.numel()
         start = m.bin_start[bins]
         clip_end = m.clip_end[m.bin_clip[bins]]
         end = torch.minimum(start + 50, clip_end)  # keep >= 1 step before the clip end
@@ -288,6 +331,8 @@ class TrackingSim:
             if c.reset_joint_vel > 0:
                 qd = qd + torch.empty_like(qd).uniform_(-c.reset_joint_vel, c.reset_joint_vel)
         q = torch.clamp(q, self.mdp.kin.q_lo, self.mdp.kin.q_hi)
+        if getattr(getattr(self, "acp", None), "start_sampler", None) is not None:
+            p, R, v, w, q, qd = self.acp.start_sampler.reset_pose(env_ids, frames, (p, R, v, w, q, qd))
         # mjlab's reset clears solver warm-start data and actuator targets, so it runs before the writes
         self.sim.reset(env_ids)
         self.scene.reset(env_ids)
@@ -300,6 +345,8 @@ class TrackingSim:
         self.f[env_ids] = frames
         self.ep_step.index_fill_(0, env_ids, 0)  # index_fill_: no host sync (see _dev_scalar)
         self.a_prev.index_fill_(0, env_ids, 0.0)
+        if self.paper is not None:
+            self.a_prev2.index_fill_(0, env_ids, 0.)
         self.start_bin[env_ids] = bins
         self.ep_disc_ret.index_fill_(0, env_ids, 0.0)
         self.ep_ret.index_fill_(0, env_ids, 0.0)
@@ -309,7 +356,10 @@ class TrackingSim:
         if terrain.enabled:
             boxes = self.motion.terrain_boxes[self.motion.clip_id[frames]]
             self.xi[env_ids, self.layout.slices["terrain"]] = boxes.flatten(-2)
-            self._place_terrain(boxes, env_ids)
+            if self.door:
+                self.door.reset(frames, ids=env_ids)
+            else:
+                self._place_terrain(boxes, env_ids)
         self.obs_fresh.index_fill_(0, env_ids, True)
 
     def reset_masked(self, mask: torch.Tensor, frames: torch.Tensor | None = None):
@@ -338,6 +388,8 @@ class TrackingSim:
             if c.reset_joint_vel > 0:
                 qd = qd + torch.empty_like(qd).uniform_(-c.reset_joint_vel, c.reset_joint_vel)
         q = torch.clamp(q, self.mdp.kin.q_lo, self.mdp.kin.q_hi)
+        if getattr(getattr(self, "acp", None), "start_sampler", None) is not None:
+            p, R, v, w, q, qd = self.acp.start_sampler.reset_pose(self.all_env_ids, frames, (p, R, v, w, q, qd))
         # Simulation.reset (solver warm start, controls, ...) of the masked worlds, before the writes
         sim = self.sim
         sim._reset_mask.copy_(d)
@@ -364,6 +416,8 @@ class TrackingSim:
         self.f.copy_(torch.where(d, frames, self.f))
         self.ep_step.masked_fill_(d, 0)
         self.a_prev.masked_fill_(d1, 0.0)
+        if self.paper is not None:
+            self.a_prev2.masked_fill_(d1, 0.)
         self.start_bin.copy_(torch.where(d, bins, self.start_bin))
         self.ep_disc_ret.masked_fill_(d, 0.0)
         self.ep_ret.masked_fill_(d, 0.0)
@@ -375,7 +429,10 @@ class TrackingSim:
             sl = self.layout.slices["terrain"]
             boxes = self.motion.terrain_boxes[self.motion.clip_id[frames]]
             self.xi[:, sl] = torch.where(d1, boxes.flatten(-2), self.xi[:, sl])
-            self._place_terrain(self.xi[:, sl].unflatten(-1, (terrain.BOXES, terrain.BOX)))
+            if self.door:
+                self.door.reset(frames, mask=d)
+            else:
+                self._place_terrain(self.xi[:, sl].unflatten(-1, (terrain.BOXES, terrain.BOX)))
         self.obs_fresh |= d
 
     def _place_terrain(self, boxes: torch.Tensor, env_ids: torch.Tensor | None = None) -> None:
@@ -408,7 +465,7 @@ class TrackingSim:
             self.bin_fail.copy_(_bin_ema_w(bf, fb, term.float(), dw, 0.9))
         out["n_done"] = dw.sum()
         out["ep_len_sum"] = (T * dw).sum()
-        out["ep_ret_norm_sum"] = (self.ep_ret / (T * MAX_STEP_REWARD) * dw).sum()
+        out["ep_ret_norm_sum"] = (self.ep_ret / (T * self.reward_max) * dw).sum()
         self.reset_masked(done)
         return out
 
@@ -465,6 +522,8 @@ class TrackingSim:
         previous joint target holds for that many substeps of the step. The first step of an episode is not delayed,
         as its a_prev (zero) does not describe the reset target."""
         assert 0 <= lo <= hi <= DECIMATION, (lo, hi)
+        if self.paper is not None and hi >= DECIMATION:
+            raise ValueError("ACP torque estimate requires the current action on the last substep")
         self.lag_lo, self.lag_hi = lo, hi
 
     def step(self, a: torch.Tensor) -> dict:
@@ -498,7 +557,12 @@ class TrackingSim:
             if lagged:
                 self.robot.set_joint_position_target(torch.where(k < lag, self.prev_target, target))
             self.scene.write_data_to_sim()
+            if self.paper is not None and k == DECIMATION - 1:
+                motor_q = self.robot.data.joint_pos.clone()
+                motor_qd = self.robot.data.joint_vel.clone()
             self.sim.step()
+            if self.acp is not None:
+                self.support.sample(k)
             self.scene.update(PHYSICS_DT)
             if self.pipe.stateful:
                 gyro, accel = self._imu_site() if self.spec.sensing.imu is not None else (None, None)
@@ -506,9 +570,24 @@ class TrackingSim:
                                                           PHYSICS_DT, noise=self.randomize)  # fmt: skip
         if lagged:
             self.prev_target.copy_(target)
+        if self.door:
+            self.door.sync()
         S1 = self.state()
         f1 = f + 1
-        r, terms = self.mdp.reward(S1, f1, a, a_prev, terms=True)
+        if self.paper is not None:
+            load = self.support.total
+            motor = (motor_q, motor_qd, self.sim.data.actuator_force[:, self.motor_ids])
+            r = self.paper.reward(S1, f1, a, a_prev, self.a_prev2, S, xi, measured=load, motor=motor)
+            self.a_prev2.copy_(a_prev)
+            terms = {}
+        elif self.acp is not None and self.v5:
+            load = self.support.total
+            r, terms = self.mdp.reward(S1, f1, a, a_prev, terms=True)
+        elif self.acp is not None:
+            load = self.support.total / DECIMATION
+            r, terms = self.acp.reward(S1, f1, a, a_prev, measured=load), {}
+        else:
+            r, terms = self.mdp.reward(S1, f1, a, a_prev, terms=True)
         term = self.mdp.termination(S1, f1)
         s, s1 = flatten_state(S), flatten_state(S1)
         # a simulator blow-up (possible under extreme randomization) ends the episode and stays out of the statistics
@@ -518,11 +597,21 @@ class TrackingSim:
         term = term | bad
         clip_end = self.motion.clip_end[self.motion.clip_id[f]]
         timeout = (f1 >= clip_end) | (ep_step + 1 >= self.max_episode_steps)
+        if self.acp is not None and hasattr(self.acp, "episode_end"):
+            term, timeout = self.acp.episode_end(S1, xi, ep_step + 1, term, timeout, bad)
         done = term | timeout
         out = {
             "s": s, "a": a.clone(), "a_prev": a_prev, "f": f, "s1": s1, "r": r,
             "term": term, "done": done, "ep_step": ep_step, "xi": xi, "terms": terms, "cut": done,
         }  # fmt: skip
+        if self.acp is not None:
+            # H4/H7 use the Stage 1 surface filter on flat frames. Select the replay
+            # label before zeroing invalid transitions, exactly as for the net force.
+            if getattr(self.paper, "h_hybrid", False):
+                flat = ~self.motion.clip_has_terrain[self.motion.clip_id[f]]
+                load = torch.where(flat[:, None], self.support.surface.total, load)
+            out["support"] = torch.where(bad[:, None], 0., load)
+            self.acp.observe(out)
         if self.pipe.stateful:
             out["o"], out["obs_state"] = o, self.pipe.pack(o_state)
         if self.push_enabled:
@@ -553,6 +642,6 @@ class TrackingSim:
                 self.bin_fail.copy_(_bin_ema(self.bin_fail, fb, term[ids].float(), 0.9))
         if len(ids) > 0:
             out["ep_len"] = T
-            out["ep_ret_norm"] = self.ep_ret[ids] / (T * MAX_STEP_REWARD)
+            out["ep_ret_norm"] = self.ep_ret[ids] / (T * self.reward_max)
             self.reset(ids)
         return out

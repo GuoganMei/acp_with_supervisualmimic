@@ -1,0 +1,120 @@
+{
+  "robot": "t3_27dof",
+  "command": "goal_xy",
+  "terrain_goal": "final",
+  "latent_dim": 32,
+  "seed": 0,
+  "envs": 4096,
+  "base": {
+    "script": "configs/dlc/t3_acp_stage2_goal_xy_final.sh",
+    "sha256": "3ee59362210a2a9280481aa2b8fb24dc66538b1acce75425784851e8c274eb43",
+    "iterations": 10000
+  },
+  "parent": {
+    "path": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+    "iteration": 16000,
+    "sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9"
+  },
+  "libraries": {
+    "full": {
+      "path": "/mnt/data/make/partymimic/jobs/20261221_225737_pm_t3_acp_stage1_single_xy_updown_4090x1_16k_s0/data/clips",
+      "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+      "coverage": {
+        "box58": 152,
+        "flat": 600,
+        "sit": 1,
+        "stairs_down": 1036,
+        "stairs_up": 1203
+      },
+      "frames": 2929599
+    },
+    "starts": {
+      "path": "/mnt/data/make/partymimic/datasets/t3_acp_xy_h_starts_d6f856e503d4/clips",
+      "index_sha256": "d6f856e503d49acf355290bfabb0bf6b720c3d9d470a2c21c271ab90df500852",
+      "coverage": {
+        "box58": 152,
+        "flat": 1112,
+        "sit": 1,
+        "stairs_down": 1036,
+        "stairs_up": 1203
+      },
+      "frames": 3068351,
+      "bank_sha256": "c7f952e3ea4518d92ab0d54485d1ecb562a0fdb4eeff06b691131abf8edf606a"
+    }
+  },
+  "groups": {
+    "H1": {
+      "run": "20261222_105455_pm_t3_acp_stage2_H1_rebase_4090x1_10k_s0",
+      "comparison": "G3",
+      "library": "full"
+    },
+    "H2": {
+      "run": "20261222_113429_pm_t3_acp_stage2_H2_fixed_retry1_4090x1_10k_s0",
+      "comparison": "H1",
+      "library": "full",
+      "prior_attempts": [
+        {
+          "run": "20261222_105455_pm_t3_acp_stage2_H2_fixed_4090x1_10k_s0",
+          "dlc_id": 48443,
+          "status": "Failed"
+        }
+      ]
+    },
+    "H3": {
+      "run": "20261222_113429_pm_t3_acp_stage2_H3_start_retry1_4090x1_10k_s0",
+      "comparison": "H1",
+      "library": "starts",
+      "prior_attempts": [
+        {
+          "run": "20261222_105455_pm_t3_acp_stage2_H3_start_4090x1_10k_s0",
+          "dlc_id": 48445,
+          "status": "Failed"
+        }
+      ]
+    },
+    "H4": {
+      "run": "20261222_113429_pm_t3_acp_stage2_H4_hybrid_retry1_4090x1_10k_s0",
+      "comparison": "G3",
+      "library": "full",
+      "prior_attempts": [
+        {
+          "run": "20261222_105455_pm_t3_acp_stage2_H4_hybrid_4090x1_10k_s0",
+          "dlc_id": 48444,
+          "status": "Failed"
+        }
+      ]
+    },
+    "H5": {
+      "run": "20261222_105455_pm_t3_acp_stage2_H5_dual_4090x1_10k_s0",
+      "comparison": "G3",
+      "library": "full"
+    },
+    "H6": {
+      "run": "20261222_113429_pm_t3_acp_stage2_H6_wm_plan_retry1_4090x1_10k_s0",
+      "comparison": "H2",
+      "library": "full",
+      "model_batch": 96,
+      "model_horizon": 16,
+      "ratio": 0.2,
+      "progress": 0.5,
+      "prior_attempts": [
+        {
+          "run": "20261222_105455_pm_t3_acp_stage2_H6_wm_plan_4090x1_10k_s0",
+          "dlc_id": 48448,
+          "status": "Failed"
+        }
+      ]
+    },
+    "H7": {
+      "run": "20261222_105455_pm_t3_acp_stage2_H7_combo_4090x1_10k_s0",
+      "comparison": "H1+H3 starts+H4+H6 guidance",
+      "library": "starts",
+      "model_batch": 96,
+      "model_horizon": 16,
+      "ratio": 0.12,
+      "progress": 0.2,
+      "unlock": 3000,
+      "pi_lr_mult": 0.035
+    }
+  }
+}

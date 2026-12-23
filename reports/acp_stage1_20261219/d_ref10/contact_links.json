@@ -1,0 +1,86 @@
+[
+  {
+    "index": 1,
+    "name": "左脚",
+    "link": "left_ankle_roll_link",
+    "geoms": [
+      "left_foot8_collision",
+      "left_foot2_collision",
+      "left_foot3_collision",
+      "left_foot4_collision",
+      "left_foot5_collision",
+      "left_foot6_collision",
+      "left_foot7_collision"
+    ]
+  },
+  {
+    "index": 2,
+    "name": "右脚",
+    "link": "right_ankle_roll_link",
+    "geoms": [
+      "right_foot8_collision",
+      "right_foot2_collision",
+      "right_foot3_collision",
+      "right_foot4_collision",
+      "right_foot5_collision",
+      "right_foot6_collision",
+      "right_foot7_collision"
+    ]
+  },
+  {
+    "index": 3,
+    "name": "左膝",
+    "link": "left_knee_link",
+    "geoms": [
+      "left_knee_link_collision"
+    ]
+  },
+  {
+    "index": 4,
+    "name": "右膝",
+    "link": "right_knee_link",
+    "geoms": [
+      "right_knee_link_collision"
+    ]
+  },
+  {
+    "index": 5,
+    "name": "左手",
+    "link": "left_wrist_roll_link",
+    "geoms": [
+      "left_wrist_roll_link_collision"
+    ]
+  },
+  {
+    "index": 6,
+    "name": "右手",
+    "link": "right_wrist_roll_link",
+    "geoms": [
+      "right_wrist_roll_link_collision"
+    ]
+  },
+  {
+    "index": 7,
+    "name": "左肘",
+    "link": "left_elbow_link",
+    "geoms": [
+      "left_elbow_link_collision"
+    ]
+  },
+  {
+    "index": 8,
+    "name": "右肘",
+    "link": "right_elbow_link",
+    "geoms": [
+      "right_elbow_link_collision"
+    ]
+  },
+  {
+    "index": 9,
+    "name": "骨盆",
+    "link": "pelvis",
+    "geoms": [
+      "pelvis_collision"
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "variant": "base",
+  "checkpoint": "ckpt_000500.pt",
+  "iteration": 500,
+  "sha256": "22be93e8fe93bcc7d6aa9ac15b24f738e78de290be2f5647b5387d3d26df053a",
+  "parent_sha256": "41ac59439405a2179d9fb8567af76a2b89eea92efd622a5a1158358400a0bf40",
+  "decoder_delta": 0.007180453278124332,
+  "contact_delta": 0.00982857495546341,
+  "wm_delta": 0.15835222601890564,
+  "critic_delta": 0.3009939193725586,
+  "skips": {
+    "wm_skip": 0,
+    "v_skip": 0,
+    "nonfinite": 0,
+    "planner": 0
+  },
+  "sim_steps": 5382144,
+  "eta_obs": 0.0,
+  "eta_rew": 0.0,
+  "accepted": [
+    0,
+    223,
+    508
+  ],
+  "planner_updates": 377
+}

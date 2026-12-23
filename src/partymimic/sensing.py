@@ -126,7 +126,9 @@ class ObsPipeline:
         J = robot.num_joints
         self.J, self.obs_dim, self.device = J, mdp.obs_dim, device
         # delay group of every observation dim: q, qd, angular velocity, attitude (gravity + ref ori); -1 = exact
-        group = [0] * J + [1] * J + [2] * 3 + [3] * 3 + [-1] * J + [3] * 6
+        group = [0] * J + [1] * J + [2] * 3 + [3] * 3 + [-1] * J
+        if not mdp.proprio_only:
+            group += [3] * 6
         # XY uses the current root pose; keypoint errors follow the joint encoders.
         group += [-1 if mdp.obs_err == "xy" else 0] * (self.obs_dim - len(group))
         self.group = torch.tensor([max(g, 0) for g in group], device=device)
@@ -232,8 +234,10 @@ class ObsPipeline:
             ang_vel = (R.transpose(-1, -2) @ w.unsqueeze(-1)).squeeze(-1)
         qd_obs = st["qd_f"] if self.cfg.joint_vel_filter is not None else qd
         g_b = -R_att[..., 2, :]
-        rel = mat_to_6d(R_att.transpose(-1, -2) @ self.mdp.motion.root_R[f])
-        o = (q - self.mdp.default_q - dq0, qd_obs, ang_vel, g_b, a_prev, rel)
+        o = (q - self.mdp.default_q - dq0, qd_obs, ang_vel, g_b, a_prev)
+        if self.mdp.proprio_only:
+            return torch.cat(o, -1)
+        o += (mat_to_6d(R_att.transpose(-1, -2) @ self.mdp.motion.root_R[f]),)
         if self.mdp.obs_err == "xy":
             o += (self.mdp.root_xy_error(p, R, f),)
         elif self.mdp.interface == "sparse5" or self.mdp.obs_err == "kp":

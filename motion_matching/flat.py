@@ -15,10 +15,11 @@ from standing import collect
 from random_pad import session, validate
 
 
-def replay(proc, pad, windows=False):
+def replay(proc, pad, windows=False, *, velocity=False):
     pad = np.ascontiguousarray(pad, dtype=np.float64)
-    if pad.shape != (len(pad), 7) or not len(pad) or not np.isfinite(pad).all():
-        raise ValueError("Expected nonempty pad[T,7]")
+    columns = 3 if velocity else 7
+    if pad.shape != (len(pad), columns) or not len(pad) or not np.isfinite(pad).all():
+        raise ValueError(f"Expected nonempty finite inputs[T,{columns}]")
     width = 34 * (12 if windows else 1) + 7
     proc.stdin.write(f"-{len(pad)}\n".encode() + pad.tobytes())
     proc.stdin.flush()

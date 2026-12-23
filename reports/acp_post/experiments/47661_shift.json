@@ -1,0 +1,156 @@
+{
+  "id": 47661,
+  "run": "20261221_041442_pm_t3_acp_stage3_L_goals_ema_4090x1_10k_s0",
+  "goal_updates_2700_to_3500": 15877,
+  "goal_skipped_2700_to_3500": 123,
+  "changes_3000_to_3500": {
+    "net.0.weight": 0.9705193042755127,
+    "net.0.bias": 1.031130313873291,
+    "net.2.weight": 0.712803840637207,
+    "net.2.bias": 0.23167872428894043,
+    "net.4.weight": 0.021251948550343513,
+    "net.4.bias": 0.0012354552745819092
+  },
+  "checkpoints": {
+    "ckpt_003000.pt": "5432efc4d84cb8b1373514b577a2130129acab878c9f18a13dcc8fc1721e1813",
+    "ckpt_003500.pt": "27c33cb8ed997643a84194408cb68a3bfdb13292ad4260541dc0accd55182a30"
+  },
+  "logs": [
+    {
+      "iteration": 2700,
+      "goal_steps": 53770,
+      "goal_skip": 230,
+      "goal_loss": 0.002302684588357806,
+      "goal_loss_ema": 0.006203109864145517,
+      "goal_saturation": 0.0035215436946600676
+    },
+    {
+      "iteration": 2750,
+      "goal_steps": 54734,
+      "goal_skip": 266,
+      "goal_loss": 0.006129262037575245,
+      "goal_loss_ema": 0.007767696864902973,
+      "goal_saturation": 0.009795217774808407
+    },
+    {
+      "iteration": 2800,
+      "goal_steps": 55724,
+      "goal_skip": 276,
+      "goal_loss": 0.00688214460387826,
+      "goal_loss_ema": 0.015145618468523026,
+      "goal_saturation": 0.0031368371564894915
+    },
+    {
+      "iteration": 2850,
+      "goal_steps": 56724,
+      "goal_skip": 276,
+      "goal_loss": 0.006614941172301769,
+      "goal_loss_ema": 0.011778226122260094,
+      "goal_saturation": 0.005888967774808407
+    },
+    {
+      "iteration": 2900,
+      "goal_steps": 57722,
+      "goal_skip": 278,
+      "goal_loss": 0.0076716383919119835,
+      "goal_loss_ema": 0.01417694240808487,
+      "goal_saturation": 0.027906013652682304
+    },
+    {
+      "iteration": 2950,
+      "goal_steps": 58716,
+      "goal_skip": 284,
+      "goal_loss": 0.004095217678695917,
+      "goal_loss_ema": 0.007952285930514336,
+      "goal_saturation": 0.008167614229023457
+    },
+    {
+      "iteration": 3000,
+      "goal_steps": 59707,
+      "goal_skip": 293,
+      "goal_loss": 0.003333212109282613,
+      "goal_loss_ema": 0.003916324116289616,
+      "goal_saturation": 0.002071496332064271
+    },
+    {
+      "iteration": 3050,
+      "goal_steps": 60683,
+      "goal_skip": 317,
+      "goal_loss": 0.009508506394922733,
+      "goal_loss_ema": 0.010308440774679184,
+      "goal_saturation": 0.00014796401956118643
+    },
+    {
+      "iteration": 3100,
+      "goal_steps": 61681,
+      "goal_skip": 319,
+      "goal_loss": 0.007288103457540274,
+      "goal_loss_ema": 0.012890184298157692,
+      "goal_saturation": 0.012399384751915932
+    },
+    {
+      "iteration": 3150,
+      "goal_steps": 62673,
+      "goal_skip": 327,
+      "goal_loss": 0.007200452499091625,
+      "goal_loss_ema": 0.013890542089939117,
+      "goal_saturation": 0.0028409091755747795
+    },
+    {
+      "iteration": 3200,
+      "goal_steps": 63673,
+      "goal_skip": 327,
+      "goal_loss": 0.005172371864318848,
+      "goal_loss_ema": 0.011635184288024902,
+      "goal_saturation": 0.00887784082442522
+    },
+    {
+      "iteration": 3250,
+      "goal_steps": 64671,
+      "goal_skip": 329,
+      "goal_loss": 0.008587168529629707,
+      "goal_loss_ema": 0.011479754000902176,
+      "goal_saturation": 0.347626656293869
+    },
+    {
+      "iteration": 3300,
+      "goal_steps": 65671,
+      "goal_skip": 329,
+      "goal_loss": 0.004970289301127195,
+      "goal_loss_ema": 0.00649343291297555,
+      "goal_saturation": 8.877841173671186e-05
+    },
+    {
+      "iteration": 3350,
+      "goal_steps": 66657,
+      "goal_skip": 343,
+      "goal_loss": 0.0024143459741026163,
+      "goal_loss_ema": 0.008168824948370457,
+      "goal_saturation": 0.4571496248245239
+    },
+    {
+      "iteration": 3400,
+      "goal_steps": 67653,
+      "goal_skip": 347,
+      "goal_loss": 0.006376486271619797,
+      "goal_loss_ema": 0.01323982048779726,
+      "goal_saturation": 0.0011245266068726778
+    },
+    {
+      "iteration": 3450,
+      "goal_steps": 68651,
+      "goal_skip": 349,
+      "goal_loss": 0.01003993395715952,
+      "goal_loss_ema": 0.010955647565424442,
+      "goal_saturation": 0.03921046480536461
+    },
+    {
+      "iteration": 3500,
+      "goal_steps": 69647,
+      "goal_skip": 353,
+      "goal_loss": 0.006653831340372562,
+      "goal_loss_ema": 0.011315051466226578,
+      "goal_saturation": 0.0007990057347342372
+    }
+  ]
+}

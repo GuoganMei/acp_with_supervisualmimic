@@ -1,0 +1,188 @@
+{
+  "iteration": 8000,
+  "frames": 1424,
+  "fps": 25,
+  "scenes": [
+    {
+      "task": "flat",
+      "clip": "mm__xy_00000__9cf298bf353146c7",
+      "first_video_frame": 0,
+      "steps": 500,
+      "outcome": [
+        {
+          "student": "only",
+          "role": "contact",
+          "passed": true,
+          "joint_rmse_rad": 0.15896843153466142,
+          "root_xy_m": 0.577257634487683
+        },
+        {
+          "student": "rl",
+          "role": "contact",
+          "passed": true,
+          "joint_rmse_rad": 0.10375441580767471,
+          "root_xy_m": 0.07044091757845386
+        },
+        {
+          "student": "only",
+          "role": "reference",
+          "passed": true,
+          "joint_rmse_rad": 0.03186801003330248,
+          "root_xy_m": 0.06808285520497112
+        },
+        {
+          "student": "rl",
+          "role": "reference",
+          "passed": true,
+          "joint_rmse_rad": 0.03287695592725281,
+          "root_xy_m": 0.11285849818736828
+        }
+      ]
+    },
+    {
+      "task": "box",
+      "clip": "box58_mm_0_000",
+      "first_video_frame": 250,
+      "steps": 905,
+      "outcome": [
+        {
+          "student": "only",
+          "role": "contact",
+          "passed": false,
+          "joint_rmse_rad": 0.5798850817437753,
+          "root_xy_m": 1.4131360030758886
+        },
+        {
+          "student": "rl",
+          "role": "contact",
+          "passed": true,
+          "joint_rmse_rad": 0.21601636243812275,
+          "root_xy_m": 0.12637128827759944
+        },
+        {
+          "student": "only",
+          "role": "reference",
+          "passed": true,
+          "joint_rmse_rad": 0.1310554868571309,
+          "root_xy_m": 0.05410363807488514
+        },
+        {
+          "student": "rl",
+          "role": "reference",
+          "passed": true,
+          "joint_rmse_rad": 0.11416406648706172,
+          "root_xy_m": 0.06478454998141367
+        }
+      ]
+    },
+    {
+      "task": "stairs",
+      "clip": "stairs_up__up_normal_pace_001_A443__up_001_A300__s501_t6_phase_0_000_M_bvh__f5c8285506c87cb8",
+      "first_video_frame": 703,
+      "steps": 491,
+      "outcome": [
+        {
+          "student": "only",
+          "role": "contact",
+          "passed": true,
+          "joint_rmse_rad": 0.19976056887528348,
+          "root_xy_m": 0.46462869486686714
+        },
+        {
+          "student": "rl",
+          "role": "contact",
+          "passed": true,
+          "joint_rmse_rad": 0.19101975919142308,
+          "root_xy_m": 0.2709468390419034
+        },
+        {
+          "student": "only",
+          "role": "reference",
+          "passed": true,
+          "joint_rmse_rad": 0.08462478284253785,
+          "root_xy_m": 0.13885969991100125
+        },
+        {
+          "student": "rl",
+          "role": "reference",
+          "passed": true,
+          "joint_rmse_rad": 0.05330607271598849,
+          "root_xy_m": 0.05940085896554944
+        }
+      ]
+    },
+    {
+      "task": "stairs_down",
+      "clip": "stairs_down__down_normal_pace_001_A443__down_001_A300__s488_t5_phase_0_000_M_bvh__0a0e35c44510eb78",
+      "first_video_frame": 949,
+      "steps": 425,
+      "outcome": [
+        {
+          "student": "only",
+          "role": "contact",
+          "passed": true,
+          "joint_rmse_rad": 0.18345526061184236,
+          "root_xy_m": 0.46457818395384903
+        },
+        {
+          "student": "rl",
+          "role": "contact",
+          "passed": true,
+          "joint_rmse_rad": 0.18646950656495564,
+          "root_xy_m": 0.17727205396475312
+        },
+        {
+          "student": "only",
+          "role": "reference",
+          "passed": true,
+          "joint_rmse_rad": 0.07165286750139588,
+          "root_xy_m": 0.07557891544736212
+        },
+        {
+          "student": "rl",
+          "role": "reference",
+          "passed": true,
+          "joint_rmse_rad": 0.07773848585753718,
+          "root_xy_m": 0.06898093108928544
+        }
+      ]
+    },
+    {
+      "task": "sit",
+      "clip": "sit_walk_turn",
+      "first_video_frame": 1162,
+      "steps": 524,
+      "outcome": [
+        {
+          "student": "only",
+          "role": "contact",
+          "passed": false,
+          "joint_rmse_rad": 0.24818445422777857,
+          "root_xy_m": 0.7037690706657542
+        },
+        {
+          "student": "rl",
+          "role": "contact",
+          "passed": true,
+          "joint_rmse_rad": 0.0668771842726724,
+          "root_xy_m": 0.0813350294744244
+        },
+        {
+          "student": "only",
+          "role": "reference",
+          "passed": true,
+          "joint_rmse_rad": 0.03058584046649393,
+          "root_xy_m": 0.033765025769240696
+        },
+        {
+          "student": "rl",
+          "role": "reference",
+          "passed": true,
+          "joint_rmse_rad": 0.026283540362204053,
+          "root_xy_m": 0.04501832437876757
+        }
+      ]
+    }
+  ],
+  "sha256": "edad9f013d4f1aa3a27af0664c33a5cd5f71ba4dfde3787f6b840d6ecc6879e2"
+}

@@ -1,0 +1,59 @@
+{
+  "sha256": "30f664adec780d4d020b1cff4ad4eacf65005a623ece8d17a7e8b02dc52ddaa2",
+  "iteration": 8000,
+  "stage": 1,
+  "clip_sha256": "3cd7f003abdd4377d041fffbde30a9466052f0e841f9a855c46079290b522bb9",
+  "terrain_goal": "lookahead",
+  "join": 479,
+  "seat_start_reference": 555,
+  "tests": {
+    "contact": {
+      "stable": false,
+      "seat_ticks": 0,
+      "final_seat_ticks": 0,
+      "passed": false,
+      "join_xy_err_m": 0.20518197613165728,
+      "yaw_error_deg": 153.98240901143387,
+      "yaw_at_sit_deg": -157.7008414378865,
+      "ref_yaw_deg": -3.7184324264526367,
+      "end_xy_err_m": 0.06714148600390799,
+      "end_z_m": 0.7173342900132456,
+      "seat_start": null,
+      "hold_seat_ticks": 0,
+      "hold_mean_seat_force_N": 0.0,
+      "sustained": false
+    },
+    "reference": {
+      "stable": true,
+      "seat_ticks": 137,
+      "final_seat_ticks": 20,
+      "passed": true,
+      "join_xy_err_m": 0.0409566060947483,
+      "yaw_error_deg": 2.6836524838840035,
+      "yaw_at_sit_deg": -1.0347799425686324,
+      "ref_yaw_deg": -3.7184324264526367,
+      "end_xy_err_m": 0.04012733593599543,
+      "end_z_m": 0.47641589723938566,
+      "seat_start": 553,
+      "hold_seat_ticks": 100,
+      "hold_mean_seat_force_N": 266.89112584477425,
+      "sustained": true
+    },
+    "reference_then_contact": {
+      "stable": true,
+      "seat_ticks": 63,
+      "final_seat_ticks": 0,
+      "passed": false,
+      "join_xy_err_m": 0.0409566060947483,
+      "yaw_error_deg": 2.6836524838840035,
+      "yaw_at_sit_deg": -1.0347799425686324,
+      "ref_yaw_deg": -3.7184324264526367,
+      "end_xy_err_m": 0.5012264361050852,
+      "end_z_m": 0.8360895317945727,
+      "seat_start": 546,
+      "hold_seat_ticks": 19,
+      "hold_mean_seat_force_N": 25.533419512163896,
+      "sustained": false
+    }
+  }
+}

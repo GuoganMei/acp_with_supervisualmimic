@@ -1,0 +1,70 @@
+{
+  "robot": "t3_27dof",
+  "command": "goal_xy",
+  "chair_reference": "quick_turn_v2",
+  "clip": "sit_walk_turn",
+  "asset": "assets/motions/t3_27dof/acp_chair/quick_turn_v2/clips/sit_walk_turn.npz",
+  "sha256": "d5ef1fae05d4ba3d0f7ea1ab0b8384f721225f73ab784cee20c5a16acb9e6440",
+  "fps": 50,
+  "frames": 525,
+  "seat_contact_first_frame": 392,
+  "coverage": {
+    "flat": 60,
+    "box58": 152,
+    "stairs_up": 1203,
+    "sit": 1,
+    "stairs_down": 1036
+  },
+  "total_frames": 1297558,
+  "index_sha256": "7b4ae745ae9a59b396ac1d23087a0f050dcc76602dc678ba9da88734c8eee0c2",
+  "source_indices": [
+    "66286ac4f361408b4c15ab9b68a38a095ec53e62bee86b5639079f44ec9edb7d",
+    "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906"
+  ],
+  "builder": "/mnt/data/make/partymimic/jobs/20261222_173440_pm_t3_acp_stage12_mixed1h_noplan_f60_4090x1_16k_10k_s0/filter.py",
+  "legacy": {
+    "chair_reference": "stationary",
+    "clip": "sit_chair",
+    "index_sha256": "c8fdfde75335b65a9a5da0416c8382a785a9d9714f5a8d8a81e379645118edaf",
+    "script_dir": "configs/dlc/archive/goal_xy_stationary"
+  },
+  "four": {
+    "index_sha256": "7e3c9a7915435d3ea6fab4a8208d702fefda847b5a80f9b97968c43a4d080cec",
+    "coverage": {
+      "flat": 600,
+      "box58": 152,
+      "stairs_up": 1203,
+      "sit": 1
+    },
+    "total_frames": 2480939,
+    "builder": "scripts/build_acp_goal_xy.py",
+    "script_dir": "configs/dlc/archive/goal_xy_sitv2",
+    "source_indices": [
+      "90bd755da2bc3a75fc1e5682b19dbbbeece1aa3997825004cfaace1a1f229ce4",
+      "2e94ab871e28ded16ebea0c3b5a40bbda61737189977f0adafce151593f10486"
+    ]
+  },
+  "dataset_run": "20261222_173440_pm_t3_acp_stage12_mixed1h_noplan_f60_4090x1_16k_10k_s0",
+  "num_clips": 2452,
+  "descent_audit_sha256": "fb220ef0dc05ab3b1efef2c2add12f3979fe7e188514785e78e4aec487dbbd0a",
+  "filter": {
+    "degrees": 60,
+    "pose": "submit_frame",
+    "source": "e9eb891e87e24d4b0d1ecd520cfe685c39121a2e541b0844fc951ef3a8119143"
+  },
+  "path": "/mnt/data/make/partymimic/jobs/20261222_173440_pm_t3_acp_stage12_mixed1h_noplan_f60_4090x1_16k_10k_s0/data/clips",
+  "flat_frames": 167959,
+  "release": {
+    "stage1_job": 48830,
+    "stage1_run": "20261222_153052_pm_t3_acp_stage1_mixed1h_plan_4090x1_16k_s0",
+    "stage1_last_sha256": "e9871c0a7a6992a42e068dc4877942ccc305dc6d79c5d7308badaf2ac245c7a3",
+    "stage2_job": 48975,
+    "stage2_run": "20261222_175412_pm_t3_acp_stage2_mixed1h_plan_f60_4090x1_10k_s0",
+    "latent_dim": 32,
+    "stage1_data": {
+      "dataset_run": "20261222_153052_pm_acp_mixed1h_library",
+      "path": "/mnt/data/make/partymimic/jobs/20261222_153052_pm_acp_mixed1h_library/data/clips",
+      "index_sha256": "e9eb891e87e24d4b0d1ecd520cfe685c39121a2e541b0844fc951ef3a8119143"
+    }
+  }
+}

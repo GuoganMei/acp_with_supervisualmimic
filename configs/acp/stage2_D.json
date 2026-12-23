@@ -1,0 +1,13 @@
+{
+  "run": "20261221_142158_pm_t3_acp_stage2_D_L_body_4090x1_10k_s0",
+  "dlc_id": "47860",
+  "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261221_142158_pm_t3_acp_stage2_D_L_body_4090x1_10k_s0&page=1&pageSize=20",
+  "script": "configs/dlc/t3_acp_stage2_d.sh",
+  "base": "configs/acp/stage2_L_cmd.json",
+  "overrides": {
+    "acp_stage2_variant": "l_body",
+    "log_dir": "/mnt/data/make/partymimic/jobs/20261221_142158_pm_t3_acp_stage2_D_L_body_4090x1_10k_s0/train"
+  },
+  "parent_sha256": "41ac59439405a2179d9fb8567af76a2b89eea92efd622a5a1158358400a0bf40",
+  "snapshot_sha256": "ca0e067cc5e7ef84112765d6cca60714745fdaabb2592772e01b0daa4bf3f822"
+}

@@ -1,0 +1,80 @@
+{
+  "stage": 1,
+  "robot": "t3_27dof",
+  "baseline": "20261221_225737_pm_t3_acp_stage1_single_xy_updown_4090x1_16k_s0",
+  "command": "goal_xy",
+  "terrain_goal": "final",
+  "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+  "coverage": {
+    "flat": 600,
+    "box58": 152,
+    "stairs_up": 1203,
+    "sit": 1,
+    "stairs_down": 1036
+  },
+  "seed": 0,
+  "iterations": 16000,
+  "envs": 4096,
+  "gpu": "1x RTX 4090",
+  "actor": {
+    "teacher_input": 1067,
+    "student_input": 527,
+    "history": 5,
+    "hidden": [
+      1024,
+      512,
+      256
+    ],
+    "activation": "ELU",
+    "actions": 27,
+    "shared_parameters": false,
+    "teacher_reference_frames": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "teacher_mbrl": true,
+    "student_lanes": 2048
+  },
+  "dagger": {
+    "loss": "smooth_l1",
+    "beta": 0.5,
+    "weight": 0.1,
+    "steps": 64,
+    "capacity": 131072,
+    "storage": "real_student_pre_action",
+    "teacher_target": "clean_action_clamped_20",
+    "lr": 0.0002
+  },
+  "groups": {
+    "only": {
+      "dlc_id": 48269,
+      "run": "20261222_000627_pm_t3_acp_stage1_dagger_only_direct1024_xy_4090x1_16k_s0",
+      "job_url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_000627_pm_t3_acp_stage1_dagger_only_direct1024_xy_4090x1_16k_s0&page=1&pageSize=20",
+      "script": "configs/dlc/t3_acp_stage1_goal_xy_dagger_only.sh",
+      "script_sha256": "3969012f18fa1400f7286c6d1a9893dbceb9a81f13e6f69a834557cb4b5145a6",
+      "snapshot_sha256": "d26932361e6f48ad8c893315a4dacef4bb59ecfc35b36e0a48bbd94833521801",
+      "student_mbrl": false,
+      "play": "dagger-only",
+      "first_ckpt_sha256": "96b1671dc009c23f81aca06c57b4dc7f6a7d1f460b1feae286de758326e8a179"
+    },
+    "rl": {
+      "dlc_id": 48270,
+      "run": "20261222_000627_pm_t3_acp_stage1_dagger_rl_direct1024_xy_4090x1_16k_s0",
+      "job_url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_000627_pm_t3_acp_stage1_dagger_rl_direct1024_xy_4090x1_16k_s0&page=1&pageSize=20",
+      "script": "configs/dlc/t3_acp_stage1_goal_xy_dagger_rl.sh",
+      "script_sha256": "77ff9e6d447b0896252d614eea7d01ae2e4846d29a6460449063677ce37a1a97",
+      "snapshot_sha256": "d26932361e6f48ad8c893315a4dacef4bb59ecfc35b36e0a48bbd94833521801",
+      "student_mbrl": true,
+      "play": "dagger-rl",
+      "first_ckpt_sha256": "9578f965ae8fe59dc94b9c80aba7e4101fbedd77dff0b90f286144c21826d3f9"
+    }
+  }
+}

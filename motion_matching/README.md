@@ -74,6 +74,21 @@ python motion_matching/compare_precision.py data/mm_trial/fp32 data/mm_trial/mix
 
 ## 实时操控
 
+### T3 平地速度策略
+
+用 `.venv/bin/python motion_matching/play.py --velocity` 启动手动控制，默认加载
+`logs/t3_velocity/demo.pt`。加 `--auto` 先看连续启停和转向。也可用 `--ckpt PATH` 指定
+带速度分支的 T3 权重。该模式只运行速度策略和 MuJoCo 物理仿真，无需 MM SDK、动作包、动作文件或深度输入。
+按键、数据、训练、评估和导出见[平地速度控制](../docs/t3_velocity.md)。
+
+### D435 直控上楼
+
+在仓库根目录运行 `.venv/bin/python motion_matching/play.py --depth --group local --auto`。
+「本地」是带平地动作蒸馏的试训版。左侧还可切换已下载的 DLC 组 A 原始动作、B 直推感知 MM、C 同 B 的稠密输入。部署只加载所选策略。
+用 `--depth --group A --latest --auto` 打开 A 末轮并在面板里切换 B、C 末轮。窗口标题显示轮次。当前 A/B/C 的 `demo.pt` 取自第 500 轮，可用 `--depth --group B --terrain up10 --speed 1 --drive-seconds 10 --auto` 回放早期示例。
+按 G 和 I 分别切换扫描点和右上角深度图，按 V 看速度，直接拨杆可接管。
+数据过滤、训练、导出和评测见 [T3_27 深度上楼](../docs/t3_depth.md)。
+
 ### 感知 MM 与台阶面板
 
 在仓库根目录运行。若本地缺少感知包，先执行 `bash motion_matching/sync_perception.sh /home/tars/AWE/wbc`。脚本只同步感知 SDK、当前架构的静态库和楼梯包 `mmrs-f6c989aec05aa1f7` 到本地 `motion_matching/lib/mm_perception`，保留普通 MM 环境。面板依赖 Pillow，安装 Noto Sans CJK 后显示中文。

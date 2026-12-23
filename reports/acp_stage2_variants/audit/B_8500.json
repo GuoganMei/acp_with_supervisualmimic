@@ -1,0 +1,47 @@
+{
+  "variant": "mixed",
+  "checkpoint": "ckpt_008500.pt",
+  "iteration": 8500,
+  "sha256": "e4ca19bd402c71f558b4fe28975831fafb612521f9adc1052ce9c7ec2f737a94",
+  "parent_sha256": "41ac59439405a2179d9fb8567af76a2b89eea92efd622a5a1158358400a0bf40",
+  "decoder_delta": 0.06778283417224884,
+  "contact_delta": 0.08286282420158386,
+  "wm_delta": 0.9012373685836792,
+  "critic_delta": 1.857767105102539,
+  "reference_delta": 0.0484786257147789,
+  "critic_indicator_norm": 29.17048454284668,
+  "planner_since": 500,
+  "planner_delta": 0.39725980162620544,
+  "skips": {
+    "wm_skip": 0,
+    "v_skip": 0,
+    "nonfinite": 0,
+    "planner": 0
+  },
+  "sim_steps": 87302144,
+  "eta_obs": 1.0,
+  "eta_rew": 1.0,
+  "accepted": [
+    3360,
+    2992,
+    6940
+  ],
+  "planner_updates": 8711,
+  "physical_contact_reference": [
+    [
+      32738304,
+      10912768
+    ],
+    [
+      16369152,
+      5456384
+    ],
+    [
+      16369152,
+      5456384
+    ]
+  ],
+  "imagined_contact": 13056000,
+  "imagined_ref": 4352000,
+  "alignment_samples": 417792000
+}

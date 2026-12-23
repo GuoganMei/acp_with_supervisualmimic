@@ -1,0 +1,96 @@
+{
+  "id": 47636,
+  "job_name": "20261221_024102_pm_t3_acp_stage3_L_cmd_goals_4090x1_10k_s0",
+  "stage": 3,
+  "parent_sha256": "9d9015f99798b7310617d4ebfae43a4afe338d08f57ee61f5462bb81585195aa",
+  "checkpoints": {
+    "ckpt_000500.pt": "2c2b93640eac6f7e5b7bc7185bd3c55b37bcc23a05782883399f44d9ad9d0431",
+    "ckpt_000750.pt": "f8b7d51f3b394ec14d428a0e77503905bba0008d61195bb266da78e1e5a826be"
+  },
+  "source_sha256": "ae6987f98d8c13a09a3a55de833003dd247ad8167eb6da435b2737ec37793300",
+  "updated_goal_critic_weights": 0,
+  "updated_tracker_weights": 20,
+  "updated_planner_weights": 35,
+  "skipped_after_warmup": 5000,
+  "critic": [
+    {
+      "iteration": 50,
+      "goal_loss": 0.047378383576869965,
+      "goal_skip": 0
+    },
+    {
+      "iteration": 100,
+      "goal_loss": 0.05643944442272186,
+      "goal_skip": 0
+    },
+    {
+      "iteration": 150,
+      "goal_loss": 0.05107666924595833,
+      "goal_skip": 0
+    },
+    {
+      "iteration": 200,
+      "goal_loss": 0.06522005796432495,
+      "goal_skip": 0
+    },
+    {
+      "iteration": 250,
+      "goal_loss": 0.06163627654314041,
+      "goal_skip": 0
+    },
+    {
+      "iteration": 300,
+      "goal_loss": 0.05218690633773804,
+      "goal_skip": 0
+    },
+    {
+      "iteration": 350,
+      "goal_loss": 0.03934110701084137,
+      "goal_skip": 0
+    },
+    {
+      "iteration": 400,
+      "goal_loss": 0.03321055322885513,
+      "goal_skip": 0
+    },
+    {
+      "iteration": 450,
+      "goal_loss": 0.04643683135509491,
+      "goal_skip": 0
+    },
+    {
+      "iteration": 500,
+      "goal_loss": 0.049519672989845276,
+      "goal_skip": 0
+    },
+    {
+      "iteration": 550,
+      "goal_loss": 1.4944988489151,
+      "goal_skip": 1000
+    },
+    {
+      "iteration": 600,
+      "goal_loss": 1.561891794204712,
+      "goal_skip": 2000
+    },
+    {
+      "iteration": 650,
+      "goal_loss": 0.8701727390289307,
+      "goal_skip": 3000
+    },
+    {
+      "iteration": 700,
+      "goal_loss": 0.5748522281646729,
+      "goal_skip": 4000
+    },
+    {
+      "iteration": 750,
+      "goal_loss": 0.6582058668136597,
+      "goal_skip": 5000
+    }
+  ],
+  "status": "Stopped",
+  "reason": "Goal critic rejected every update after the warmup ended due to the target clip changing from unbounded to 16.",
+  "last_log": 800,
+  "last_log_goal_skip": 6000
+}

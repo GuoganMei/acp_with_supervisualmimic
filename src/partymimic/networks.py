@@ -115,7 +115,7 @@ class WorldModel(nn.Module):
     """
 
     def __init__(self, num_j: int, xi_dim: int, use_prev_action: bool = False, hidden=(2048, 2048, 2048),
-                 contact_modes: bool = False, structured: bool = False, dt: float = 0.02):  # fmt: skip
+                 contact_modes: bool = False, structured: bool = False, dt: float = 0.02, support_sites: int = 0):  # fmt: skip
         """``contact_modes`` (InstantTrack): the last layer predicts the two feet's next-step ground contact
         and one increment head per contact mode (flight, left, right, double support); the increment is the
         mixture of the heads weighted by the predicted mode probabilities, so each head stays smooth within
@@ -132,7 +132,12 @@ class WorldModel(nn.Module):
             self.in_dim += terrain.SCAN_DIM - terrain.XI_DIM
         self.out_dim = 3 + 3 + 3 + 3 + num_j + num_j
         n_out = 4 * self.out_dim + 2 if contact_modes else self.out_dim
-        self.net = mlp(self.in_dim, list(hidden), n_out, act=nn.SiLU, layer_norm=True)
+        self.support_sites = support_sites
+        if support_sites:
+            assert not (terrain.passive_door or contact_modes)
+            n_out += 2 * support_sites
+        self.has_door = terrain.passive_door
+        self.net = mlp(self.in_dim, list(hidden), n_out + int(self.has_door), act=nn.SiLU, layer_norm=True)
         nn.init.zeros_(self.net[-1].weight)
         nn.init.zeros_(self.net[-1].bias)
         self.in_norm = RunningNorm(self.in_dim)
@@ -200,6 +205,12 @@ class WorldModel(nn.Module):
         p, R, v, w, q, qd = S
         y = run_mlp(self.net, self.in_norm(self.inputs(S, a, a_prev, xi_n)))
         logits = None
+        if self.support_sites:
+            y, logits = y.split((self.out_dim, 2*self.support_sites), -1)
+        if self.has_door:
+            from .door import predict
+            hinge = predict(xi_n, y[..., -1])
+            return self.integrate(S, y[..., :-1] * self.out_norm.std() + self.out_norm.mean), hinge
         if self.contact_modes:
             logits = y[..., -2:]
             cl, cr = torch.sigmoid(logits).unbind(-1)

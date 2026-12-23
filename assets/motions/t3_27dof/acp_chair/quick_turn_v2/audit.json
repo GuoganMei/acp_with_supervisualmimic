@@ -1,0 +1,51 @@
+{
+  "sdk": "mmrp-647c298a051715df",
+  "params": [
+    0.7389626756143125,
+    150,
+    2,
+    -163,
+    81,
+    0.8097556446803992,
+    0.09088039081861307
+  ],
+  "start": 50,
+  "turn_start": 224,
+  "turn_end": 291,
+  "sit_start": 314,
+  "seat_label_start": 392,
+  "hold": 100,
+  "frames": 525,
+  "fps": 50,
+  "v1": {
+    "start": 281,
+    "finish": 424,
+    "turn_10_90_s": 2.86,
+    "turn_05_95_s": 3.02,
+    "pelvis_heading_deg": 151.04977676678638,
+    "slow_turn_ticks": 35,
+    "reverse_ticks": 24,
+    "ground_point_median_m_s": 0.047232438434626836,
+    "ground_point_p90_m_s": 0.19018498803329692,
+    "max_foot_center_drift_after_landing_mm": 128.24865073329576
+  },
+  "v2": {
+    "start": 236,
+    "finish": 282,
+    "turn_10_90_s": 0.92,
+    "turn_05_95_s": 1.1,
+    "pelvis_heading_deg": 160.9029219703425,
+    "slow_turn_ticks": 0,
+    "reverse_ticks": 0,
+    "ground_point_median_m_s": 0.018255072518841033,
+    "ground_point_p90_m_s": 0.04182947301651123,
+    "max_foot_center_drift_after_landing_mm": 0.00024028723443895964
+  },
+  "chair_min_approach_m": 0.06184908323285989,
+  "floor_min_m": 0.00019995096615145133,
+  "seat_gap_end_m": 8.727478856206117e-05,
+  "initial_distance_m": 4.11009015387784,
+  "self_contacts": [],
+  "sha256": "d5ef1fae05d4ba3d0f7ea1ab0b8384f721225f73ab784cee20c5a16acb9e6440",
+  "initial_heading_error_deg": 0.0
+}

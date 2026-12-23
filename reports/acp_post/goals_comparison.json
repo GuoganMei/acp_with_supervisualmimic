@@ -1,0 +1,632 @@
+{
+  "seeds": [
+    7100,
+    7101,
+    7102,
+    7103,
+    7104,
+    7105,
+    7106,
+    7107,
+    7108,
+    7109
+  ],
+  "stage_2_sha256": "9d9015f99798b7310617d4ebfae43a4afe338d08f57ee61f5462bb81585195aa",
+  "stage_3_sha256": "06fc1e37b4c93a17b546d49e0886a52a56714245c168613896ed05ae78c254cb",
+  "tasks": {
+    "flat": {
+      "stage2": {
+        "total": 100,
+        "passed": 100,
+        "reached": 100,
+        "fell": 0,
+        "median_seconds_when_passed": 3.8,
+        "end_error_xy_m_median": 0.05916982991009903,
+        "passed_with_palm": 0,
+        "over_box": 0
+      },
+      "frozen_stage2_planner": {
+        "total": 100,
+        "passed": 100,
+        "reached": 100,
+        "fell": 0,
+        "median_seconds_when_passed": 3.1100000000000003,
+        "end_error_xy_m_median": 0.020921864842029174,
+        "passed_with_palm": 0,
+        "over_box": 0
+      },
+      "stage3": {
+        "total": 100,
+        "passed": 100,
+        "reached": 100,
+        "fell": 0,
+        "median_seconds_when_passed": 3.21,
+        "end_error_xy_m_median": 0.01876406882467939,
+        "passed_with_palm": 0,
+        "over_box": 0
+      },
+      "stage2_to_stage3": {
+        "both": 100,
+        "gain": 0,
+        "loss": 0,
+        "median_seconds_delta_when_both_passed": -0.62
+      },
+      "frozen_to_full_stage3": {
+        "both": 100,
+        "gain": 0,
+        "loss": 0,
+        "median_seconds_delta_when_both_passed": 0.08
+      }
+    },
+    "box": {
+      "stage2": {
+        "total": 100,
+        "passed": 79,
+        "reached": 82,
+        "fell": 8,
+        "median_seconds_when_passed": 12.36,
+        "end_error_xy_m_median": 0.05761974545145998,
+        "passed_with_palm": 79,
+        "over_box": 99
+      },
+      "frozen_stage2_planner": {
+        "total": 100,
+        "passed": 100,
+        "reached": 100,
+        "fell": 0,
+        "median_seconds_when_passed": 4.45,
+        "end_error_xy_m_median": 0.03695561616442824,
+        "passed_with_palm": 100,
+        "over_box": 100
+      },
+      "stage3": {
+        "total": 100,
+        "passed": 100,
+        "reached": 100,
+        "fell": 0,
+        "median_seconds_when_passed": 4.529999999999999,
+        "end_error_xy_m_median": 0.02853083042983661,
+        "passed_with_palm": 100,
+        "over_box": 100
+      },
+      "stage2_to_stage3": {
+        "both": 79,
+        "gain": 21,
+        "loss": 0,
+        "median_seconds_delta_when_both_passed": -8.0
+      },
+      "frozen_to_full_stage3": {
+        "both": 100,
+        "gain": 0,
+        "loss": 0,
+        "median_seconds_delta_when_both_passed": 0.14
+      }
+    },
+    "stairs": {
+      "stage2": {
+        "total": 100,
+        "passed": 99,
+        "reached": 99,
+        "fell": 0,
+        "median_seconds_when_passed": 7.96,
+        "end_error_xy_m_median": 0.08390874664532891,
+        "passed_with_palm": 0,
+        "over_box": 0
+      },
+      "frozen_stage2_planner": {
+        "total": 100,
+        "passed": 65,
+        "reached": 65,
+        "fell": 30,
+        "median_seconds_when_passed": 7.2,
+        "end_error_xy_m_median": 0.09618457876214766,
+        "passed_with_palm": 0,
+        "over_box": 0
+      },
+      "stage3": {
+        "total": 100,
+        "passed": 99,
+        "reached": 99,
+        "fell": 1,
+        "median_seconds_when_passed": 7.52,
+        "end_error_xy_m_median": 0.028184680697670043,
+        "passed_with_palm": 0,
+        "over_box": 0
+      },
+      "stage2_to_stage3": {
+        "both": 98,
+        "gain": 1,
+        "loss": 1,
+        "median_seconds_delta_when_both_passed": -0.34
+      },
+      "frozen_to_full_stage3": {
+        "both": 65,
+        "gain": 34,
+        "loss": 0,
+        "median_seconds_delta_when_both_passed": 0.16
+      }
+    }
+  },
+  "contacts": {
+    "free_flat": {
+      "stage2": {
+        "feet": {
+          "truth": 2594,
+          "predicted": 2992,
+          "matched": 2467,
+          "precision": 0.8245320855614974,
+          "recall": 0.9510408635312259,
+          "mean_distance_m": 0.08700609149167447
+        },
+        "knees": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        },
+        "hands": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        }
+      },
+      "frozen_stage2_planner": {
+        "feet": {
+          "truth": 3079,
+          "predicted": 3812,
+          "matched": 2972,
+          "precision": 0.7796432318992654,
+          "recall": 0.9652484572913284,
+          "mean_distance_m": 0.10568301995381373
+        },
+        "knees": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        },
+        "hands": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        }
+      },
+      "stage3": {
+        "feet": {
+          "truth": 3031,
+          "predicted": 3273,
+          "matched": 2845,
+          "precision": 0.869233119462267,
+          "recall": 0.9386341141537446,
+          "mean_distance_m": 0.10214517120736764
+        },
+        "knees": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        },
+        "hands": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        }
+      }
+    },
+    "free_box": {
+      "stage2": {
+        "feet": {
+          "truth": 4622,
+          "predicted": 5479,
+          "matched": 4332,
+          "precision": 0.7906552290563972,
+          "recall": 0.937256598874946,
+          "mean_distance_m": 0.1255153680662259
+        },
+        "knees": {
+          "truth": 787,
+          "predicted": 762,
+          "matched": 725,
+          "precision": 0.9514435695538058,
+          "recall": 0.9212198221092758,
+          "mean_distance_m": 0.0938769952182112
+        },
+        "hands": {
+          "truth": 569,
+          "predicted": 875,
+          "matched": 418,
+          "precision": 0.4777142857142857,
+          "recall": 0.7346221441124781,
+          "mean_distance_m": 0.09142658813148025
+        }
+      },
+      "frozen_stage2_planner": {
+        "feet": {
+          "truth": 4188,
+          "predicted": 5667,
+          "matched": 3952,
+          "precision": 0.6973707428974766,
+          "recall": 0.9436485195797517,
+          "mean_distance_m": 0.13546444626472257
+        },
+        "knees": {
+          "truth": 702,
+          "predicted": 915,
+          "matched": 599,
+          "precision": 0.6546448087431694,
+          "recall": 0.8532763532763533,
+          "mean_distance_m": 0.12455473280510242
+        },
+        "hands": {
+          "truth": 479,
+          "predicted": 1116,
+          "matched": 270,
+          "precision": 0.24193548387096775,
+          "recall": 0.5636743215031316,
+          "mean_distance_m": 0.14708069342154043
+        }
+      },
+      "stage3": {
+        "feet": {
+          "truth": 4089,
+          "predicted": 4891,
+          "matched": 3921,
+          "precision": 0.8016765487630342,
+          "recall": 0.9589141599413059,
+          "mean_distance_m": 0.11934868895986256
+        },
+        "knees": {
+          "truth": 785,
+          "predicted": 721,
+          "matched": 657,
+          "precision": 0.9112343966712899,
+          "recall": 0.8369426751592357,
+          "mean_distance_m": 0.09648799025304786
+        },
+        "hands": {
+          "truth": 551,
+          "predicted": 997,
+          "matched": 333,
+          "precision": 0.3340020060180542,
+          "recall": 0.604355716878403,
+          "mean_distance_m": 0.13483638519997354
+        }
+      }
+    },
+    "free_stairs": {
+      "stage2": {
+        "feet": {
+          "truth": 5398,
+          "predicted": 8172,
+          "matched": 5099,
+          "precision": 0.6239598629466471,
+          "recall": 0.944609114486847,
+          "mean_distance_m": 0.11838173440774999
+        },
+        "knees": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        },
+        "hands": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        }
+      },
+      "frozen_stage2_planner": {
+        "feet": {
+          "truth": 6506,
+          "predicted": 8947,
+          "matched": 6387,
+          "precision": 0.7138705711411646,
+          "recall": 0.9817091915155242,
+          "mean_distance_m": 0.14178442667585892
+        },
+        "knees": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        },
+        "hands": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        }
+      },
+      "stage3": {
+        "feet": {
+          "truth": 6427,
+          "predicted": 6791,
+          "matched": 5565,
+          "precision": 0.8194669415402739,
+          "recall": 0.8658783258129765,
+          "mean_distance_m": 0.12156099112100249
+        },
+        "knees": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        },
+        "hands": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        }
+      }
+    },
+    "paired_flat": {
+      "stage2": {
+        "feet": {
+          "truth": 1616,
+          "predicted": 1597,
+          "matched": 1552,
+          "precision": 0.9718221665623044,
+          "recall": 0.9603960396039604,
+          "mean_distance_m": 0.06967608430950913
+        },
+        "knees": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        },
+        "hands": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        }
+      },
+      "frozen_stage2_planner": {
+        "feet": {
+          "truth": 2308,
+          "predicted": 2280,
+          "matched": 2025,
+          "precision": 0.8881578947368421,
+          "recall": 0.8773830155979203,
+          "mean_distance_m": 0.11669716046180253
+        },
+        "knees": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        },
+        "hands": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        }
+      },
+      "stage3": {
+        "feet": {
+          "truth": 2166,
+          "predicted": 2157,
+          "matched": 1967,
+          "precision": 0.9119146963375058,
+          "recall": 0.9081255771006463,
+          "mean_distance_m": 0.08647499123259614
+        },
+        "knees": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        },
+        "hands": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        }
+      }
+    },
+    "paired_box": {
+      "stage2": {
+        "feet": {
+          "truth": 32923,
+          "predicted": 34241,
+          "matched": 30566,
+          "precision": 0.8926725270874099,
+          "recall": 0.9284087112353067,
+          "mean_distance_m": 0.12772558509683388
+        },
+        "knees": {
+          "truth": 5311,
+          "predicted": 5738,
+          "matched": 4326,
+          "precision": 0.7539212269083304,
+          "recall": 0.8145358689512333,
+          "mean_distance_m": 0.09324514039181142
+        },
+        "hands": {
+          "truth": 3621,
+          "predicted": 5247,
+          "matched": 2414,
+          "precision": 0.4600724223365733,
+          "recall": 0.6666666666666666,
+          "mean_distance_m": 0.09675065152094002
+        }
+      },
+      "frozen_stage2_planner": {
+        "feet": {
+          "truth": 31744,
+          "predicted": 38052,
+          "matched": 30516,
+          "precision": 0.8019552191737622,
+          "recall": 0.9613155241935484,
+          "mean_distance_m": 0.1377245677003449
+        },
+        "knees": {
+          "truth": 4235,
+          "predicted": 5261,
+          "matched": 3369,
+          "precision": 0.6403725527466261,
+          "recall": 0.7955135773317592,
+          "mean_distance_m": 0.11170343179382886
+        },
+        "hands": {
+          "truth": 3084,
+          "predicted": 5654,
+          "matched": 2127,
+          "precision": 0.3761938450654404,
+          "recall": 0.6896887159533074,
+          "mean_distance_m": 0.14952396999012993
+        }
+      },
+      "stage3": {
+        "feet": {
+          "truth": 32323,
+          "predicted": 37282,
+          "matched": 31271,
+          "precision": 0.8387693793251435,
+          "recall": 0.9674535160721468,
+          "mean_distance_m": 0.13203931023293752
+        },
+        "knees": {
+          "truth": 4663,
+          "predicted": 4492,
+          "matched": 3793,
+          "precision": 0.8443900267141585,
+          "recall": 0.8134248337979841,
+          "mean_distance_m": 0.09347186926452773
+        },
+        "hands": {
+          "truth": 3023,
+          "predicted": 5872,
+          "matched": 2054,
+          "precision": 0.34979564032697547,
+          "recall": 0.6794574925570626,
+          "mean_distance_m": 0.12209572224445213
+        }
+      }
+    },
+    "paired_stairs": {
+      "stage2": {
+        "feet": {
+          "truth": 7509,
+          "predicted": 7774,
+          "matched": 7218,
+          "precision": 0.9284795472086442,
+          "recall": 0.961246504194966,
+          "mean_distance_m": 0.09454455472122239
+        },
+        "knees": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        },
+        "hands": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        }
+      },
+      "frozen_stage2_planner": {
+        "feet": {
+          "truth": 8274,
+          "predicted": 8587,
+          "matched": 7712,
+          "precision": 0.8981017817631303,
+          "recall": 0.9320763838530336,
+          "mean_distance_m": 0.14440577702898208
+        },
+        "knees": {
+          "truth": 85,
+          "predicted": 434,
+          "matched": 42,
+          "precision": 0.0967741935483871,
+          "recall": 0.49411764705882355,
+          "mean_distance_m": 0.17676363672528947
+        },
+        "hands": {
+          "truth": 161,
+          "predicted": 619,
+          "matched": 42,
+          "precision": 0.06785137318255251,
+          "recall": 0.2608695652173913,
+          "mean_distance_m": 0.4176030386061895
+        }
+      },
+      "stage3": {
+        "feet": {
+          "truth": 8536,
+          "predicted": 9204,
+          "matched": 8213,
+          "precision": 0.892329421990439,
+          "recall": 0.9621602624179943,
+          "mean_distance_m": 0.13500838939853002
+        },
+        "knees": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        },
+        "hands": {
+          "truth": 0,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "mean_distance_m": null
+        }
+      }
+    }
+  }
+}

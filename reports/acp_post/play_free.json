@@ -1,0 +1,130 @@
+[
+  {
+    "stage": 2,
+    "sha256": "9d9015f99798b7310617d4ebfae43a4afe338d08f57ee61f5462bb81585195aa",
+    "command": "bash scripts/play_acp.sh --stage 2 --terrain flat --headless-steps 500",
+    "end": [
+      5.97021789,
+      0.2194288,
+      0.82225214
+    ],
+    "evaluation": [
+      5.9702,
+      0.2194,
+      0.8223
+    ],
+    "passed": true
+  },
+  {
+    "stage": 2,
+    "sha256": "9d9015f99798b7310617d4ebfae43a4afe338d08f57ee61f5462bb81585195aa",
+    "command": "bash scripts/play_acp.sh --stage 2 --terrain box58 --headless-steps 750",
+    "end": [
+      4.21507784,
+      1.31401779,
+      0.82232522
+    ],
+    "evaluation": [
+      4.2151,
+      1.314,
+      0.8223
+    ],
+    "passed": true
+  },
+  {
+    "stage": 2,
+    "sha256": "9d9015f99798b7310617d4ebfae43a4afe338d08f57ee61f5462bb81585195aa",
+    "command": "bash scripts/play_acp.sh --stage 2 --terrain stairs --headless-steps 750",
+    "end": [
+      4.57349128,
+      0.07749784,
+      1.72475883
+    ],
+    "evaluation": [
+      4.5735,
+      0.0775,
+      1.7248
+    ],
+    "passed": true
+  },
+  {
+    "stage": 2,
+    "sha256": "9d9015f99798b7310617d4ebfae43a4afe338d08f57ee61f5462bb81585195aa",
+    "command": "bash scripts/play_acp.sh --stage 2 --terrain course --headless-steps 1350",
+    "end": [
+      8.55029125,
+      3.98095333,
+      0.82222985
+    ],
+    "evaluation": [
+      8.5503,
+      3.981,
+      0.8222
+    ],
+    "passed": false
+  },
+  {
+    "stage": 3,
+    "sha256": "06fc1e37b4c93a17b546d49e0886a52a56714245c168613896ed05ae78c254cb",
+    "command": "bash scripts/play_acp.sh --stage 3 --terrain flat --headless-steps 500",
+    "end": [
+      5.95727575,
+      -0.03190955,
+      0.83009491
+    ],
+    "evaluation": [
+      5.9573,
+      -0.0319,
+      0.8301
+    ],
+    "passed": true
+  },
+  {
+    "stage": 3,
+    "sha256": "06fc1e37b4c93a17b546d49e0886a52a56714245c168613896ed05ae78c254cb",
+    "command": "bash scripts/play_acp.sh --stage 3 --terrain box58 --headless-steps 750",
+    "end": [
+      4.12737519,
+      -0.13427263,
+      0.82954847
+    ],
+    "evaluation": [
+      4.1274,
+      -0.1343,
+      0.8295
+    ],
+    "passed": true
+  },
+  {
+    "stage": 3,
+    "sha256": "06fc1e37b4c93a17b546d49e0886a52a56714245c168613896ed05ae78c254cb",
+    "command": "bash scripts/play_acp.sh --stage 3 --terrain stairs --headless-steps 750",
+    "end": [
+      4.75670361,
+      0.20271873,
+      1.7309473
+    ],
+    "evaluation": [
+      4.7567,
+      0.2027,
+      1.7309
+    ],
+    "passed": true
+  },
+  {
+    "stage": 3,
+    "sha256": "06fc1e37b4c93a17b546d49e0886a52a56714245c168613896ed05ae78c254cb",
+    "command": "bash scripts/play_acp.sh --stage 3 --terrain course --headless-steps 1350",
+    "end": [
+      8.85306726,
+      0.16594341,
+      1.72903619
+    ],
+    "evaluation": [
+      8.8531,
+      0.1659,
+      1.729
+    ],
+    "passed": true
+  }
+]

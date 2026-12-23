@@ -217,6 +217,22 @@ class MotionLib:
         sp = torch.log1p(mean(self.root_v[:, :2].norm(dim=-1)))
         return torch.stack((mz, sz, sp, mean(self.root_w[:, 2].abs()), torch.log1p(mean(self.qd.norm(dim=-1)))), -1)
 
+    def load_velocity_commands(self, directory: str) -> None:
+        """Attach the command issued at f, in exactly the same clip/frame order as the poses."""
+        commands = []
+        for name, length in zip(self.names, self.clip_len.tolist(), strict=True):
+            path = os.path.join(directory, name + ".npz")
+            with np.load(path, allow_pickle=False) as clip:
+                if (not {"velocity_command", "fps", "joint_names"}.issubset(clip.files)
+                        or clip["fps"].size != 1 or clip["fps"].item() != 1.0 / CONTROL_DT
+                        or clip["joint_names"].tolist() != list(self.kin.joint_names)):
+                    raise ValueError(f"{path}: expected velocity_command at 50 Hz in robot joint order")
+                cmd = clip["velocity_command"]
+                if cmd.dtype != np.float32 or cmd.shape != (length, 3) or not np.isfinite(cmd).all():
+                    raise ValueError(f"{path}: expected finite float32 velocity_command[{length},3]")
+                commands.append(cmd)
+        self.velocity_command = torch.from_numpy(np.concatenate(commands)).to(self.device)
+
     def bin_clusters(self, k: int, iters: int = 50, seed: int = 0) -> torch.Tensor:
         """k-means labels (num_bins,) of the standardized bin_features."""
         x = self.bin_features()
@@ -254,7 +270,7 @@ class MotionLib:
                 f = torch.arange(s, min(s + 65536, self.num_frames), device=self.device)
                 bp, _, bv, _ = self.bodies(f)
                 zf = bp[:, feet, 2]
-                if self.terrain_boxes is not None:  # height above the terrain under the foot
+                if self.terrain_boxes is not None and not terrain.passive_door:  # height above the terrain under the foot
                     zf = zf - terrain.top(self.terrain_boxes[self.clip_id[f]], bp[:, feet, 0], bp[:, feet, 1])
                 z.append(zf), vh.append(bv[:, feet, :2].norm(dim=-1))
         z, vh = torch.cat(z), torch.cat(vh)

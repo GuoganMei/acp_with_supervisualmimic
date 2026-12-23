@@ -1,0 +1,885 @@
+{
+  "config": "configs/acp/goal_xy_release_sweep.json",
+  "runs": {
+    "G1": {
+      "stage": 2,
+      "initial_counts_flat_box_up_down_sit": [
+        2048,
+        684,
+        353,
+        331,
+        680
+      ],
+      "stage1_sha256": "5020c34d8839d8f0750968aede90855c937db0930e8c1742c05f269c5565f481",
+      "stage1_source": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G1_no_box_z32_4090x1_s0/stage1/train/last.pt",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1,
+      "command": "goal_xy",
+      "terrain_goal": "final",
+      "latent_dim": 32,
+      "coverage": {
+        "flat": 600,
+        "box58": 152,
+        "stairs_up": 1203,
+        "sit": 1,
+        "stairs_down": 1036
+      },
+      "frames": 2929599,
+      "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+      "snapshot_sha256": "5e0ddc40d0f6d8ce0b8af379dc330143de15e9593f02595ff0af43db0d63ff31",
+      "envs": 4096,
+      "iteration": 250,
+      "logged_skips": {
+        "nonfinite": 0,
+        "wm_skip": 0,
+        "v_skip": 0
+      },
+      "latest_losses": {
+        "wm_loss": 0.153721,
+        "pi_loss": -14.4039,
+        "v_loss": 0.202631
+      },
+      "it_per_s": 1.36244,
+      "ready": true,
+      "planner_updates": 339,
+      "checked_utc": "2026-12-21T20:07:15Z",
+      "run": "20261222_014733_pm_t3_acp_xy123_G1_no_box_z32_4090x1_s0",
+      "dlc_id": 48329,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_014733_pm_t3_acp_xy123_G1_no_box_z32_4090x1_s0&page=1&pageSize=20",
+      "remote": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G1_no_box_z32_4090x1_s0",
+      "stage_hashes": {
+        "train.sh": "a41359b24f3d0f33c01b4484c398862dc1f9c42302d3ace6d376b1ac939d8ec3",
+        "stage1/train.sh": "0c1f21c53bbcb9238a37dbe51a8af437614c037930d735a7cef412363e5d1ad8",
+        "stage2/train.sh": "086318e1cd9080645199bb5c795517754a8ac3dde95cce907d159bf8e3b1ba2c",
+        "stage3/train.sh": "06dbeae64adc507426a3409bc53aa4e7f7ba622e23e835ec653f14e95b2a5792",
+        "job.yaml": "12a8902c005475be2c753004745aeea534ce2d0e164cbbe9fb113fe8dd7f8336"
+      }
+    },
+    "G2": {
+      "stage": 2,
+      "initial_counts_flat_box_up_down_sit": [
+        2048,
+        684,
+        353,
+        331,
+        680
+      ],
+      "stage1_sha256": "c9d12ea50d1c9fa85720d043708d321bbefbc01e64d815cf84cdce364c1bee59",
+      "stage1_source": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G2_flat_sit_z32_4090x1_s0/stage1/train/last.pt",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1,
+      "command": "goal_xy",
+      "terrain_goal": "final",
+      "latent_dim": 32,
+      "coverage": {
+        "flat": 600,
+        "box58": 152,
+        "stairs_up": 1203,
+        "sit": 1,
+        "stairs_down": 1036
+      },
+      "frames": 2929599,
+      "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+      "snapshot_sha256": "5e0ddc40d0f6d8ce0b8af379dc330143de15e9593f02595ff0af43db0d63ff31",
+      "envs": 4096,
+      "iteration": 700,
+      "logged_skips": {
+        "nonfinite": 0,
+        "wm_skip": 0,
+        "v_skip": 0
+      },
+      "latest_losses": {
+        "wm_loss": 0.167374,
+        "pi_loss": -13.2119,
+        "v_loss": 0.17753
+      },
+      "it_per_s": 1.35565,
+      "ready": true,
+      "planner_updates": 807,
+      "checked_utc": "2026-12-21T20:07:15Z",
+      "run": "20261222_014733_pm_t3_acp_xy123_G2_flat_sit_z32_4090x1_s0",
+      "dlc_id": 48330,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_014733_pm_t3_acp_xy123_G2_flat_sit_z32_4090x1_s0&page=1&pageSize=20",
+      "remote": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G2_flat_sit_z32_4090x1_s0",
+      "stage_hashes": {
+        "train.sh": "a41359b24f3d0f33c01b4484c398862dc1f9c42302d3ace6d376b1ac939d8ec3",
+        "stage1/train.sh": "715ad1ecab342e3bb20e316a568dede4275bc625d3dca5943aef4d65561046cd",
+        "stage2/train.sh": "95d791e4ff87537ca4a6466227c9c9225b9b18ffd0d92dc168ba020530972f42",
+        "stage3/train.sh": "2c8309a12e10c9bd15b7b9c69474305bfbd279e0b154b3207df05197fc61a576",
+        "job.yaml": "9bffd6bf016689aeb67212971dd97740b2ab9d11b6540d9041f821065e548643"
+      }
+    },
+    "G3": {
+      "stage": 2,
+      "initial_counts_flat_box_up_down_sit": [
+        2048,
+        684,
+        353,
+        331,
+        680
+      ],
+      "stage1_sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9",
+      "stage1_source": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1,
+      "command": "goal_xy",
+      "terrain_goal": "final",
+      "latent_dim": 32,
+      "coverage": {
+        "flat": 600,
+        "box58": 152,
+        "stairs_up": 1203,
+        "sit": 1,
+        "stairs_down": 1036
+      },
+      "frames": 2929599,
+      "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+      "snapshot_sha256": "5e0ddc40d0f6d8ce0b8af379dc330143de15e9593f02595ff0af43db0d63ff31",
+      "envs": 4096,
+      "iteration": 400,
+      "logged_skips": {
+        "nonfinite": 0,
+        "wm_skip": 0,
+        "v_skip": 0
+      },
+      "latest_losses": {
+        "wm_loss": 0.117713,
+        "pi_loss": -15.8181,
+        "v_loss": 0.0334229
+      },
+      "it_per_s": 1.35455,
+      "ready": true,
+      "planner_updates": 495,
+      "checked_utc": "2026-12-21T20:07:15Z",
+      "run": "20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0",
+      "dlc_id": 48328,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0&page=1&pageSize=20",
+      "remote": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0",
+      "stage_hashes": {
+        "train.sh": "a41359b24f3d0f33c01b4484c398862dc1f9c42302d3ace6d376b1ac939d8ec3",
+        "stage1/train.sh": "aa575e1c89dea4fecc230dc0672084d1a2b88accefcbda015e5c407f6c7a6ea9",
+        "stage2/train.sh": "cd99747b657bba9471e0f2edebcb4bcc4670db1e665a26da59e99bcca74d11a9",
+        "stage3/train.sh": "045e3b15beeede3224c4406c16cd9ba993c2edefa0c568ab38250232af21a262",
+        "job.yaml": "0584ab4f7a00654111588c206c65d52bd353ac1f147e9f076c355b1c9321cb23"
+      }
+    },
+    "G4": {
+      "stage": 2,
+      "initial_counts_flat_box_up_down_sit": [
+        2048,
+        684,
+        353,
+        331,
+        680
+      ],
+      "stage1_sha256": "70a0e2d638002e72a06c5b570c8025dcf999a711a89592c92cdc8eb74cd46dea",
+      "stage1_source": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G4_all_z64_4090x1_s0/stage1/train/last.pt",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1,
+      "command": "goal_xy",
+      "terrain_goal": "final",
+      "latent_dim": 64,
+      "coverage": {
+        "flat": 600,
+        "box58": 152,
+        "stairs_up": 1203,
+        "sit": 1,
+        "stairs_down": 1036
+      },
+      "frames": 2929599,
+      "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+      "snapshot_sha256": "5e0ddc40d0f6d8ce0b8af379dc330143de15e9593f02595ff0af43db0d63ff31",
+      "envs": 4096,
+      "iteration": 800,
+      "logged_skips": {
+        "nonfinite": 0,
+        "wm_skip": 0,
+        "v_skip": 0
+      },
+      "latest_losses": {
+        "wm_loss": 0.114886,
+        "pi_loss": -15.8607,
+        "v_loss": 0.0303706
+      },
+      "it_per_s": 1.35786,
+      "ready": true,
+      "planner_updates": 912,
+      "checked_utc": "2026-12-21T20:07:15Z",
+      "run": "20261222_014733_pm_t3_acp_xy123_G4_all_z64_4090x1_s0",
+      "dlc_id": 48331,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_014733_pm_t3_acp_xy123_G4_all_z64_4090x1_s0&page=1&pageSize=20",
+      "remote": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G4_all_z64_4090x1_s0",
+      "stage_hashes": {
+        "train.sh": "a41359b24f3d0f33c01b4484c398862dc1f9c42302d3ace6d376b1ac939d8ec3",
+        "stage1/train.sh": "07287d0b6dde8f88405e571dce1c804c4167bfee6eaf269829f61c6a6ad91431",
+        "stage2/train.sh": "6d585c7af3e101ad331aac19031514baaf534584c8df8746a0e0619761350ea3",
+        "stage3/train.sh": "212195499d5b075c48b42212f75711a5458485bc9ba17338aa68d59dda0dcb1e",
+        "job.yaml": "099996d2865b31428576c998004e66b59d22c6bfecff0c735d9243e8a5902770"
+      }
+    },
+    "G5": {
+      "stage": 2,
+      "initial_counts_flat_box_up_down_sit": [
+        2048,
+        684,
+        353,
+        331,
+        680
+      ],
+      "stage1_sha256": "7aa56f8e5853c35e555091a31fb8c90e60b77405ba9376c65477b42e376ac95c",
+      "stage1_source": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G5_all_z128_4090x1_s0/stage1/train/last.pt",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1,
+      "command": "goal_xy",
+      "terrain_goal": "final",
+      "latent_dim": 128,
+      "coverage": {
+        "flat": 600,
+        "box58": 152,
+        "stairs_up": 1203,
+        "sit": 1,
+        "stairs_down": 1036
+      },
+      "frames": 2929599,
+      "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+      "snapshot_sha256": "5e0ddc40d0f6d8ce0b8af379dc330143de15e9593f02595ff0af43db0d63ff31",
+      "envs": 4096,
+      "iteration": 800,
+      "logged_skips": {
+        "nonfinite": 0,
+        "wm_skip": 0,
+        "v_skip": 0
+      },
+      "latest_losses": {
+        "wm_loss": 0.114996,
+        "pi_loss": -15.8186,
+        "v_loss": 0.03306
+      },
+      "it_per_s": 1.35025,
+      "ready": true,
+      "planner_updates": 912,
+      "checked_utc": "2026-12-21T20:07:15Z",
+      "run": "20261222_014733_pm_t3_acp_xy123_G5_all_z128_4090x1_s0",
+      "dlc_id": 48332,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_014733_pm_t3_acp_xy123_G5_all_z128_4090x1_s0&page=1&pageSize=20",
+      "remote": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G5_all_z128_4090x1_s0",
+      "stage_hashes": {
+        "train.sh": "a41359b24f3d0f33c01b4484c398862dc1f9c42302d3ace6d376b1ac939d8ec3",
+        "stage1/train.sh": "426c856e302e42de47d4aef39ca029cbc301f7028c768ee86fe8f02c776e4baf",
+        "stage2/train.sh": "4947689536eacbad6c633ffdbc2c1e97c29c24b2bed24f9fd73ddefcbb3578ab",
+        "stage3/train.sh": "7b67c9e2b891bd67836417d03252044ac47052741ac74770c5ae458a37c5f425",
+        "job.yaml": "e701cd7f033164a52461b56d2492ed19e0072c97311f67cfd976f19126a04604"
+      }
+    },
+    "G6": {
+      "stage": 2,
+      "initial_counts_flat_box_up_down_sit": [
+        2048,
+        684,
+        353,
+        331,
+        680
+      ],
+      "stage1_sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9",
+      "stage1_source": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1,
+      "command": "goal_xy",
+      "terrain_goal": "final",
+      "latent_dim": 32,
+      "coverage": {
+        "flat": 600,
+        "box58": 152,
+        "stairs_up": 1203,
+        "sit": 1,
+        "stairs_down": 1036
+      },
+      "frames": 2929599,
+      "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+      "snapshot_sha256": "5e0ddc40d0f6d8ce0b8af379dc330143de15e9593f02595ff0af43db0d63ff31",
+      "envs": 4096,
+      "iteration": 150,
+      "logged_skips": {
+        "nonfinite": 0,
+        "wm_skip": 0,
+        "v_skip": 0
+      },
+      "latest_losses": {
+        "wm_loss": 0.133561,
+        "pi_loss": -15.565,
+        "v_loss": 0.0477243
+      },
+      "it_per_s": 1.34851,
+      "ready": true,
+      "planner_updates": 182,
+      "checked_utc": "2026-12-21T20:07:15Z",
+      "run": "20261222_014733_pm_t3_acp_xy123_G6_progress_z32_4090x1_s0",
+      "dlc_id": 48353,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_014733_pm_t3_acp_xy123_G6_progress_z32_4090x1_s0&page=1&pageSize=20",
+      "remote": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G6_progress_z32_4090x1_s0",
+      "stage_hashes": {
+        "train.sh": "a41359b24f3d0f33c01b4484c398862dc1f9c42302d3ace6d376b1ac939d8ec3",
+        "stage2/train.sh": "627dcc12b2142ffc1898236fc0296fc556dc07dcf48d694140d52615c0d07c0b",
+        "stage3/train.sh": "1e814358a722a01864f529d3b48a812deb136dec769f36141e4300fc60629195",
+        "job.yaml": "26e38d45a155aadae0e4246019ca6adbff1a51544f9f5bb17048e0fc38034f92"
+      }
+    },
+    "G7": {
+      "stage": 2,
+      "initial_counts_flat_box_up_down_sit": [
+        2048,
+        684,
+        353,
+        331,
+        680
+      ],
+      "stage1_sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9",
+      "stage1_source": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1,
+      "command": "goal_xy",
+      "terrain_goal": "final",
+      "latent_dim": 32,
+      "coverage": {
+        "flat": 600,
+        "box58": 152,
+        "stairs_up": 1203,
+        "sit": 1,
+        "stairs_down": 1036
+      },
+      "frames": 2929599,
+      "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+      "snapshot_sha256": "f9bf9e2ce76a6e2080b110c9fe1c90cc293b815bd5314bbdb366227e008982d9",
+      "envs": 4096,
+      "iteration": 300,
+      "logged_skips": {
+        "nonfinite": 0,
+        "wm_skip": 0,
+        "v_skip": 0
+      },
+      "latest_losses": {
+        "wm_loss": 0.119704,
+        "pi_loss": -15.7955,
+        "v_loss": 0.0353124
+      },
+      "it_per_s": 1.28309,
+      "ready": true,
+      "planner_updates": 339,
+      "checked_utc": "2026-12-21T20:07:15Z",
+      "run": "20261222_020224_pm_t3_acp_xy123_G7_forward16_z32_4090x1_s0",
+      "dlc_id": 48354,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_020224_pm_t3_acp_xy123_G7_forward16_z32_4090x1_s0&page=1&pageSize=20",
+      "remote": "/mnt/data/make/partymimic/jobs/20261222_020224_pm_t3_acp_xy123_G7_forward16_z32_4090x1_s0",
+      "stage_hashes": {
+        "train.sh": "a41359b24f3d0f33c01b4484c398862dc1f9c42302d3ace6d376b1ac939d8ec3",
+        "stage2/train.sh": "37a9c959d839d03c2ccfb3499a98c6e2e676a6fff1c343515d500ff4457eeb57",
+        "stage3/train.sh": "bf56777d33f0db6291a424a72fd66d3f1ddfd74f10c9b2e481ee2f1d8c754e7c",
+        "job.yaml": "fdaa5a4e620d787bd4b71b5a56d631e59af1064838bf63a8439599fe1c8fee3d"
+      }
+    },
+    "G8": {
+      "stage": 2,
+      "initial_counts_flat_box_up_down_sit": [
+        2048,
+        684,
+        353,
+        331,
+        680
+      ],
+      "stage1_sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9",
+      "stage1_source": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1,
+      "command": "goal_xy",
+      "terrain_goal": "final",
+      "latent_dim": 32,
+      "coverage": {
+        "flat": 600,
+        "box58": 152,
+        "stairs_up": 1203,
+        "sit": 1,
+        "stairs_down": 1036
+      },
+      "frames": 2929599,
+      "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+      "snapshot_sha256": "f9bf9e2ce76a6e2080b110c9fe1c90cc293b815bd5314bbdb366227e008982d9",
+      "envs": 4096,
+      "iteration": 200,
+      "logged_skips": {
+        "nonfinite": 0,
+        "wm_skip": 0,
+        "v_skip": 0
+      },
+      "latest_losses": {
+        "wm_loss": 0.12767,
+        "pi_loss": -15.4823,
+        "v_loss": 0.0486899
+      },
+      "it_per_s": 1.34613,
+      "ready": true,
+      "planner_updates": 287,
+      "checked_utc": "2026-12-21T20:07:15Z",
+      "run": "20261222_020224_pm_t3_acp_xy123_G8_flat_ref_z32_4090x1_s0",
+      "dlc_id": 48355,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_020224_pm_t3_acp_xy123_G8_flat_ref_z32_4090x1_s0&page=1&pageSize=20",
+      "remote": "/mnt/data/make/partymimic/jobs/20261222_020224_pm_t3_acp_xy123_G8_flat_ref_z32_4090x1_s0",
+      "stage_hashes": {
+        "train.sh": "a41359b24f3d0f33c01b4484c398862dc1f9c42302d3ace6d376b1ac939d8ec3",
+        "stage2/train.sh": "5bbdda954174afb9a8389dbef2c68f6924a683ee40b990567ba00d3578906452",
+        "stage3/train.sh": "2a46d18c2416ee74ff8f2c6b5e80a602e1caf226e488cd62efd78d5afc1b84a2",
+        "job.yaml": "98938603e8fb001300d4a48b1fa51d0ffbc8c6612f78bbfb4218bb2bf9a8e24d"
+      }
+    },
+    "G9": {
+      "stage": 2,
+      "initial_counts_flat_box_up_down_sit": [
+        2048,
+        684,
+        353,
+        331,
+        680
+      ],
+      "stage1_sha256": "6a1ddda989a81fc692128c067592bf36667f8a208851d0548b93071650f5b2f9",
+      "stage1_source": "/mnt/data/make/partymimic/jobs/20261222_014733_pm_t3_acp_xy123_G3_all_z32_4090x1_s0/stage1/train/last.pt",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1,
+      "command": "goal_xy",
+      "terrain_goal": "final",
+      "latent_dim": 32,
+      "coverage": {
+        "flat": 600,
+        "box58": 152,
+        "stairs_up": 1203,
+        "sit": 1,
+        "stairs_down": 1036
+      },
+      "frames": 2929599,
+      "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+      "snapshot_sha256": "f9bf9e2ce76a6e2080b110c9fe1c90cc293b815bd5314bbdb366227e008982d9",
+      "envs": 4096,
+      "iteration": 150,
+      "logged_skips": {
+        "nonfinite": 0,
+        "wm_skip": 0,
+        "v_skip": 0
+      },
+      "latest_losses": {
+        "wm_loss": 0.134113,
+        "pi_loss": -15.345,
+        "v_loss": 0.0563024
+      },
+      "it_per_s": 1.33388,
+      "ready": true,
+      "planner_updates": 235,
+      "teacher_samples": 53476,
+      "checked_utc": "2026-12-21T20:07:15Z",
+      "run": "20261222_020224_pm_t3_acp_xy123_G9_flat_teacher_z32_4090x1_s0",
+      "dlc_id": 48356,
+      "url": "https://open.tars-ai.com/pai/distributed-training?onlyMe=false&userId=2296&jobName=20261222_020224_pm_t3_acp_xy123_G9_flat_teacher_z32_4090x1_s0&page=1&pageSize=20",
+      "remote": "/mnt/data/make/partymimic/jobs/20261222_020224_pm_t3_acp_xy123_G9_flat_teacher_z32_4090x1_s0",
+      "stage_hashes": {
+        "train.sh": "a41359b24f3d0f33c01b4484c398862dc1f9c42302d3ace6d376b1ac939d8ec3",
+        "stage2/train.sh": "b91aeacf5e2f598505b6d2f336074818293c7452272c4891bd08c5844d8dc45c",
+        "stage3/train.sh": "e20041aaa93e475c04ea6a5b506b6bef0c96ac02edbbc489cb028520012a63c1",
+        "job.yaml": "5d0a15fe2540eaa1cfe6da22bf0365c87c7315e2e86512d86f087431077422ba"
+      }
+    }
+  },
+  "stage1_receipts": {
+    "G1": {
+      "stage": 1,
+      "initial_counts_flat_box_up_down_sit": [
+        2048,
+        0,
+        531,
+        493,
+        1024
+      ],
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1,
+      "command": "goal_xy",
+      "terrain_goal": "final",
+      "latent_dim": 32,
+      "coverage": {
+        "flat": 600,
+        "stairs_up": 1203,
+        "sit": 1,
+        "stairs_down": 1036
+      },
+      "frames": 2809008,
+      "index_sha256": "f16d183562b3caf188931d3229de9763aa9c0a2bd908c2ec305edf2e4602ac3b",
+      "snapshot_sha256": "5e0ddc40d0f6d8ce0b8af379dc330143de15e9593f02595ff0af43db0d63ff31",
+      "envs": 4096,
+      "iteration": 200,
+      "logged_skips": {
+        "nonfinite": 0,
+        "wm_skip": 0,
+        "v_skip": 0
+      },
+      "latest_losses": {
+        "wm_loss": 0.338249,
+        "pi_loss": -1.97195,
+        "v_loss": 0.0300529
+      },
+      "it_per_s": 2.65075,
+      "ready": true,
+      "checked_utc": "2026-12-21T18:17:14Z"
+    },
+    "G2": {
+      "stage": 1,
+      "initial_counts_flat_box_up_down_sit": [
+        2048,
+        0,
+        0,
+        0,
+        2048
+      ],
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1,
+      "command": "goal_xy",
+      "terrain_goal": "final",
+      "latent_dim": 32,
+      "coverage": {
+        "flat": 600,
+        "sit": 1
+      },
+      "frames": 1800525,
+      "index_sha256": "1fb05b03c5139b3c5524529ccbd78c224279a49bdafe1cce42e0e26fdf8313eb",
+      "snapshot_sha256": "5e0ddc40d0f6d8ce0b8af379dc330143de15e9593f02595ff0af43db0d63ff31",
+      "envs": 4096,
+      "iteration": 1300,
+      "logged_skips": {
+        "nonfinite": 0,
+        "wm_skip": 0,
+        "v_skip": 0
+      },
+      "latest_losses": {
+        "wm_loss": 0.183409,
+        "pi_loss": -7.71996,
+        "v_loss": 0.055947
+      },
+      "it_per_s": 2.58219,
+      "ready": true,
+      "checked_utc": "2026-12-21T18:17:14Z"
+    },
+    "G3": {
+      "stage": 1,
+      "initial_counts_flat_box_up_down_sit": [
+        2048,
+        684,
+        364,
+        320,
+        680
+      ],
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1,
+      "command": "goal_xy",
+      "terrain_goal": "final",
+      "latent_dim": 32,
+      "coverage": {
+        "flat": 600,
+        "box58": 152,
+        "stairs_up": 1203,
+        "sit": 1,
+        "stairs_down": 1036
+      },
+      "frames": 2929599,
+      "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+      "snapshot_sha256": "5e0ddc40d0f6d8ce0b8af379dc330143de15e9593f02595ff0af43db0d63ff31",
+      "envs": 4096,
+      "iteration": 550,
+      "logged_skips": {
+        "nonfinite": 0,
+        "wm_skip": 0,
+        "v_skip": 0
+      },
+      "latest_losses": {
+        "wm_loss": 0.234353,
+        "pi_loss": -4.78321,
+        "v_loss": 0.128172
+      },
+      "it_per_s": 2.57716,
+      "ready": true,
+      "checked_utc": "2026-12-21T18:17:14Z"
+    },
+    "G4": {
+      "stage": 1,
+      "initial_counts_flat_box_up_down_sit": [
+        2048,
+        684,
+        364,
+        320,
+        680
+      ],
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1,
+      "command": "goal_xy",
+      "terrain_goal": "final",
+      "latent_dim": 64,
+      "coverage": {
+        "flat": 600,
+        "box58": 152,
+        "stairs_up": 1203,
+        "sit": 1,
+        "stairs_down": 1036
+      },
+      "frames": 2929599,
+      "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+      "snapshot_sha256": "5e0ddc40d0f6d8ce0b8af379dc330143de15e9593f02595ff0af43db0d63ff31",
+      "envs": 4096,
+      "iteration": 1400,
+      "logged_skips": {
+        "nonfinite": 0,
+        "wm_skip": 0,
+        "v_skip": 0
+      },
+      "latest_losses": {
+        "wm_loss": 0.181974,
+        "pi_loss": -7.07191,
+        "v_loss": 0.0868592
+      },
+      "it_per_s": 2.62516,
+      "ready": true,
+      "checked_utc": "2026-12-21T18:17:14Z"
+    },
+    "G5": {
+      "stage": 1,
+      "initial_counts_flat_box_up_down_sit": [
+        2048,
+        684,
+        364,
+        320,
+        680
+      ],
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1,
+      "command": "goal_xy",
+      "terrain_goal": "final",
+      "latent_dim": 128,
+      "coverage": {
+        "flat": 600,
+        "box58": 152,
+        "stairs_up": 1203,
+        "sit": 1,
+        "stairs_down": 1036
+      },
+      "frames": 2929599,
+      "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+      "snapshot_sha256": "5e0ddc40d0f6d8ce0b8af379dc330143de15e9593f02595ff0af43db0d63ff31",
+      "envs": 4096,
+      "iteration": 1400,
+      "logged_skips": {
+        "nonfinite": 0,
+        "wm_skip": 0,
+        "v_skip": 0
+      },
+      "latest_losses": {
+        "wm_loss": 0.185982,
+        "pi_loss": -7.18293,
+        "v_loss": 0.0942954
+      },
+      "it_per_s": 2.59443,
+      "ready": true,
+      "checked_utc": "2026-12-21T18:17:14Z"
+    }
+  },
+  "smoke": {
+    "note": "Local reduced 64 environments x 8 updates, short handovers. Checks training paths and transfer only.",
+    "stages": [
+      {
+        "group": "G1",
+        "stage": 1,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true
+      },
+      {
+        "group": "G1",
+        "stage": 2,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true,
+        "planner_updates": 21
+      },
+      {
+        "group": "G1",
+        "stage": 3,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true
+      },
+      {
+        "group": "G2",
+        "stage": 1,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true
+      },
+      {
+        "group": "G2",
+        "stage": 2,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true,
+        "planner_updates": 21
+      },
+      {
+        "group": "G2",
+        "stage": 3,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true
+      },
+      {
+        "group": "G3",
+        "stage": 1,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true
+      },
+      {
+        "group": "G3",
+        "stage": 2,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true,
+        "planner_updates": 21
+      },
+      {
+        "group": "G3",
+        "stage": 3,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true
+      },
+      {
+        "group": "G4",
+        "stage": 1,
+        "latent_dim": 64,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true
+      },
+      {
+        "group": "G4",
+        "stage": 2,
+        "latent_dim": 64,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true,
+        "planner_updates": 21
+      },
+      {
+        "group": "G4",
+        "stage": 3,
+        "latent_dim": 64,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true
+      },
+      {
+        "group": "G5",
+        "stage": 1,
+        "latent_dim": 128,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true
+      },
+      {
+        "group": "G5",
+        "stage": 2,
+        "latent_dim": 128,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true,
+        "planner_updates": 21
+      },
+      {
+        "group": "G5",
+        "stage": 3,
+        "latent_dim": 128,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true
+      },
+      {
+        "group": "G6",
+        "stage": 2,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true,
+        "planner_updates": 21
+      },
+      {
+        "group": "G6",
+        "stage": 3,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true
+      },
+      {
+        "group": "G7",
+        "stage": 2,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true,
+        "planner_updates": 21
+      },
+      {
+        "group": "G7",
+        "stage": 3,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true
+      },
+      {
+        "group": "G8",
+        "stage": 2,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true,
+        "planner_updates": 21
+      },
+      {
+        "group": "G8",
+        "stage": 3,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true
+      },
+      {
+        "group": "G9",
+        "stage": 2,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true,
+        "planner_updates": 21,
+        "flat_teacher_samples": 129
+      },
+      {
+        "group": "G9",
+        "stage": 3,
+        "latent_dim": 32,
+        "steps": 8,
+        "command": "goal_xy",
+        "healthy": true
+      }
+    ]
+  }
+}

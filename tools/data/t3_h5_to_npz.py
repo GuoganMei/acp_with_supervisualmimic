@@ -14,7 +14,6 @@ from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import h5py
 import numpy as np
 
 # Standalone generators run without an installed PartyMimic or Torch.
@@ -80,6 +79,8 @@ def joint_order(values, expected: list[str]) -> list[int]:
 
 
 def choose_cache(source: Path, cache_dir: Path | None, root: str) -> Path | None:
+    import h5py
+
     if cache_dir is None:
         return None
     current, legacy = [], []
@@ -108,6 +109,8 @@ def choose_cache(source: Path, cache_dir: Path | None, root: str) -> Path | None
 
 
 def cache_clips(path: Path, names: list[str]):
+    import h5py
+
     with h5py.File(path, "r") as file:
         order = joint_order(file["joint_names"][:], names)
         motion_names = [text(n) for n in file["motion_names"][:]]
@@ -129,6 +132,8 @@ def cache_clips(path: Path, names: list[str]):
 
 
 def raw_clips(path: Path, names: list[str]):
+    import h5py
+
     with h5py.File(path, "r") as file:
         groups = []
 
@@ -187,7 +192,7 @@ def verify_clip(directory: Path, clip: dict, names: list[str], arrays: bool = Fa
 
 
 def write_clip(output: Path, category: str, names: list[str], item, *, mm_future=None,
-               mm_precision="mixed") -> tuple[dict, np.ndarray, np.ndarray]:
+               mm_precision="mixed", velocity_command=None) -> tuple[dict, np.ndarray, np.ndarray]:
     motion, pos, quat, joints = item
     pos, quat, joints = validate_arrays(pos, quat, joints)
     label = re.sub(r"[^a-zA-Z0-9_-]", "_", motion.split("%")[-1])[:80]
@@ -203,6 +208,11 @@ def write_clip(output: Path, category: str, names: list[str], item, *, mm_future
         flat = future.reshape(-1, 34)
         flat[:, 3:7] = validate_arrays(flat[:, :3], flat[:, 3:7], flat[:, 7:])[1]
         extra = encode_future(future, pos, mm_precision)
+    if velocity_command is not None:
+        command = np.asarray(velocity_command, dtype=np.float32)
+        if command.shape != (len(pos), 3) or not np.isfinite(command).all():
+            raise ValueError("Expected finite velocity_command[T,3]")
+        extra["velocity_command"] = command
     np.savez(buffer, **extra, fps=np.array([FPS], dtype=np.float32), joint_pos=joints,
              body_pos_w=pos[:, None], body_quat_w=quat[:, None], joint_names=np.asarray(names))
     payload = buffer.getvalue()

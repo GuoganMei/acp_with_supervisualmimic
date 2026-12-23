@@ -1,7 +1,7 @@
 """Track live MM poses with a T3 joint-interface PartyMimic checkpoint."""
+import sys
 from collections import deque
 from pathlib import Path
-import sys
 
 import mujoco as mj
 import numpy as np
@@ -23,8 +23,12 @@ class PolicyStep:
             root = Path(__file__).resolve().parents[1]
         sys.path[:0] = [str(root/"src"), str(root/"tools")]
         import export_deploy_onnx as deploy
-        from mjlab.scene import Scene
-        from partymimic.env import make_scene_cfg, make_sim, DECIMATION, CONTROL_DT
+
+        from partymimic.env import CONTROL_DT, DECIMATION
+        if __package__:
+            from .play_physics import build_model
+        else:
+            from play_physics import build_model
 
         torch.set_num_threads(2)
         pi, args = deploy.load(str(ckpt))
@@ -32,16 +36,7 @@ class PolicyStep:
         self.obs_err = args.get("obs_err", "none")
         if (robot.name, args["interface"]) != ("t3_27dof", "joint") or self.obs_err not in ("none", "xy"):
             raise ValueError("Expected t3_27dof, joint, obs_err=none or xy")
-        def build(boxes):
-            scene = Scene(make_scene_cfg(robot, 1), "cpu")
-            for i, (pos, size) in enumerate(boxes):
-                scene.spec.worldbody.add_geom(name=f"step_{i}", type=mj.mjtGeom.mjGEOM_BOX,
-                                              pos=pos, size=size)
-            model = scene.compile()
-            make_sim(robot).mujoco.apply(model)
-            return model
-
-        self.build_model = build
+        self.build_model = lambda boxes: build_model(robot, boxes)
         self.boxes = None
         self.set_terrain(())
         self.substeps = DECIMATION

@@ -29,6 +29,9 @@ def scan_points(device) -> torch.Tensor:
     return torch.stack(torch.meshgrid(gx, gy, indexing="ij"), -1).reshape(-1, 2)
 
 enabled = False
+zero_terrain = False
+passive_door = False
+probe = None
 SOFT = 0.0  # --terrain_soft: edge width (m) of the scanned boxes; 0: hard edges (no gradient in x, y, yaw)
 
 
@@ -63,6 +66,13 @@ def top(boxes: torch.Tensor, x: torch.Tensor, y: torch.Tensor, soft: float = 0.0
 
 def scan(S, boxes_flat: torch.Tensor) -> torch.Tensor:
     """Terrain height at the SCAN points around the root of state S minus the root height [..., SCAN_DIM]."""
+    if zero_terrain:
+        return boxes_flat.new_zeros((*boxes_flat.shape[:-1], SCAN_DIM))
+    if probe is not None:
+        features = probe(S, boxes_flat)
+        if passive_door:
+            features = torch.cat((features, boxes_flat[..., 6:7].abs(), boxes_flat[..., -7:-6]), -1)
+        return features
     p, R = S[0], S[1]
     yaw = torch.atan2(R[..., 1, 0], R[..., 0, 0])
     c, s = yaw.cos().unsqueeze(-1), yaw.sin().unsqueeze(-1)
@@ -87,6 +97,9 @@ def mirror(boxes_flat: torch.Tensor) -> torch.Tensor:
 
 
 def add_to_spec(spec: mujoco.MjSpec) -> None:
+    if passive_door:
+        from .door import add_to_spec as add_door
+        return add_door(spec)
     for i in range(BOXES):
         body = spec.worldbody.add_body(name=f"terrain{i}", mocap=True, pos=PARK[:3])
         body.add_geom(name=f"terrain{i}", type=mujoco.mjtGeom.mjGEOM_BOX, size=(0.5, 0.5, 0.5), contype=1,

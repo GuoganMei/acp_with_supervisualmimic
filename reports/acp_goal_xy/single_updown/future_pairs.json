@@ -1,0 +1,1457 @@
+{
+  "meta": {
+    "index_sha256": "f7cc607246ef60cc016f60336c591746dd67ce93d8f48f675f67d7170c1be906",
+    "fixtures_sha256": "dbc2256c475ea2d079838ada6211ee1575879422fbdbd87dc16bb47b3ea93842",
+    "seed": 0,
+    "stage": 1,
+    "terrain_goal": "final",
+    "metric_mode": "native",
+    "control_hz": 50
+  },
+  "groups": [
+    48220,
+    48221
+  ],
+  "pairs": [
+    {
+      "iteration": 3000,
+      "terrain_goal": "final",
+      "policies": [
+        "contact",
+        "contact"
+      ],
+      "sha256": [
+        "199d092990250915a33276409d96d9374e720624e0742c7b0bf885545bbf9cbe",
+        "d4c46ade201d32a03c12e690e730ce73cb86c493bca05ccb5e7470ebd00f4cdf"
+      ],
+      "tasks": {
+        "box": {
+          "count": 32,
+          "metric": "passed",
+          "left": 0,
+          "right": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "flat": {
+          "count": 16,
+          "metric": "stable",
+          "left": 16,
+          "right": 16,
+          "gained": 0,
+          "lost": 0
+        },
+        "sit": {
+          "count": 1,
+          "metric": "passed",
+          "left": 1,
+          "right": 0,
+          "gained": 0,
+          "lost": 1
+        },
+        "stairs": {
+          "count": 14,
+          "metric": "passed",
+          "left": 0,
+          "right": 2,
+          "gained": 2,
+          "lost": 0
+        },
+        "stairs_down": {
+          "count": 14,
+          "metric": "passed",
+          "left": 11,
+          "right": 13,
+          "gained": 2,
+          "lost": 0
+        }
+      },
+      "flat": {
+        "joint_rmse_rad": {
+          "left": 0.1992899830375856,
+          "right": 0.1705284975344738,
+          "delta": -0.02876148550311179,
+          "lower": 16,
+          "paired_clip_interval95": [
+            -0.034123784416548536,
+            -0.022883346959294195
+          ]
+        },
+        "arms_rmse_rad": {
+          "left": 0.1908458827012296,
+          "right": 0.1301924303992062,
+          "delta": -0.06065345230202342,
+          "lower": 16,
+          "paired_clip_interval95": [
+            -0.07191513846149718,
+            -0.04909718130048699
+          ]
+        },
+        "legs_rmse_rad": {
+          "left": 0.2099638559535213,
+          "right": 0.2078927190009676,
+          "delta": -0.00207113695255369,
+          "lower": 8,
+          "paired_clip_interval95": [
+            -0.008396280673625934,
+            0.005052736763818945
+          ]
+        },
+        "mean_pose_rmse_rad": {
+          "left": 0.12676450434271602,
+          "right": 0.09111821830132011,
+          "delta": -0.03564628604139593,
+          "lower": 13,
+          "paired_clip_interval95": [
+            -0.047250912745578945,
+            -0.022606507872480235
+          ]
+        },
+        "slip_m_s": {
+          "left": 0.029626788835292475,
+          "right": 0.029464994368375855,
+          "delta": -0.0001617944669166189,
+          "lower": 8,
+          "paired_clip_interval95": [
+            -0.007699813109980118,
+            0.007273505234587654
+          ]
+        },
+        "mean_xy_m": {
+          "left": 0.596995645938651,
+          "right": 0.8895174408891464,
+          "delta": 0.29252179495049546,
+          "lower": 1,
+          "paired_clip_interval95": [
+            0.06770427486268361,
+            0.5803414533330667
+          ]
+        }
+      },
+      "box_above": [
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 5000,
+      "terrain_goal": "final",
+      "policies": [
+        "contact",
+        "contact"
+      ],
+      "sha256": [
+        "ef85cb5ac01ec18b92a08843e2f2feb5bdac4a20a67fb0944920030fe01f5f82",
+        "4285a89f3c7d3a58332b17c498f96baa130491c9b961df36031818dac1b00f4e"
+      ],
+      "tasks": {
+        "box": {
+          "count": 32,
+          "metric": "passed",
+          "left": 0,
+          "right": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "flat": {
+          "count": 16,
+          "metric": "stable",
+          "left": 16,
+          "right": 16,
+          "gained": 0,
+          "lost": 0
+        },
+        "sit": {
+          "count": 1,
+          "metric": "passed",
+          "left": 1,
+          "right": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "stairs": {
+          "count": 14,
+          "metric": "passed",
+          "left": 10,
+          "right": 5,
+          "gained": 0,
+          "lost": 5
+        },
+        "stairs_down": {
+          "count": 14,
+          "metric": "passed",
+          "left": 14,
+          "right": 13,
+          "gained": 0,
+          "lost": 1
+        }
+      },
+      "flat": {
+        "joint_rmse_rad": {
+          "left": 0.1331509768737499,
+          "right": 0.15096432993605818,
+          "delta": 0.01781335306230828,
+          "lower": 0,
+          "paired_clip_interval95": [
+            0.015152718545747092,
+            0.020371336392606534
+          ]
+        },
+        "arms_rmse_rad": {
+          "left": 0.10921945598348842,
+          "right": 0.13974585223276803,
+          "delta": 0.030526396249279608,
+          "lower": 0,
+          "paired_clip_interval95": [
+            0.028690302923584064,
+            0.03234208800158882
+          ]
+        },
+        "legs_rmse_rad": {
+          "left": 0.15664319173328625,
+          "right": 0.16518063344808048,
+          "delta": 0.008537441714794244,
+          "lower": 3,
+          "paired_clip_interval95": [
+            0.004227406677420761,
+            0.012743243325656926
+          ]
+        },
+        "mean_pose_rmse_rad": {
+          "left": 0.06048041537035713,
+          "right": 0.0764719726979175,
+          "delta": 0.015991557327560375,
+          "lower": 0,
+          "paired_clip_interval95": [
+            0.013217518466770436,
+            0.018730621936220992
+          ]
+        },
+        "slip_m_s": {
+          "left": 0.03188494663150082,
+          "right": 0.0404762196582064,
+          "delta": 0.008591273026705575,
+          "lower": 1,
+          "paired_clip_interval95": [
+            0.0057329410782468344,
+            0.011827037737759633
+          ]
+        },
+        "mean_xy_m": {
+          "left": 0.08649921095182014,
+          "right": 0.07852194591911532,
+          "delta": -0.007977265032704824,
+          "lower": 12,
+          "paired_clip_interval95": [
+            -0.015033844302871954,
+            -0.0006020727898428406
+          ]
+        }
+      },
+      "box_above": [
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 7000,
+      "terrain_goal": "final",
+      "policies": [
+        "contact",
+        "contact"
+      ],
+      "sha256": [
+        "db4ec5f7fd7c36ec2ffe9a0d177477378336853b53840608c0150605242d61b1",
+        "9fe19a4697fe664ce43140de83ae1039e97e7ed29092b71c5b340cc1bad42458"
+      ],
+      "tasks": {
+        "box": {
+          "count": 32,
+          "metric": "passed",
+          "left": 0,
+          "right": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "flat": {
+          "count": 16,
+          "metric": "stable",
+          "left": 16,
+          "right": 16,
+          "gained": 0,
+          "lost": 0
+        },
+        "sit": {
+          "count": 1,
+          "metric": "passed",
+          "left": 1,
+          "right": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "stairs": {
+          "count": 14,
+          "metric": "passed",
+          "left": 13,
+          "right": 9,
+          "gained": 0,
+          "lost": 4
+        },
+        "stairs_down": {
+          "count": 14,
+          "metric": "passed",
+          "left": 13,
+          "right": 14,
+          "gained": 1,
+          "lost": 0
+        }
+      },
+      "flat": {
+        "joint_rmse_rad": {
+          "left": 0.11901988928326933,
+          "right": 0.11737122135583306,
+          "delta": -0.0016486679274362844,
+          "lower": 11,
+          "paired_clip_interval95": [
+            -0.003808412081558963,
+            0.0004868597762349356
+          ]
+        },
+        "arms_rmse_rad": {
+          "left": 0.0915082023344534,
+          "right": 0.09417483324034162,
+          "delta": 0.0026666309058882053,
+          "lower": 7,
+          "paired_clip_interval95": [
+            -0.0017801346958955548,
+            0.0073167313790570825
+          ]
+        },
+        "legs_rmse_rad": {
+          "left": 0.1456346810716537,
+          "right": 0.14073683407746893,
+          "delta": -0.004897846994184771,
+          "lower": 13,
+          "paired_clip_interval95": [
+            -0.007220720014338961,
+            -0.0024411218509374382
+          ]
+        },
+        "mean_pose_rmse_rad": {
+          "left": 0.04188356595736896,
+          "right": 0.042209555145679443,
+          "delta": 0.00032598918831047664,
+          "lower": 7,
+          "paired_clip_interval95": [
+            -0.0016049179996416479,
+            0.002468797862471107
+          ]
+        },
+        "slip_m_s": {
+          "left": 0.02955958964031453,
+          "right": 0.027341774515437695,
+          "delta": -0.0022178151248768343,
+          "lower": 9,
+          "paired_clip_interval95": [
+            -0.004960409155501601,
+            0.00046665452658353084
+          ]
+        },
+        "mean_xy_m": {
+          "left": 0.09549382321092728,
+          "right": 0.07253457101202009,
+          "delta": -0.02295925219890719,
+          "lower": 15,
+          "paired_clip_interval95": [
+            -0.030019404933903183,
+            -0.01610215585949551
+          ]
+        }
+      },
+      "box_above": [
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 8000,
+      "terrain_goal": "final",
+      "policies": [
+        "contact",
+        "contact"
+      ],
+      "sha256": [
+        "a24de6c724a5d707802833cfba4798336923879e08c40eceb907e4162691cccb",
+        "1b88317b72c34a3ffaf5c6f76b2b9dfbaaec2692329c56a337a2886bb0c736d0"
+      ],
+      "tasks": {
+        "box": {
+          "count": 32,
+          "metric": "passed",
+          "left": 0,
+          "right": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "flat": {
+          "count": 16,
+          "metric": "stable",
+          "left": 16,
+          "right": 16,
+          "gained": 0,
+          "lost": 0
+        },
+        "sit": {
+          "count": 1,
+          "metric": "passed",
+          "left": 1,
+          "right": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "stairs": {
+          "count": 14,
+          "metric": "passed",
+          "left": 10,
+          "right": 7,
+          "gained": 2,
+          "lost": 5
+        },
+        "stairs_down": {
+          "count": 14,
+          "metric": "passed",
+          "left": 14,
+          "right": 13,
+          "gained": 0,
+          "lost": 1
+        }
+      },
+      "flat": {
+        "joint_rmse_rad": {
+          "left": 0.1130224514270119,
+          "right": 0.11722560868981259,
+          "delta": 0.004203157262800692,
+          "lower": 2,
+          "paired_clip_interval95": [
+            0.0022435420584313854,
+            0.005945672694944319
+          ]
+        },
+        "arms_rmse_rad": {
+          "left": 0.08543717372464998,
+          "right": 0.09153823917084808,
+          "delta": 0.0061010654461981,
+          "lower": 3,
+          "paired_clip_interval95": [
+            0.0034610081882693834,
+            0.008890698307933058
+          ]
+        },
+        "legs_rmse_rad": {
+          "left": 0.13880920411463527,
+          "right": 0.1424201887343915,
+          "delta": 0.0036109846197562153,
+          "lower": 4,
+          "paired_clip_interval95": [
+            0.0010831502337947047,
+            0.005918588504902642
+          ]
+        },
+        "mean_pose_rmse_rad": {
+          "left": 0.04068089728846101,
+          "right": 0.04405252229224431,
+          "delta": 0.0033716250037833,
+          "lower": 2,
+          "paired_clip_interval95": [
+            0.0018819801523406443,
+            0.004900354886778189
+          ]
+        },
+        "slip_m_s": {
+          "left": 0.0343204058391975,
+          "right": 0.0390003736417723,
+          "delta": 0.004679967802574794,
+          "lower": 3,
+          "paired_clip_interval95": [
+            0.0016007855568731643,
+            0.007602425579348273
+          ]
+        },
+        "mean_xy_m": {
+          "left": 0.07647188031119222,
+          "right": 0.06614025534904697,
+          "delta": -0.010331624962145238,
+          "lower": 15,
+          "paired_clip_interval95": [
+            -0.014646006657228006,
+            -0.00518732041962572
+          ]
+        }
+      },
+      "box_above": [
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 9000,
+      "terrain_goal": "final",
+      "policies": [
+        "contact",
+        "contact"
+      ],
+      "sha256": [
+        "fd5d6991fcdd008caf43d33824dd799df2aa70d1b5f8dd4350f5f3565438fd2e",
+        "97258b40c707c7dae1cb91a2f0941e8f28f6dbafbdd22290c164564bd5d98718"
+      ],
+      "tasks": {
+        "box": {
+          "count": 32,
+          "metric": "passed",
+          "left": 0,
+          "right": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "flat": {
+          "count": 16,
+          "metric": "stable",
+          "left": 16,
+          "right": 16,
+          "gained": 0,
+          "lost": 0
+        },
+        "sit": {
+          "count": 1,
+          "metric": "passed",
+          "left": 1,
+          "right": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "stairs": {
+          "count": 14,
+          "metric": "passed",
+          "left": 10,
+          "right": 11,
+          "gained": 3,
+          "lost": 2
+        },
+        "stairs_down": {
+          "count": 14,
+          "metric": "passed",
+          "left": 13,
+          "right": 14,
+          "gained": 1,
+          "lost": 0
+        }
+      },
+      "flat": {
+        "joint_rmse_rad": {
+          "left": 0.11274481923763094,
+          "right": 0.10884569830955729,
+          "delta": -0.0038991209280736534,
+          "lower": 12,
+          "paired_clip_interval95": [
+            -0.005950155572468324,
+            -0.001785503729922645
+          ]
+        },
+        "arms_rmse_rad": {
+          "left": 0.08306583856029791,
+          "right": 0.08289403458300858,
+          "delta": -0.00017180397728932054,
+          "lower": 8,
+          "paired_clip_interval95": [
+            -0.002818053526954376,
+            0.0024382121624633058
+          ]
+        },
+        "legs_rmse_rad": {
+          "left": 0.14003573931785235,
+          "right": 0.1338248384649228,
+          "delta": -0.006210900852929529,
+          "lower": 12,
+          "paired_clip_interval95": [
+            -0.009409250962953114,
+            -0.0027781927954500358
+          ]
+        },
+        "mean_pose_rmse_rad": {
+          "left": 0.039857864362873564,
+          "right": 0.036268558221637784,
+          "delta": -0.003589306141235779,
+          "lower": 12,
+          "paired_clip_interval95": [
+            -0.005425380906921604,
+            -0.0017440326440227047
+          ]
+        },
+        "slip_m_s": {
+          "left": 0.03715532628128043,
+          "right": 0.030118544940932464,
+          "delta": -0.007036781340347969,
+          "lower": 14,
+          "paired_clip_interval95": [
+            -0.01057029539339546,
+            -0.0037132285734795766
+          ]
+        },
+        "mean_xy_m": {
+          "left": 0.07317974896459298,
+          "right": 0.07472463809225502,
+          "delta": 0.0015448891276620374,
+          "lower": 7,
+          "paired_clip_interval95": [
+            -0.003463801589168859,
+            0.006295190533375363
+          ]
+        }
+      },
+      "box_above": [
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 10000,
+      "terrain_goal": "final",
+      "policies": [
+        "contact",
+        "contact"
+      ],
+      "sha256": [
+        "fa2c375b8ed69901ff99eb8142b8eaa722099a92bd16cbc0b68c56d58126b681",
+        "6c43cb553fd6b81d91181a239eaf23d4f9b19dd206cb252bc4244f98976f923c"
+      ],
+      "tasks": {
+        "box": {
+          "count": 32,
+          "metric": "passed",
+          "left": 0,
+          "right": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "flat": {
+          "count": 16,
+          "metric": "stable",
+          "left": 16,
+          "right": 16,
+          "gained": 0,
+          "lost": 0
+        },
+        "sit": {
+          "count": 1,
+          "metric": "passed",
+          "left": 1,
+          "right": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "stairs": {
+          "count": 14,
+          "metric": "passed",
+          "left": 9,
+          "right": 14,
+          "gained": 5,
+          "lost": 0
+        },
+        "stairs_down": {
+          "count": 14,
+          "metric": "passed",
+          "left": 14,
+          "right": 14,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "flat": {
+        "joint_rmse_rad": {
+          "left": 0.10851224393630415,
+          "right": 0.10316249545325631,
+          "delta": -0.005349748483047833,
+          "lower": 16,
+          "paired_clip_interval95": [
+            -0.006861664817050953,
+            -0.0039031881405485387
+          ]
+        },
+        "arms_rmse_rad": {
+          "left": 0.08193339602030777,
+          "right": 0.07542828502318573,
+          "delta": -0.006505110997122044,
+          "lower": 16,
+          "paired_clip_interval95": [
+            -0.008179099745192653,
+            -0.004996344618119992
+          ]
+        },
+        "legs_rmse_rad": {
+          "left": 0.13371294742810574,
+          "right": 0.1287615683586981,
+          "delta": -0.004951379069407623,
+          "lower": 12,
+          "paired_clip_interval95": [
+            -0.007616769472598641,
+            -0.0024484585950217716
+          ]
+        },
+        "mean_pose_rmse_rad": {
+          "left": 0.039773768423123586,
+          "right": 0.03084182267854657,
+          "delta": -0.008931945744577015,
+          "lower": 16,
+          "paired_clip_interval95": [
+            -0.011045857578405508,
+            -0.006808415794057746
+          ]
+        },
+        "slip_m_s": {
+          "left": 0.04094033712848128,
+          "right": 0.03142653271865259,
+          "delta": -0.009513804409828693,
+          "lower": 14,
+          "paired_clip_interval95": [
+            -0.012894732670306356,
+            -0.006146928618292494
+          ]
+        },
+        "mean_xy_m": {
+          "left": 0.06977326405808834,
+          "right": 0.07389734068127372,
+          "delta": 0.004124076623185379,
+          "lower": 7,
+          "paired_clip_interval95": [
+            -0.0017008927966816795,
+            0.010385393479161065
+          ]
+        }
+      },
+      "box_above": [
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 11000,
+      "terrain_goal": "final",
+      "policies": [
+        "contact",
+        "contact"
+      ],
+      "sha256": [
+        "ae20ffe5bc7ac113af25c93659d7de8e3485edc8711a8db2a83de17d77cdc141",
+        "28f4ab622b652c4798581ab3817bc65857367528725d7312a4e355e35426baef"
+      ],
+      "tasks": {
+        "box": {
+          "count": 32,
+          "metric": "passed",
+          "left": 0,
+          "right": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "flat": {
+          "count": 16,
+          "metric": "stable",
+          "left": 16,
+          "right": 16,
+          "gained": 0,
+          "lost": 0
+        },
+        "sit": {
+          "count": 1,
+          "metric": "passed",
+          "left": 1,
+          "right": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "stairs": {
+          "count": 14,
+          "metric": "passed",
+          "left": 13,
+          "right": 12,
+          "gained": 1,
+          "lost": 2
+        },
+        "stairs_down": {
+          "count": 14,
+          "metric": "passed",
+          "left": 14,
+          "right": 13,
+          "gained": 0,
+          "lost": 1
+        }
+      },
+      "flat": {
+        "joint_rmse_rad": {
+          "left": 0.10239396674414733,
+          "right": 0.10168798764373363,
+          "delta": -0.0007059791004136954,
+          "lower": 6,
+          "paired_clip_interval95": [
+            -0.0035396161383338533,
+            0.0018031213007708732
+          ]
+        },
+        "arms_rmse_rad": {
+          "left": 0.07292982988159993,
+          "right": 0.07139902599681144,
+          "delta": -0.0015308038847884936,
+          "lower": 12,
+          "paired_clip_interval95": [
+            -0.002964153342859083,
+            -9.135189788420706e-05
+          ]
+        },
+        "legs_rmse_rad": {
+          "left": 0.1292535906080292,
+          "right": 0.12901455723870608,
+          "delta": -0.00023903336932309342,
+          "lower": 5,
+          "paired_clip_interval95": [
+            -0.00505789995387856,
+            0.0039796748776628
+          ]
+        },
+        "mean_pose_rmse_rad": {
+          "left": 0.03128075555680834,
+          "right": 0.030372183259175588,
+          "delta": -0.0009085722976327469,
+          "lower": 9,
+          "paired_clip_interval95": [
+            -0.0024884051377046714,
+            0.0006888365943475477
+          ]
+        },
+        "slip_m_s": {
+          "left": 0.03064672352175494,
+          "right": 0.028860849805881876,
+          "delta": -0.001785873715873067,
+          "lower": 8,
+          "paired_clip_interval95": [
+            -0.005454599516118377,
+            0.0013983076171214207
+          ]
+        },
+        "mean_xy_m": {
+          "left": 0.06298958705692301,
+          "right": 0.06924018839491682,
+          "delta": 0.00625060133799381,
+          "lower": 4,
+          "paired_clip_interval95": [
+            0.001473718926398384,
+            0.012430401641659603
+          ]
+        }
+      },
+      "box_above": [
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 12000,
+      "terrain_goal": "final",
+      "policies": [
+        "contact",
+        "contact"
+      ],
+      "sha256": [
+        "c963f410e5e56eb021c2f210d70efda975ef35c9cc222f33ab90cc497fa180b1",
+        "a60ed8617f749b843390cefbec6d8d47f14f4e01d2dd175cb47bfee6b55cbcb4"
+      ],
+      "tasks": {
+        "box": {
+          "count": 32,
+          "metric": "passed",
+          "left": 0,
+          "right": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "flat": {
+          "count": 16,
+          "metric": "stable",
+          "left": 16,
+          "right": 16,
+          "gained": 0,
+          "lost": 0
+        },
+        "sit": {
+          "count": 1,
+          "metric": "passed",
+          "left": 1,
+          "right": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "stairs": {
+          "count": 14,
+          "metric": "passed",
+          "left": 10,
+          "right": 13,
+          "gained": 3,
+          "lost": 0
+        },
+        "stairs_down": {
+          "count": 14,
+          "metric": "passed",
+          "left": 14,
+          "right": 14,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "flat": {
+        "joint_rmse_rad": {
+          "left": 0.10655376171736138,
+          "right": 0.10111430534924282,
+          "delta": -0.005439456368118558,
+          "lower": 13,
+          "paired_clip_interval95": [
+            -0.007683755651175904,
+            -0.0030196062514506496
+          ]
+        },
+        "arms_rmse_rad": {
+          "left": 0.07204244767417459,
+          "right": 0.06795750865035646,
+          "delta": -0.004084939023818119,
+          "lower": 14,
+          "paired_clip_interval95": [
+            -0.006269110058868456,
+            -0.0017847420285185941
+          ]
+        },
+        "legs_rmse_rad": {
+          "left": 0.1371892900031188,
+          "right": 0.13048168550368933,
+          "delta": -0.006707604499429484,
+          "lower": 14,
+          "paired_clip_interval95": [
+            -0.01057559177730238,
+            -0.0023941498056204847
+          ]
+        },
+        "mean_pose_rmse_rad": {
+          "left": 0.03476976318598994,
+          "right": 0.029145249185927896,
+          "delta": -0.0056245140000620465,
+          "lower": 14,
+          "paired_clip_interval95": [
+            -0.0075774639086164785,
+            -0.003656859063563425
+          ]
+        },
+        "slip_m_s": {
+          "left": 0.0330453859475711,
+          "right": 0.030910869732107167,
+          "delta": -0.002134516215463938,
+          "lower": 8,
+          "paired_clip_interval95": [
+            -0.005834520047846645,
+            0.0015327376562278563
+          ]
+        },
+        "mean_xy_m": {
+          "left": 0.06779648330558956,
+          "right": 0.0650418782370468,
+          "delta": -0.0027546050685427793,
+          "lower": 7,
+          "paired_clip_interval95": [
+            -0.0084017550486797,
+            0.0024156985960673313
+          ]
+        }
+      },
+      "box_above": [
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 13000,
+      "terrain_goal": "final",
+      "policies": [
+        "contact",
+        "contact"
+      ],
+      "sha256": [
+        "7b1b871b3939de198ee2220dc8312cc4f31967ee58f5431e710ae4d07048d864",
+        "25724c36023cb24f0852038ab43e6a1e4140168c866f37ae9be2ad7e688e8d06"
+      ],
+      "tasks": {
+        "box": {
+          "count": 32,
+          "metric": "passed",
+          "left": 0,
+          "right": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "flat": {
+          "count": 16,
+          "metric": "stable",
+          "left": 16,
+          "right": 16,
+          "gained": 0,
+          "lost": 0
+        },
+        "sit": {
+          "count": 1,
+          "metric": "passed",
+          "left": 1,
+          "right": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "stairs": {
+          "count": 14,
+          "metric": "passed",
+          "left": 13,
+          "right": 11,
+          "gained": 1,
+          "lost": 3
+        },
+        "stairs_down": {
+          "count": 14,
+          "metric": "passed",
+          "left": 14,
+          "right": 14,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "flat": {
+        "joint_rmse_rad": {
+          "left": 0.10179815048829464,
+          "right": 0.09768575028881987,
+          "delta": -0.004112400199474758,
+          "lower": 15,
+          "paired_clip_interval95": [
+            -0.005815549774672861,
+            -0.0021651309190234896
+          ]
+        },
+        "arms_rmse_rad": {
+          "left": 0.07081628586379085,
+          "right": 0.06611519806968458,
+          "delta": -0.004701087794106281,
+          "lower": 13,
+          "paired_clip_interval95": [
+            -0.0069215923397757525,
+            -0.002646317639474005
+          ]
+        },
+        "legs_rmse_rad": {
+          "left": 0.12993625681108653,
+          "right": 0.1257655978326515,
+          "delta": -0.004170658978435006,
+          "lower": 12,
+          "paired_clip_interval95": [
+            -0.0074964336859119456,
+            -0.0005130140378511119
+          ]
+        },
+        "mean_pose_rmse_rad": {
+          "left": 0.030465068147838274,
+          "right": 0.02534977773394058,
+          "delta": -0.005115290413897694,
+          "lower": 16,
+          "paired_clip_interval95": [
+            -0.006817621090608555,
+            -0.003509055758985644
+          ]
+        },
+        "slip_m_s": {
+          "left": 0.03822584519751349,
+          "right": 0.0299571701909055,
+          "delta": -0.00826867500660799,
+          "lower": 12,
+          "paired_clip_interval95": [
+            -0.013105595180507655,
+            -0.003493465070112318
+          ]
+        },
+        "mean_xy_m": {
+          "left": 0.07217500651285963,
+          "right": 0.0669607305589036,
+          "delta": -0.005214275953956026,
+          "lower": 12,
+          "paired_clip_interval95": [
+            -0.009912333042441547,
+            -0.000350737547763741
+          ]
+        }
+      },
+      "box_above": [
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 14000,
+      "terrain_goal": "final",
+      "policies": [
+        "contact",
+        "contact"
+      ],
+      "sha256": [
+        "33d061d99abe93774628fd046fcbaf6d97969db89e6ba6578922f4725c249039",
+        "619193a1b294a833b5e0f4cd01285889c9fe5c499a071ef36952ea5c1f271693"
+      ],
+      "tasks": {
+        "box": {
+          "count": 32,
+          "metric": "passed",
+          "left": 0,
+          "right": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "flat": {
+          "count": 16,
+          "metric": "stable",
+          "left": 16,
+          "right": 16,
+          "gained": 0,
+          "lost": 0
+        },
+        "sit": {
+          "count": 1,
+          "metric": "passed",
+          "left": 1,
+          "right": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "stairs": {
+          "count": 14,
+          "metric": "passed",
+          "left": 13,
+          "right": 13,
+          "gained": 1,
+          "lost": 1
+        },
+        "stairs_down": {
+          "count": 14,
+          "metric": "passed",
+          "left": 14,
+          "right": 14,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "flat": {
+        "joint_rmse_rad": {
+          "left": 0.10019932882249963,
+          "right": 0.09805987248233178,
+          "delta": -0.002139456340167857,
+          "lower": 11,
+          "paired_clip_interval95": [
+            -0.004148646732333988,
+            -0.00012714036111262015
+          ]
+        },
+        "arms_rmse_rad": {
+          "left": 0.06725657333233055,
+          "right": 0.06403745731937745,
+          "delta": -0.003219116012953099,
+          "lower": 14,
+          "paired_clip_interval95": [
+            -0.004872225494442091,
+            -0.0017203993214389964
+          ]
+        },
+        "legs_rmse_rad": {
+          "left": 0.12950443395890787,
+          "right": 0.1278483584964516,
+          "delta": -0.0016560754624562858,
+          "lower": 11,
+          "paired_clip_interval95": [
+            -0.004829973734048628,
+            0.0016765538727084475
+          ]
+        },
+        "mean_pose_rmse_rad": {
+          "left": 0.03060861633040847,
+          "right": 0.02524744611297214,
+          "delta": -0.0053611702174363295,
+          "lower": 15,
+          "paired_clip_interval95": [
+            -0.007000893557723118,
+            -0.0038407562289301095
+          ]
+        },
+        "slip_m_s": {
+          "left": 0.04056262218298857,
+          "right": 0.03412452359183918,
+          "delta": -0.006438098591149391,
+          "lower": 11,
+          "paired_clip_interval95": [
+            -0.01133105718432703,
+            -0.002147898402543171
+          ]
+        },
+        "mean_xy_m": {
+          "left": 0.07225724529859198,
+          "right": 0.07328279275077854,
+          "delta": 0.0010255474521865663,
+          "lower": 10,
+          "paired_clip_interval95": [
+            -0.003514029615159874,
+            0.0061038144592301296
+          ]
+        }
+      },
+      "box_above": [
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 15000,
+      "terrain_goal": "final",
+      "policies": [
+        "contact",
+        "contact"
+      ],
+      "sha256": [
+        "183876023ff9de0442887748d3bacedd34e5868da852a09581fdbc636f884b8e",
+        "a28c7bc0aa1eeb737244ec97fa934b12990e55b9d6e4413d787b4b2d33efd1a5"
+      ],
+      "tasks": {
+        "box": {
+          "count": 32,
+          "metric": "passed",
+          "left": 0,
+          "right": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "flat": {
+          "count": 16,
+          "metric": "stable",
+          "left": 16,
+          "right": 16,
+          "gained": 0,
+          "lost": 0
+        },
+        "sit": {
+          "count": 1,
+          "metric": "passed",
+          "left": 1,
+          "right": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "stairs": {
+          "count": 14,
+          "metric": "passed",
+          "left": 14,
+          "right": 14,
+          "gained": 0,
+          "lost": 0
+        },
+        "stairs_down": {
+          "count": 14,
+          "metric": "passed",
+          "left": 14,
+          "right": 14,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "flat": {
+        "joint_rmse_rad": {
+          "left": 0.09814602019580247,
+          "right": 0.09636931110981527,
+          "delta": -0.0017767090859871996,
+          "lower": 8,
+          "paired_clip_interval95": [
+            -0.004373629074241478,
+            0.000813293004346255
+          ]
+        },
+        "arms_rmse_rad": {
+          "left": 0.06876763685785779,
+          "right": 0.06415621667824484,
+          "delta": -0.004611420179612947,
+          "lower": 12,
+          "paired_clip_interval95": [
+            -0.007457760090086206,
+            -0.0019030754024833049
+          ]
+        },
+        "legs_rmse_rad": {
+          "left": 0.12468616037801206,
+          "right": 0.12489916659909923,
+          "delta": 0.0002130062210872006,
+          "lower": 8,
+          "paired_clip_interval95": [
+            -0.003526848271400646,
+            0.003984485103756427
+          ]
+        },
+        "mean_pose_rmse_rad": {
+          "left": 0.030159914013298997,
+          "right": 0.02594027001551483,
+          "delta": -0.0042196439977841655,
+          "lower": 14,
+          "paired_clip_interval95": [
+            -0.006611930317334254,
+            -0.001672072982483123
+          ]
+        },
+        "slip_m_s": {
+          "left": 0.030456829209239398,
+          "right": 0.03417800987613567,
+          "delta": 0.003721180666896271,
+          "lower": 4,
+          "paired_clip_interval95": [
+            0.0005631341182350144,
+            0.006799223778485674
+          ]
+        },
+        "mean_xy_m": {
+          "left": 0.06171728955979038,
+          "right": 0.07248293410523426,
+          "delta": 0.010765644545443875,
+          "lower": 1,
+          "paired_clip_interval95": [
+            0.006935465365879282,
+            0.014888761167297976
+          ]
+        }
+      },
+      "box_above": [
+        0,
+        0
+      ]
+    },
+    {
+      "iteration": 16000,
+      "terrain_goal": "final",
+      "policies": [
+        "contact",
+        "contact"
+      ],
+      "sha256": [
+        "7f97b5de1a16f4ecc977517c146e15a8cc459e7001e14eb5ac45f8810ab20bc3",
+        "6552d221d4f633e0b4e412dc1306e99df7dce0abaeebb0a3b3d1a6f76fe20a98"
+      ],
+      "tasks": {
+        "box": {
+          "count": 32,
+          "metric": "passed",
+          "left": 3,
+          "right": 11,
+          "gained": 9,
+          "lost": 1
+        },
+        "flat": {
+          "count": 16,
+          "metric": "stable",
+          "left": 16,
+          "right": 16,
+          "gained": 0,
+          "lost": 0
+        },
+        "sit": {
+          "count": 1,
+          "metric": "passed",
+          "left": 1,
+          "right": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "stairs": {
+          "count": 14,
+          "metric": "passed",
+          "left": 11,
+          "right": 14,
+          "gained": 3,
+          "lost": 0
+        },
+        "stairs_down": {
+          "count": 14,
+          "metric": "passed",
+          "left": 13,
+          "right": 13,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "flat": {
+        "joint_rmse_rad": {
+          "left": 0.09691338884452257,
+          "right": 0.09080280004150232,
+          "delta": -0.006110588803020253,
+          "lower": 14,
+          "paired_clip_interval95": [
+            -0.008226612666777983,
+            -0.004058209588983863
+          ]
+        },
+        "arms_rmse_rad": {
+          "left": 0.0661725625927389,
+          "right": 0.06033451228129205,
+          "delta": -0.0058380503114468605,
+          "lower": 16,
+          "paired_clip_interval95": [
+            -0.007911496623228214,
+            -0.004047601937935944
+          ]
+        },
+        "legs_rmse_rad": {
+          "left": 0.12455656332443073,
+          "right": 0.11759071750145586,
+          "delta": -0.006965845822974872,
+          "lower": 13,
+          "paired_clip_interval95": [
+            -0.010287382430322048,
+            -0.003765470770962016
+          ]
+        },
+        "mean_pose_rmse_rad": {
+          "left": 0.02822901413096723,
+          "right": 0.023474187783013786,
+          "delta": -0.004754826347953443,
+          "lower": 15,
+          "paired_clip_interval95": [
+            -0.006074815910015865,
+            -0.003472032678595909
+          ]
+        },
+        "slip_m_s": {
+          "left": 0.03452555895106191,
+          "right": 0.024254959301109616,
+          "delta": -0.010270599649952295,
+          "lower": 16,
+          "paired_clip_interval95": [
+            -0.013533295010681201,
+            -0.007293076377711488
+          ]
+        },
+        "mean_xy_m": {
+          "left": 0.065481347662175,
+          "right": 0.06504043364946449,
+          "delta": -0.0004409140127105038,
+          "lower": 7,
+          "paired_clip_interval95": [
+            -0.0044805179860687334,
+            0.0032817641246394454
+          ]
+        }
+      },
+      "box_above": [
+        4,
+        14
+      ]
+    }
+  ]
+}

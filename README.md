@@ -112,6 +112,16 @@ them (`data/rp1_28dof_mjlab/`), which is the model PartyMimic and the evaluator 
 
 The T3_27dof adapter (`--robot t3_27dof`), its model assets and the reusable SuperMimic H5 → NPZ conversion are
 documented in [T3_27dof integration](docs/t3_27dof.md).
+For the flat-ground T3 gamepad policy, see [velocity control](docs/t3_velocity.md).
+It uses blind motion matching offline and runs from proprioception and three velocity commands in `play`.
+The [T3 depth and stair demo](docs/t3_depth.md) adds a simulated hip-mounted D435 to the same direct controls.
+T3 ACP uses the [Stage 1 L tracker](docs/t3_acp_stage1.md) and [learned contact planning](docs/t3_acp_post.md)
+with ideal height scans and PartyMimic policy updates. The [version registry](configs/acp/versions.json) identifies
+the training scripts, resolved arguments and checkpoints used for evaluation. Run
+`bash scripts/play_acp.sh --stage 3 --terrain course --speed 0.70` to walk, climb the box and ascend the stairs
+in one simulation. Press M for manual gamepad or keyboard control. Stages 2 and 3 can run without motion files.
+The [Stage 2 comparisons](docs/t3_acp_stage2_variants.md) keep the release pins separate from the
+frozen decoder, mixed reference and frozen teacher experiments.
 For launching T3 training from a local agent on DLC, see [DLC training guide](docs/dlc_training.md)
 (remote SOMA NPZ data, code snapshots, submission, logs and resume).
 

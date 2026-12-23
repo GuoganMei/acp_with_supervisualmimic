@@ -1,0 +1,98 @@
+[
+  {
+    "iteration": 8500,
+    "sha256": "8a754da51fc001f95be10a78f1713dd17661d374156ab87e9ed28ffe0cb7da39",
+    "command": "bash scripts/play_acp.sh --ckpt logs/acp/20261221_101614_pm_t3_acp_stage2_C_teacher_4090x1_10k_s0/ckpt_008500.pt --acp-free --terrain flat --headless-steps 500",
+    "end": [
+      3.44558181,
+      -1.7722607,
+      0.83595326
+    ],
+    "evaluation": [
+      3.4456,
+      -1.7723,
+      0.836
+    ],
+    "passed": false
+  },
+  {
+    "iteration": 8500,
+    "sha256": "8a754da51fc001f95be10a78f1713dd17661d374156ab87e9ed28ffe0cb7da39",
+    "command": "bash scripts/play_acp.sh --ckpt logs/acp/20261221_101614_pm_t3_acp_stage2_C_teacher_4090x1_10k_s0/ckpt_008500.pt --acp-free --terrain box58 --headless-steps 750",
+    "end": [
+      4.21283643,
+      -1.06456705,
+      0.81615334
+    ],
+    "evaluation": [
+      4.2128,
+      -1.0646,
+      0.8162
+    ],
+    "passed": true
+  },
+  {
+    "iteration": 8500,
+    "sha256": "8a754da51fc001f95be10a78f1713dd17661d374156ab87e9ed28ffe0cb7da39",
+    "command": "bash scripts/play_acp.sh --ckpt logs/acp/20261221_101614_pm_t3_acp_stage2_C_teacher_4090x1_10k_s0/ckpt_008500.pt --acp-free --terrain stairs --headless-steps 750",
+    "end": [
+      2.68815882,
+      -0.52197805,
+      1.10301004
+    ],
+    "evaluation": [
+      2.6882,
+      -0.522,
+      1.103
+    ],
+    "passed": false
+  },
+  {
+    "iteration": 8000,
+    "sha256": "993e6ce3df2a4ad9dff5c77139161a0fd2646d663fbef227d573a72425f26fa5",
+    "command": "bash scripts/play_acp.sh --ckpt logs/acp/20261221_101614_pm_t3_acp_stage2_C_teacher_4090x1_10k_s0/ckpt_008000.pt --acp-free --terrain flat --headless-steps 500",
+    "end": [
+      5.98094857,
+      1.54823679,
+      0.81754952
+    ],
+    "evaluation": [
+      5.9809,
+      1.5482,
+      0.8175
+    ],
+    "passed": false
+  },
+  {
+    "iteration": 8000,
+    "sha256": "993e6ce3df2a4ad9dff5c77139161a0fd2646d663fbef227d573a72425f26fa5",
+    "command": "bash scripts/play_acp.sh --ckpt logs/acp/20261221_101614_pm_t3_acp_stage2_C_teacher_4090x1_10k_s0/ckpt_008000.pt --acp-free --terrain box58 --headless-steps 750",
+    "end": [
+      4.29144238,
+      1.01864683,
+      0.8255844
+    ],
+    "evaluation": [
+      4.2914,
+      1.0186,
+      0.8256
+    ],
+    "passed": true
+  },
+  {
+    "iteration": 8000,
+    "sha256": "993e6ce3df2a4ad9dff5c77139161a0fd2646d663fbef227d573a72425f26fa5",
+    "command": "bash scripts/play_acp.sh --ckpt logs/acp/20261221_101614_pm_t3_acp_stage2_C_teacher_4090x1_10k_s0/ckpt_008000.pt --acp-free --terrain stairs --headless-steps 750",
+    "end": [
+      4.54242296,
+      0.41113977,
+      1.72355909
+    ],
+    "evaluation": [
+      4.5424,
+      0.4111,
+      1.7236
+    ],
+    "passed": true
+  }
+]

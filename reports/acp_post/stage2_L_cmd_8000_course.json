@@ -1,0 +1,150 @@
+{
+  "ckpt": "logs/acp/20261221_003442_pm_t3_acp_stage2_L_planner_cmd_4090x1_10k_s0/ckpt_008000.pt",
+  "sha256": "9d9015f99798b7310617d4ebfae43a4afe338d08f57ee61f5462bb81585195aa",
+  "stage": 2,
+  "iteration": 8000,
+  "fixtures_sha256": null,
+  "quick": false,
+  "summary": {
+    "course": [
+      0,
+      3
+    ]
+  },
+  "trials": {
+    "course": [
+      {
+        "clip": "stairs_15",
+        "start": 0,
+        "ticks": 1350,
+        "end": [
+          8.5503,
+          3.981,
+          0.8222
+        ],
+        "alive": true,
+        "max_z": 1.4083773676407598,
+        "min_z": 0.6054250612979053,
+        "final_upright": 0.9990752219301898,
+        "palm_ticks": 208,
+        "planned_bodies": 1.8007407407407408,
+        "speed": 0.35299211401107106,
+        "vx": 0.5777824303082381,
+        "stick_speed": 0.7,
+        "height": 0.9,
+        "top_ticks": 0,
+        "over_box": true,
+        "landed": true,
+        "next_contact": {
+          "feet": {
+            "truth": 1581,
+            "predicted": 1861,
+            "matched": 1440,
+            "sum_error_m": 182.499755859375
+          },
+          "knees": {
+            "truth": 195,
+            "predicted": 196,
+            "matched": 182,
+            "sum_error_m": 21.32863998413086
+          },
+          "hands": {
+            "truth": 130,
+            "predicted": 204,
+            "matched": 117,
+            "sum_error_m": 10.105216979980469
+          }
+        },
+        "passed": false
+      },
+      {
+        "clip": "stairs_15",
+        "start": 0,
+        "ticks": 1350,
+        "end": [
+          8.6613,
+          -1.8275,
+          0.824
+        ],
+        "alive": true,
+        "max_z": 1.4031568890989652,
+        "min_z": 0.6304164065721779,
+        "final_upright": 0.9977541396442884,
+        "palm_ticks": 100,
+        "planned_bodies": 1.8318518518518518,
+        "speed": 0.324226926511904,
+        "vx": 0.4058637439955423,
+        "stick_speed": 0.85,
+        "height": 0.9,
+        "top_ticks": 0,
+        "over_box": true,
+        "landed": true,
+        "next_contact": {
+          "feet": {
+            "truth": 953,
+            "predicted": 2093,
+            "matched": 887,
+            "sum_error_m": 96.2095718383789
+          },
+          "knees": {
+            "truth": 127,
+            "predicted": 123,
+            "matched": 121,
+            "sum_error_m": 8.880548477172852
+          },
+          "hands": {
+            "truth": 40,
+            "predicted": 87,
+            "matched": 26,
+            "sum_error_m": 1.456369400024414
+          }
+        },
+        "passed": false
+      },
+      {
+        "clip": "stairs_15",
+        "start": 0,
+        "ticks": 1350,
+        "end": [
+          8.6425,
+          -1.8434,
+          0.8222
+        ],
+        "alive": true,
+        "max_z": 1.403631030689575,
+        "min_z": 0.6279390575989904,
+        "final_upright": 0.9980046588966304,
+        "palm_ticks": 104,
+        "planned_bodies": 1.8385185185185184,
+        "speed": 0.32305804699304475,
+        "vx": 0.4372030347189362,
+        "stick_speed": 0.95,
+        "height": 0.9,
+        "top_ticks": 0,
+        "over_box": true,
+        "landed": true,
+        "next_contact": {
+          "feet": {
+            "truth": 868,
+            "predicted": 2100,
+            "matched": 810,
+            "sum_error_m": 95.98916625976562
+          },
+          "knees": {
+            "truth": 126,
+            "predicted": 124,
+            "matched": 123,
+            "sum_error_m": 9.881193161010742
+          },
+          "hands": {
+            "truth": 45,
+            "predicted": 88,
+            "matched": 27,
+            "sum_error_m": 1.6273219585418701
+          }
+        },
+        "passed": false
+      }
+    ]
+  }
+}

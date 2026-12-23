@@ -94,8 +94,10 @@ def inv_dim(J: int) -> int:
 
 
 class MDP:
+    proprio_only = False
+
     def __init__(self, kin: Kinematics, motion: MotionLib, default_q: torch.Tensor, xi_dim: int,
-                 sensing: SensingCfg = SensingCfg(), cfg: RewardCfg = RewardCfg()):  # fmt: skip
+                 sensing: SensingCfg = SensingCfg(), cfg: RewardCfg = RewardCfg(), *, proprio_only=False):  # fmt: skip
         self.kin, self.motion, self.cfg = kin, motion, cfg
         self.default_q = default_q
         mid, half = (kin.q_lo + kin.q_hi) / 2, (kin.q_hi - kin.q_lo) / 2
@@ -111,6 +113,13 @@ class MDP:
             self.critic_extra += terrain.SCAN_DIM - terrain.XI_DIM
         self.obs_noise = obs_noise(sensing, J, self.interface, self.obs_err).to(dev)
         self.obs_scale = obs_scale(J, self.interface, self.obs_err).to(dev)
+        self.proprio_only = proprio_only
+        if proprio_only:
+            if self.interface != "joint" or self.obs_err != "none":
+                raise ValueError("Proprioception only requires joint and obs_err=none")
+            # Drop the relative reference orientation from *every* step of both histories.
+            self.obs_dim -= 6
+            self.obs_noise, self.obs_scale = self.obs_noise[:-6], self.obs_scale[:-6]
         self.wrists = [j for j, i in enumerate(kin.tracked_idx) if "_wrist_" in kin.body_names[i]]
         assert cfg.w_wrist == 0 or len(self.wrists) == 2, self.wrists
         # InstantTrack contact reward (training only): tracked-body indices of the feet, set by the trainer
@@ -128,8 +137,10 @@ class MDP:
         Rt = R.transpose(-1, -2)
         dq0 = xi[..., 1 : 1 + q.shape[-1]]
         g_b = -R[..., 2, :]  # R^T (0,0,-1)
-        rel = mat_to_6d(mm3(Rt, self.motion.root_R[f]))
-        o = (q - self.default_q - dq0, qd, mv3(Rt, w), g_b, a_prev, rel)
+        o = (q - self.default_q - dq0, qd, mv3(Rt, w), g_b, a_prev)
+        if self.proprio_only:
+            return torch.cat(o, -1)
+        o += (mat_to_6d(mm3(Rt, self.motion.root_R[f])),)
         if self.obs_err == "xy":
             o += (self.root_xy_error(p, R, f),)
         elif self.interface == "sparse5" or self.obs_err == "kp":
@@ -193,7 +204,7 @@ class MDP:
         r = (r_track + c.w_action_rate * r_rate + c.w_joint_limit * r_lim) * CONTROL_DT
         if w_contact > 0:
             fz, rz = bp[..., self.feet, 2], mbp[..., self.feet, 2]
-            if terrain.enabled:  # foot height above the terrain under it
+            if terrain.enabled and not terrain.passive_door:  # foot height above the terrain under it
                 fz = fz - terrain.top(m.terrain_boxes[m.clip_id[f]], bp[..., self.feet, 0], bp[..., self.feet, 1])
             c_sim = torch.sigmoid((CONTACT_Z - fz) / 0.005)
             rc = getattr(m, "ref_contact", None)  # MotionLib.set_ref_contact (set by the trainer), else the fixed 4.5 cm

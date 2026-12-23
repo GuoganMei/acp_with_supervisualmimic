@@ -11,10 +11,11 @@
 
 int main(int argc, char **argv) {
     if (argc < 2) return 2;
-    bool live = false, windows = false;
+    bool live = false, windows = false, velocity = false;
     for (int a = 2; a < argc; ++a) {
         if (std::string(argv[a]) == "--live") live = true;
         else if (std::string(argv[a]) == "--windows") windows = true;
+        else if (std::string(argv[a]) == "--velocity") velocity = true;
         else return 2;
     }
     mmr_error error{};
@@ -102,17 +103,20 @@ int main(int argc, char **argv) {
         mmr_pad_state pad{};
         pad.struct_size = sizeof pad;
         pad.connected = 1;
-        // Negative count: one binary pad sample per tick, followed by extended telemetry.
+        // Negative count: one binary pad sample (or vx, vy, wz in --velocity mode) per tick.
         const bool dense = segments < 0;
+        if (velocity && !dense) return 2;
         std::vector<double> inputs;
         if (dense) {
-            inputs.resize(-segments * 7);
+            inputs.resize(-segments * (velocity ? 3 : 7));
             std::cin.get(); // newline
             if (!std::cin.read(reinterpret_cast<char*>(inputs.data()), inputs.size()*sizeof(double))) return 2;
         }
         for (int i = 0; i < (dense ? -segments : segments); ++i) {
             int frames;
-            if (dense) {
+            if (velocity) {
+                frames = 1;
+            } else if (dense) {
                 const double *v = inputs.data() + 7*i;
                 pad.lx=v[0]; pad.ly=v[1]; pad.rx=v[2]; pad.ry=v[3];
                 pad.l2=v[4]; pad.r2=v[5]; pad.buttons=static_cast<uint64_t>(v[6]);
@@ -123,7 +127,13 @@ int main(int argc, char **argv) {
                 control.struct_size = sizeof control;
                 mmr_step_out step{};
                 step.struct_size = sizeof step;
-                check(mmr_input_step(runtime, &pad, &control));
+                if (velocity) {
+                    // Explicit root-yaw-rate control. Bypass stick dead zones and heading modes.
+                    for (int k = 0; k < 3; ++k) control.cmd[k] = inputs[3*i+k];
+                    control.idle_style = 1;
+                } else {
+                    check(mmr_input_step(runtime, &pad, &control));
+                }
                 const mmr_feedback* measurement = nullptr;
 #ifdef MM_PERCEPTION
                 if (live && dense) {
@@ -136,7 +146,7 @@ int main(int argc, char **argv) {
                     if (feedback.cached.flags) measurement = &feedback.cached;
                 }
 #endif
-                check(mmr_runtime_step(runtime, nullptr, measurement, &step, &error));
+                check(mmr_runtime_step(runtime, velocity ? &control : nullptr, measurement, &step, &error));
 #ifdef MM_PERCEPTION
                 feedback.previous_k = step.k;
 #endif
@@ -159,8 +169,8 @@ int main(int argc, char **argv) {
                         held.struct_size = sizeof held;
                         mmr_step_out next{};
                         next.struct_size = sizeof next;
-                        check(mmr_input_step(preview, &pad, &held));
-                        check(mmr_runtime_step(preview, nullptr, nullptr, &next, &error));
+                        if (!velocity) check(mmr_input_step(preview, &pad, &held));
+                        check(mmr_runtime_step(preview, velocity ? &control : nullptr, nullptr, &next, &error));
                         check(mmr_runtime_reference(preview, tick + j - n + 1, &window, &error));
                         if (window.point_count != n || window.joint_count != 27) return 3;
                         emit(n - 1);

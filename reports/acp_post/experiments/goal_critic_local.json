@@ -1,0 +1,95 @@
+{
+  "stage": 3,
+  "config": {
+    "num_envs": 128,
+    "horizon": 32,
+    "pi_batch": 256,
+    "pi_chunks": 2,
+    "wm_batch": 256,
+    "critic_epochs": 5,
+    "critic_minibatches": 4,
+    "acp_goal_warmup": 500,
+    "v_clip": 16.0,
+    "v_clip_raw": true,
+    "v_guard": 5.0,
+    "seed": 0
+  },
+  "parent": "ckpt_008000.pt",
+  "sha256": {
+    "ckpt_000500.pt": "a87d5c69d3fecc77c8da5ddadca7f95286e60a97bbda006b157d3b851d3a951d",
+    "ckpt_000550.pt": "a3200c5afc1b8663d3e229c77333df7452fbcc7e520b347230684143af11d64d"
+  },
+  "updated": {
+    "net.0.weight": 0.25712674856185913,
+    "net.0.bias": 0.06202027201652527,
+    "net.2.weight": 0.37298300862312317,
+    "net.2.bias": 0.03905962407588959,
+    "net.4.weight": 0.04691547155380249,
+    "net.4.bias": 0.011036485433578491
+  },
+  "logs": [
+    {
+      "iteration": 400,
+      "goal_loss": 0.03250984102487564,
+      "goal_loss_ema": 0.04669725522398949,
+      "goal_actor_weight": 0.0,
+      "goal_saturation": 0.016808712854981422,
+      "goal_steps": 7799,
+      "goal_skip": 201
+    },
+    {
+      "iteration": 425,
+      "goal_loss": 0.03798995539546013,
+      "goal_loss_ema": 0.056054066866636276,
+      "goal_actor_weight": 0.0,
+      "goal_saturation": 0.011363636702299118,
+      "goal_steps": 8297,
+      "goal_skip": 203
+    },
+    {
+      "iteration": 450,
+      "goal_loss": 0.031072275713086128,
+      "goal_loss_ema": 0.05197028070688248,
+      "goal_actor_weight": 0.0,
+      "goal_saturation": 0.007339015603065491,
+      "goal_steps": 8797,
+      "goal_skip": 203
+    },
+    {
+      "iteration": 475,
+      "goal_loss": 0.027768265455961227,
+      "goal_loss_ema": 0.045173950493335724,
+      "goal_actor_weight": 0.0,
+      "goal_saturation": 0.0182291679084301,
+      "goal_steps": 9297,
+      "goal_skip": 203
+    },
+    {
+      "iteration": 500,
+      "goal_loss": 0.015682432800531387,
+      "goal_loss_ema": 0.03266468271613121,
+      "goal_actor_weight": 0.0,
+      "goal_saturation": 0.18915720283985138,
+      "goal_steps": 9797,
+      "goal_skip": 203
+    },
+    {
+      "iteration": 525,
+      "goal_loss": 0.013842896558344364,
+      "goal_loss_ema": 0.032675210386514664,
+      "goal_actor_weight": 1.0,
+      "goal_saturation": 0.04261363670229912,
+      "goal_steps": 10297,
+      "goal_skip": 203
+    },
+    {
+      "iteration": 550,
+      "goal_loss": 0.01810752972960472,
+      "goal_loss_ema": 0.03909560292959213,
+      "goal_actor_weight": 1.0,
+      "goal_saturation": 0.24857954680919647,
+      "goal_steps": 10782,
+      "goal_skip": 218
+    }
+  ]
+}

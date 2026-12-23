@@ -7,6 +7,8 @@ import numpy as np
 
 PRESETS = {
     "flat": (0, 0, 0),
+    "door": (0, 0, 0),
+    "box58": (1, .58, .915),
     "up10": (6, .10, .40),
     "up15": (6, .15, .32),
     "up18": (6, .18, .30),
@@ -17,6 +19,10 @@ PRESETS = {
 
 def stairs(name):
     count, rise, run = PRESETS[name]
+    if name == "box58":
+        # Rotate V4's ±Y approach to +X. MuJoCo sizes are half extents.
+        width = 1.6  # Match the training box.
+        return (((1.6 + run/2, 0., rise/2), (run/2, width/2, rise/2)),)
     boxes = []
 
     def add(a, b, level):
@@ -48,14 +54,21 @@ class World:
 
     def configure(self, terrain, spawn):
         self.boxes = stairs(terrain)
+        self.anchor_at(spawn)
+        if self.policy:
+            if terrain == "door":
+                self.policy.set_terrain((), passive_door=True)
+            else:
+                self.policy.set_terrain(self.boxes)
+
+    def anchor_at(self, spawn):
+        """Move only the MM coordinate origin, leaving physics and terrain intact."""
         self.xy = np.array(spawn[:2], dtype=float)
         self.z = float(self.height(*self.xy))
         self.angle = math.radians(spawn[2])
         c, s = math.cos(self.angle), math.sin(self.angle)
         self.rotation = np.array([[c, -s], [s, c]])
         self.quat = np.array([math.cos(self.angle/2), 0., 0., math.sin(self.angle/2)])
-        if self.policy:
-            self.policy.set_terrain(self.boxes)
 
     def height(self, x, y):
         z = np.zeros(np.broadcast(x, y).shape)
@@ -119,6 +132,15 @@ class World:
         return poses, ctl
 
     def draw(self, scene):
+        if getattr(self.policy, "passive_door", False):
+            # The display model contains only the robot. Draw the actual free hinge pose.
+            model, data = self.policy.model, self.policy.data
+            mj.mj_fwdPosition(model, data)
+            for name in ("door_panel", "door_bar"):
+                i = model.geom(name).id
+                mj.mjv_initGeom(scene.geoms[scene.ngeom], model.geom_type[i], model.geom_size[i],
+                                data.geom_xpos[i], data.geom_xmat[i], model.geom_rgba[i])
+                scene.ngeom += 1
         for i, (pos, size) in enumerate(self.boxes):
             color = [.36,.49,.61,1] if i%2 else [.47,.60,.72,1]
             mj.mjv_initGeom(scene.geoms[scene.ngeom], mj.mjtGeom.mjGEOM_BOX,

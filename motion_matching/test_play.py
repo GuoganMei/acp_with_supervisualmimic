@@ -1,16 +1,16 @@
 """End-to-end live input tests without a display or physical joystick."""
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from types import SimpleNamespace
 import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import glfw as gl
 import mujoco as mj
 import numpy as np
-
 import play
 
 
@@ -19,6 +19,93 @@ def pad(x=0., y=0., u=0., v=0., lt=-1., pressed=()):
 
 
 class PlayTest(unittest.TestCase):
+    def test_latest_velocity_checkpoint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            for name in ("demo.pt", "ckpt_990000.pt.tmp", "ckpt_final.pt", "ckpt_100000.pt.sha256"):
+                (directory/name).write_bytes(b"ignored")
+            (directory/"ckpt_900000.pt").touch()
+            self.assertIsNone(play.latest_velocity_checkpoint(directory))
+            for name in ("ckpt_8000.pt", "ckpt_014000.pt", "ckpt_2000.pt"):
+                (directory/name).write_bytes(b"policy")
+            self.assertEqual(play.latest_velocity_checkpoint(directory), directory/"ckpt_014000.pt")
+
+    def test_velocity_pad_demo_and_takeover(self):
+        from velocity_policy import pad_command
+
+        for state, expected in [
+            (pad(y=-1), (.8, 0., 0.)), (pad(y=1, lt=1), (-1.5, 0., 0.)),
+            (pad(x=-1), (0., .55, 0.)), (pad(x=1, lt=1), (0., -1., 0.)),
+            (pad(u=-1, lt=1), (0., 0., .55)), (pad(y=-1, u=1, lt=1), (2., 0., -1.5)),
+        ]:
+            np.testing.assert_allclose(pad_command(play.controls(set(), state)), expected)
+        auto = play.AutoPad(None, enabled=True, velocity=True)
+        with patch.object(play.random_pad, "session", side_effect=AssertionError("MM pad invoked")):
+            demo = [pad_command(auto.sample(play.NEUTRAL, 0, False)) for _ in range(19*50)]
+            np.testing.assert_allclose(demo[0], [0., 0., 0.])
+            np.testing.assert_allclose(demo[50], [.8, 0., 0.])
+            np.testing.assert_allclose(demo[200], [.8, 0., .55])
+            np.testing.assert_allclose(demo[-1], [0., 0., 0.])
+            manual = play.controls(set(), pad(x=.5))
+            self.assertEqual(auto.sample(manual, 0, False), manual)
+            self.assertFalse(auto.enabled)
+
+    def test_velocity_physics_stop_and_reset(self):
+        import torch
+        from velocity_policy import VelocityActor, VelocityStep
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"actor.pt"
+            cfg = {"robot": "t3_27dof", "velocity": True, "dec_hidden": "32", "hist": 3}
+            actor = VelocityActor(3, [32])
+            torch.save({"pi": actor.state_dict(), "args": cfg}, path)
+            step = VelocityStep(path)
+        step.spawn = (2., -3., 90.)
+        fwd = play.controls({gl.KEY_W})
+        pose, ctl = step(fwd, reset=True)
+        np.testing.assert_allclose(pose[:2], step.spawn[:2], atol=.01)
+        self.assertAlmostEqual(ctl[0], .08)
+        np.testing.assert_array_equal(step.history[0], step.history[-1])
+        np.testing.assert_allclose(step.history[-1, 57:60], [0., 0., -1.])
+        for keys, stopped in [({gl.KEY_SPACE}, True), ({gl.KEY_W}, True),
+                              ({gl.KEY_W, gl.KEY_ENTER}, True), ({gl.KEY_ENTER}, False)]:
+            _, control = step(play.controls(keys))
+            self.assertEqual(control[-1], stopped)
+            self.assertAlmostEqual(control[0], 0.)
+        np.testing.assert_array_equal(step(fwd, reset=True)[0], pose)
+        self.assertIsNone(step.heading_hold)
+        np.testing.assert_array_equal(step.command, step.actor_command)
+        step.toggle_heading_hold()
+        step.heading_hold.drift = .2
+        step.reset()
+        self.assertEqual(step.heading_hold.drift, 0.)
+        step.toggle_heading_hold()
+        self.assertIsNone(step.heading_hold)
+        for bad in (0., [1., 0.], [1., np.nan, 0.]):
+            with self.assertRaises(ValueError):
+                step.advance(bad)
+        with self.assertRaises(ValueError):
+            step.set_terrain([1])
+
+    def test_heading_hold_only_assists_straight_translation(self):
+        from velocity_policy import HeadingHold
+
+        hold = HeadingHold()
+        walking = np.array([.8, 0., 0.], np.float32)
+        obs = np.zeros(87, np.float32)
+        obs[56], obs[59] = .5, -1.
+        for _ in range(150):
+            inputs = hold.correct(walking, obs)
+        np.testing.assert_allclose(inputs, [.8, 0., -.25])
+        np.testing.assert_allclose(walking, [.8, 0., 0.])
+        turning = np.array([.8, 0., .2], np.float32)
+        np.testing.assert_array_equal(hold.correct(turning, obs), turning)
+        self.assertEqual(hold.drift, 0.)
+        obs[56] = -.5
+        self.assertGreater(hold.correct(walking, obs)[2], 0.)
+        np.testing.assert_array_equal(hold.correct(np.zeros(3), obs), np.zeros(3))
+        self.assertEqual(hold.filtered, 0.)
+
     def test_random_pad_and_takeover(self):
         cfg = json.loads((play.HERE/"flat.json").read_text())
         auto = play.AutoPad(cfg, enabled=True)

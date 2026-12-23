@@ -18,6 +18,7 @@ class SplitSamplingTests(unittest.TestCase):
     def make_sim(self, device="cpu", split=True):
         sim = TrackingSim.__new__(TrackingSim)
         sim.device = device
+        sim.uniform_bin_ids = None
         sim.N = 8
         sim.all_env_ids = torch.arange(8, device=device)
         group = torch.tensor([False, False, True, True, True, True], device=device)
@@ -34,6 +35,18 @@ class SplitSamplingTests(unittest.TestCase):
         sim.fail_reset = .3
         sim.alloc, sim.alloc_lambda, sim.alloc_last = None, 0., False
         return sim
+
+    def test_uniform_global(self):
+        sim = self.make_sim(split=False)
+        sim.uniform_bin_ids = torch.tensor([0, 1, 3, 4, 5])
+        sim.bin_w_avg.fill_(float("nan"))
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(1234)
+            frames, bins = sim.sample_frames(100000, gate=torch.tensor(True))
+        counts = bins.bincount(minlength=6)
+        self.assertEqual(counts[2].item(), 0)
+        self.assertTrue(((counts[sim.uniform_bin_ids] - 20000).abs() < 750).all())
+        self.assertTrue(((frames >= bins * 100) & (frames < bins * 100 + 50)).all())
 
     def test_explicit_terrain_metadata(self):
         with tempfile.TemporaryDirectory() as tmp:
